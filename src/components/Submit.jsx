@@ -6,7 +6,19 @@ const Submit = ({ texto, largura }) => {
   return (
     <button type="submit" 
             style={{ width: largura }} 
-            className="flex items-center justify-center h-10 text-black border border-cinza_c2 bg-verde rounded text-sm shadow-xl text-center">
+            className="flex 
+                      items-center 
+                      justify-center 
+                      h-10 
+                      border 
+                      border-cinza_c2 
+                      bg-verde 
+                      rounded
+                      text-sm 
+                      shadow-xl 
+                      hover:text-white
+                      hover:bg-verde_escuro 
+                      duration-300">
       {texto}
     </button>
   );

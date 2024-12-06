@@ -12,7 +12,8 @@ module.exports = {
         foreground: "var(--foreground)",
         cinza_c2: "#C2C2C2",
         verde:"#1DDD91",
-        preto: "#383838"
+        verde_escuro: "#00C575",
+        preto: "#383838",
       },
     },
   },

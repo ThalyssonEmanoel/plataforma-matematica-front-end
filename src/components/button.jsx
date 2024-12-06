@@ -7,7 +7,16 @@ const Button = ({ texto, largura }) => {
     <button 
         type='button'
         style={{ width: largura }} 
-        className="btn h-10 text-black border border-cinza_c2 bg-verde rounded text-sm shadow-xl" >
+        className="btn 
+                  h-10 border 
+                  border-cinza_c2 
+                  bg-verde 
+                  rounded 
+                  text-sm 
+                  shadow-xl 
+                  hover:text-white
+                  hover:bg-verde_escuro 
+                  duration-300" >
       {texto}
     </button>
   );

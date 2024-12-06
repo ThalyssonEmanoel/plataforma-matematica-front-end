@@ -7,8 +7,13 @@ import { useState } from "react";
 import ReactPlayer from 'react-player';
 import env from "dotenv"
 import Button from "@/components/button";
+import Image from "next/image";
 
 env.config();
+
+function baixarArquivo(url) {
+  window.open(`/api/arquivo?path=${encodeURIComponent(url)}`, '_blank');
+};
 
 export default function Aula() {
   const [index, setIndex] = useState(0)
@@ -46,23 +51,19 @@ export default function Aula() {
   if (isLoading) return <span>Carregando...</span>
 
   if (error) return <span>Ocorreu um erro: {error.message}</span>
-  
+
   const nextAula = () => {
     if (data && index < data.data.data.length - 1) {
       setIndex(index + 1);  // Atualiza o índice para o próximo
     }
   };
 
-
   return (
-    <main>
-      {console.log(data && data)}
-      {console.log(dataArquivos && dataArquivos)}
-
-      <div>
+    <main className="flex w-full">
+      {/* Primeira div - Video (80% da tela) */}
+      <div className="w-9/12">
         <div className="flex flex-col gap-4">
           <div>
-            <h1>Reprodutor de Vídeo</h1>
             <ReactPlayer
               url={data && data.data.data[index].video}
               controls
@@ -84,7 +85,19 @@ export default function Aula() {
 
           {dataArquivos && dataArquivos.data.data?.map((arquivo) => {
             if (arquivo.tipo == "conteúdo") {
-              return <p key={arquivo.url}>{arquivo.url.split('/').pop()}</p>;
+              return (
+                <div key={arquivo.url}>
+                  <Image
+                    src="/pdf-image.png"
+                    alt="imagem se um pdf."
+                    width={24}
+                    height={24}
+                  />
+                  <button type="button" onClick={() => baixarArquivo(arquivo.url)}>
+                    {arquivo.url.split('/').pop()}
+                  </button>
+                </div>
+              );
             }
             return null
           })}
@@ -93,22 +106,57 @@ export default function Aula() {
 
           {dataArquivos && dataArquivos.data.data?.map((arquivo) => {
             if (arquivo.tipo == "gabarito") {
-              return <p key={arquivo.url}>{arquivo.url.split('/').pop()}</p>;
+              return (
+                <div key={arquivo.url}>
+                  <Image
+                    src="/pdf-image.png"
+                    alt="imagem se um pdf."
+                    width={24}
+                    height={24}
+                  />
+                  <button type="button" onClick={() => baixarArquivo(arquivo.url)}>
+                    {arquivo.url.split('/').pop()}
+                  </button>
+                </div>
+              );
             }
             return null
           })}
-
         </div>
       </div>
 
-      <div>
-        <p>Conteúdo do Modulo</p>
+      {/* Segunda div - Conteúdo do módulo (20% da tela) */}
+      <div className="w-3/12 border-l-2 border-cinza_c2">
+        <div className="flex items-center justify-between p-5 border-cinza_c2 border-b-2">
+          <p>Conteúdo do Modulo</p>
+          <Image
+            className="mr-5"
+            src="/x.png"
+            alt="imagem se um pdf."
+            width={18}
+            height={18}
+          />
+        </div>
         {data && data.data.data?.map((aula, index) => {
-          return <button key={index} onClick={() => {setIndex(index)}}>{aula.titulo}</button>
+          return (
+            <div className="flex items-center justify-start p-3" key={index}>
+              {/* Imagem à esquerda */}
+              <Image
+                src="/check.png"
+                alt="imagem se um pdf."
+                width={18}
+                height={18}
+              />
+
+              {/* Título à direita da imagem */}
+              <button className="ml-3 text-left pb-3" onClick={() => { setIndex(index) }}>
+                {aula.titulo}
+              </button>
+            </div>
+          );
         })}
       </div>
-
-
     </main>
+
   )
 }

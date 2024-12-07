@@ -16,6 +16,7 @@ function baixarArquivo(url) {
 };
 
 export default function Aula() {
+  const [modal, setModal] = useState(true)
   const [index, setIndex] = useState(0)
 
   const searchParams = useSearchParams()
@@ -59,41 +60,54 @@ export default function Aula() {
   };
 
   return (
-    <main className="flex w-full">
-      {/* Primeira div - Video (80% da tela) */}
-      <div className="w-9/12">
-        <div className="flex flex-col gap-4">
-          <div>
-            <ReactPlayer
-              url={data && data.data.data[index].video}
-              controls
-              width="100%"
-              height="800px"
-            />
-          </div>
+<main className="flex w-full">
+  {console.log(data && data.data)}
+
+  {/* Página Principal */}
+  <div className={modal ? "w-3/4 overflow-hidden" : "w-full"}>
+    <div className="flex flex-col gap-4">
+      <ReactPlayer
+        url={data && data.data.data[index].video}
+        controls
+        width="100%"
+        height="700px"
+      />
+      <button 
+        type="button"
+        className={modal ? "hidden" : "block"}
+        onClick={() => { setModal(true) }}
+      >
+        <Image
+          className="absolute top-20 -right-52 z-50 opacity-50 hover:opacity-90 hover:right-0 duration-500"
+          src="/conteudo.png"
+          alt="botão de abrir o modal."
+          width={240}
+          height={100}
+        />
+      </button>
+    </div>
+    <div className={modal ? "" : "w-full flex items-center justify-center"}>
+      <div className={modal ? "" : "w-9/12"}>
+        <div className="flex items-center justify-between p-3">
+          <h1 className="w-full text-center text-2xl">{data && data.data.data[index].titulo}</h1>
+          <Button className="w-1/12" texto="Finalizar" largura="10rem" onClick={nextAula}></Button>
         </div>
 
-        <Button texto="Finalizar" largura="10rem" onClick={nextAula}></Button>
+        <p className="text-justify p-3">{data && data.data.data[index].descricao}</p>
 
         <div>
-          <h1>{data && data.data.data[index].titulo}</h1>
-          <p>{data && data.data.data[index].descricao}</p>
-        </div>
-
-        <div>
-          <h2>Conteúdo em arquivo</h2>
-
+          <h2 className="pl-3 text-xl">Conteúdo em arquivo</h2>
           {dataArquivos && dataArquivos.data.data?.map((arquivo) => {
             if (arquivo.tipo == "conteúdo") {
               return (
-                <div key={arquivo.url}>
+                <div key={arquivo.url} className="flex items-center p-3">
                   <Image
                     src="/pdf-image.png"
                     alt="imagem se um pdf."
                     width={24}
                     height={24}
                   />
-                  <button type="button" onClick={() => baixarArquivo(arquivo.url)}>
+                  <button type="button" onClick={() => baixarArquivo(arquivo.url)} className="pl-2 text-sm">
                     {arquivo.url.split('/').pop()}
                   </button>
                 </div>
@@ -101,20 +115,18 @@ export default function Aula() {
             }
             return null
           })}
-
-          <h3>Gabarito</h3>
-
+          <h3 className="pt-3 pl-3">Gabarito</h3>
           {dataArquivos && dataArquivos.data.data?.map((arquivo) => {
             if (arquivo.tipo == "gabarito") {
               return (
-                <div key={arquivo.url}>
+                <div key={arquivo.url} className="flex items-center p-3">
                   <Image
                     src="/pdf-image.png"
                     alt="imagem se um pdf."
                     width={24}
                     height={24}
                   />
-                  <button type="button" onClick={() => baixarArquivo(arquivo.url)}>
+                  <button type="button" onClick={() => baixarArquivo(arquivo.url)} className="pl-2 text-sm">
                     {arquivo.url.split('/').pop()}
                   </button>
                 </div>
@@ -124,39 +136,42 @@ export default function Aula() {
           })}
         </div>
       </div>
+    </div>
+  </div>
 
-      {/* Segunda div - Conteúdo do módulo (20% da tela) */}
-      <div className="w-3/12 border-l-2 border-cinza_c2">
-        <div className="flex items-center justify-between p-5 border-cinza_c2 border-b-2">
-          <p>Conteúdo do Modulo</p>
+  {/* Modal */}
+  <div className={`fixed top-0 right-0 h-screen w-1/4 bg-white border-l-2 border-gray-200 shadow-lg z-50 ${modal ? "block" : "hidden"}`}>
+    <div className="flex items-center justify-between p-5 border-cinza_c2 border-b-2">
+      <p className="text-xl">Conteúdo do Modulo</p>
+      <button type="button" onClick={() => { setModal(false) }}>
+        <Image
+          className="mr-5"
+          src="/x.png"
+          alt="Fechar Modal"
+          width={18}
+          height={18}
+        />
+      </button>
+    </div>
+    {/* Adicionando rolagem no conteúdo do modal */}
+    <div className="overflow-y-auto h-full">
+      {data && data.data.data?.map((aula, index) => (
+        <div className="flex items-center justify-start p-3" key={index}>
           <Image
-            className="mr-5"
-            src="/x.png"
+            src="/check.png"
             alt="imagem se um pdf."
             width={18}
             height={18}
           />
+          <button className="ml-3 text-left" onClick={() => { setIndex(index) }}>
+            {aula.titulo}
+          </button>
         </div>
-        {data && data.data.data?.map((aula, index) => {
-          return (
-            <div className="flex items-center justify-start p-3" key={index}>
-              {/* Imagem à esquerda */}
-              <Image
-                src="/check.png"
-                alt="imagem se um pdf."
-                width={18}
-                height={18}
-              />
+      ))}
+    </div>
+  </div>
+</main>
 
-              {/* Título à direita da imagem */}
-              <button className="ml-3 text-left pb-3" onClick={() => { setIndex(index) }}>
-                {aula.titulo}
-              </button>
-            </div>
-          );
-        })}
-      </div>
-    </main>
 
   )
 }

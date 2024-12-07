@@ -8,6 +8,7 @@ import ReactPlayer from 'react-player';
 import env from "dotenv"
 import Button from "@/components/button";
 import Image from "next/image";
+import ErrorModal from "@/components/ErrorModal";
 
 env.config();
 
@@ -27,7 +28,6 @@ export default function Aula() {
     queryFn: async () => {
       const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'aula?modulo_id=' + modulo_id)
 
-      console.log(data)
       if (response.isError) {
         throw response;
       } else {
@@ -49,6 +49,33 @@ export default function Aula() {
     },
   });
 
+  if (data && data.data.error) {
+    return (
+      <ErrorModal
+        errorCode={data.data.code}
+        errorMessage={data.data.errors[0].message}
+      />
+    )
+  }
+
+  if (dataArquivos && dataArquivos.data.error) {
+    return (
+      <ErrorModal
+        errorCode={dataArquivos.data.code}
+        errorMessage={dataArquivos.data.errors[0].message}
+      />
+    )
+  }
+  
+  if (dataArquivos && dataArquivos.isError || data && data.isError) {
+    return (
+      <ErrorModal
+        errorCode="500"
+        errorMessage="Ocorreu um erro interno."
+      />
+    )
+  }
+
   if (isLoading) {
     return (
       <main>
@@ -60,16 +87,13 @@ export default function Aula() {
         <div className={`fixed top-0 right-0 h-screen w-1/4 bg-white border-l-2 border-gray-200 shadow-lg z-50 ${modal ? "block" : "hidden"}`}>
           <div className="flex items-center justify-between p-9 border-cinza_c2 border-b-2">
           </div>
-            <div className="flex items-center justify-center h-screen">
-              <div className="border-t-4 border-verde border-solid w-16 h-16 rounded-full animate-spin"></div>
-            </div>
+          <div className="flex items-center justify-center h-screen">
+            <div className="border-t-4 border-verde border-solid w-16 h-16 rounded-full animate-spin"></div>
+          </div>
         </div>
       </main>
     )
   }
-
-
-  if (error) return <span>Ocorreu um erro: {error.message}</span>
 
   const nextAula = () => {
     if (data && index < data.data.data.length - 1) {
@@ -79,7 +103,6 @@ export default function Aula() {
 
   return (
     <main className="flex w-full">
-      {console.log(data && data.data)}
 
       <div className={modal ? "w-3/4 overflow-hidden" : "w-full"}>
         <div className="flex flex-col gap-4">

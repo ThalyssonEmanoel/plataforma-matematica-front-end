@@ -26,7 +26,7 @@ export default function Aula() {
   const { isLoading, error, data } = useQuery({
     queryKey: ['repoData'],
     queryFn: async () => {
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'aula?modulo_id=' + modulo_id)
+      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&modulo_id=' + modulo_id)
 
       if (response.isError) {
         throw response;

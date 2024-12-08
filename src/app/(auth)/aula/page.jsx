@@ -4,8 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi";
 import { useSearchParams } from 'next/navigation'
 import { useState } from "react";
-import ReactPlayer from 'react-player';
 import env from "dotenv"
+import ReactPlayer from "react-player";
 import Button from "@/components/button";
 import Image from "next/image";
 import ErrorModal from "@/components/ErrorModal";
@@ -36,19 +36,6 @@ export default function Aula() {
     },
   })
 
-  const { isLoading: isLoadingArquivos, error: errorArquivos, data: dataArquivos } = useQuery({
-    queryKey: ['arquivosData', index],
-    queryFn: async () => {
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=3');
-
-      if (response.isError) {
-        throw response;
-      } else {
-        return response;
-      }
-    },
-  });
-
   if (data && data.data.error) {
     return (
       <ErrorModal
@@ -57,6 +44,20 @@ export default function Aula() {
       />
     )
   }
+
+  const { isLoading: isLoadingArquivos, error: errorArquivos, data: dataArquivos } = useQuery({
+    queryKey: ['arquivosData', index],
+    queryFn: async () => {
+      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + data.data.data[index].id);
+      
+      if (response.isError) {
+        throw response;
+      } else {
+        return response;
+      }
+    },
+    enabled: !isLoading,
+  });
 
   if (dataArquivos && dataArquivos.data.error) {
     return (
@@ -76,7 +77,7 @@ export default function Aula() {
     )
   }
 
-  if (isLoading) {
+  if (isLoading || isLoadingArquivos) {
     return (
       <main>
         <div className={modal ? "w-3/4 overflow-hidden" : "w-full"}>
@@ -103,11 +104,10 @@ export default function Aula() {
 
   return (
     <main className="flex w-full">
-
       <div className={modal ? "w-3/4 overflow-hidden" : "w-full"}>
         <div className="flex flex-col gap-4">
           <ReactPlayer
-            url={data && data.data.data[index].video}
+            url={data.data.data[index].video}
             controls
             width="100%"
             height="700px"

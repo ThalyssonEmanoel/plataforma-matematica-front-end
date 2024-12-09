@@ -2,9 +2,10 @@ import PropTypes from 'prop-types';
 import '../index.css';
 
 
-const Submit = ({ texto, largura }) => {
+const Submit = ({ texto, largura, onClick }) => {
   return (
     <button type="submit" 
+            onClick={onClick}
             style={{ width: largura }} 
             className="flex 
                       items-center 

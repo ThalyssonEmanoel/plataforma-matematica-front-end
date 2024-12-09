@@ -5,7 +5,8 @@ import { fetchApi } from "@/utils/fetchApi";
 import { useSearchParams } from 'next/navigation'
 import { useState } from "react";
 import env from "dotenv"
-import ReactPlayer from "react-player";
+import React from "react";
+import ReactPlayer from "react-player/youtube";
 import Button from "@/components/button";
 import Image from "next/image";
 import ErrorModal from "@/components/ErrorModal";
@@ -49,7 +50,7 @@ export default function Aula() {
     queryKey: ['arquivosData', index],
     queryFn: async () => {
       const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + data.data.data[index].id);
-      
+
       if (response.isError) {
         throw response;
       } else {
@@ -67,7 +68,7 @@ export default function Aula() {
       />
     )
   }
-  
+
   if (dataArquivos && dataArquivos.isError || data && data.isError) {
     return (
       <ErrorModal
@@ -98,7 +99,7 @@ export default function Aula() {
 
   const nextAula = () => {
     if (data && index < data.data.data.length - 1) {
-      setIndex(index + 1);  // Atualiza o índice para o próximo
+      setIndex(index + 1);
     }
   };
 
@@ -107,7 +108,7 @@ export default function Aula() {
       <div className={modal ? "w-3/4 overflow-hidden" : "w-full"}>
         <div className="flex flex-col gap-4">
           <ReactPlayer
-            url={data.data.data[index].video}
+            url={(data.data.data[index].video).split('&list=')[0]}
             controls
             width="100%"
             height="700px"

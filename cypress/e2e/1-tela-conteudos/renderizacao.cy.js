@@ -1,4 +1,4 @@
-describe('template spec', () => {
+describe('Testando os caminhos felizes.', () => {
     it('Testando a renderização da tela', () => {
         cy.visit('http://localhost:3000/aula?modulo_id=2')
 

@@ -37,6 +37,20 @@ export default function Aula() {
     },
   })
   
+  const { isLoading: isLoadingArquivos, error: errorArquivos, data: dataArquivos } = useQuery({
+    queryKey: ['arquivosData', index],
+    queryFn: async () => {
+      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + data.data.data[index].id);
+      
+      if (response.isError) {
+        throw response;
+      } else {
+        return response;
+      }
+    },
+    enabled: !isLoading
+  });
+
   if (data && data.data.error) {
     console.log(data && data.data.error)
     
@@ -47,20 +61,6 @@ export default function Aula() {
       />
     )
   }
-
-  const { isLoading: isLoadingArquivos, error: errorArquivos, data: dataArquivos } = useQuery({
-    queryKey: ['arquivosData', index],
-    queryFn: async () => {
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + data.data.data[index].id);
-
-      if (response.isError) {
-        throw response;
-      } else {
-        return response;
-      }
-    },
-    enabled: !isLoading,
-  });
 
   if (dataArquivos && dataArquivos.data.error) {
     return (

@@ -1,8 +1,8 @@
 'use client'
-
 import { useQuery } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi";
-import env from "dotenv"
+import env from "dotenv";
+import Header from "@/components/nav-menu";
 
 env.config();
 
@@ -11,7 +11,7 @@ export default function ModulosCadastrar() {
     const { isLoading, error, data } = useQuery({
         queryKey: ['repoData'],
         queryFn: async () => {
-            const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'sua rota')
+            const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + '/modulos/cadastrar')
 
             if (response.isError) {
 				throw response;
@@ -25,8 +25,9 @@ export default function ModulosCadastrar() {
 
     if (error) return <span>Ocorreu um erro: {error.message}</span>
 
-    return (
-        <div className="flex flex-col gap-4">
-        </div>
-    )
+	return (
+		<div className="flex flex-col gap-4">
+			<Header texto="Cadastrar" link="/modulos/cadastrar" />
+		</div>
+	)
 }

@@ -1,10 +1,11 @@
-export async function fetchApi(url, method) {
+export async function fetchApi(url, method, body = null) {
     try {
         const response = await fetch(url, {
             method: method,
             headers: {
                 "Content-type": "application/json",
-            }
+            },
+            body: JSON.stringify(body),
         });
 
         const data = await response.json();

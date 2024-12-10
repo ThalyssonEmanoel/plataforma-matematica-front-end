@@ -29,5 +29,3 @@ describe('Testando os caminhos felizes.', () => {
         cy.get('[data-test="error-redirect"] button').click()
     })
 })
-
-

@@ -107,7 +107,7 @@ export default function Aula() {
 
   return (
     <main className="flex w-full">
-      <div className={modal ? "w-3/4 overflow-hidden" : "w-full"}>
+      <div className={`mb-20 ${modal ? "w-3/4 overflow-hidden" : "w-full"}`}>
         <div className="flex flex-col gap-4">
           <ReactPlayer
             url={(data.data.data[index].video).split('&list=')[0]}
@@ -116,20 +116,6 @@ export default function Aula() {
             height="700px"
             data-test="aula-videoPlayer"
           />
-          <button
-            type="button"
-            className={modal ? "hidden" : "block"}
-            onClick={() => { setModal(true) }}
-            >
-            <Image
-              data-test="button-abrirModal"
-              className="absolute top-20 -right-24 z-50 opacity-50 hover:opacity-90 hover:right-0 duration-500"
-              src="/conteudo.png"
-              alt="botão de abrir o modal."
-              width={130}
-              height={40}
-            />
-          </button>
         </div>
         <div className={modal ? "" : "w-full flex items-center justify-center"}>
           <div className={modal ? "" : "w-9/12"}>
@@ -184,22 +170,35 @@ export default function Aula() {
         </div>
       </div>
 
-      {/* Modal */}
-      <div className={`fixed top-0 right-0 h-screen w-1/4 bg-white border-l-2 border-gray-200 shadow-lg z-50 ${modal ? "block" : "hidden"}`} data-test="modal">
-        <div className="flex items-center justify-between p-5 border-cinza_c2 border-b-2" data-test="modal-cabecalho">
-          <p className="text-xl" data-test="modal-titulo">Conteúdo do Modulo</p>
+      <div className={`bg-white border-l-2 border-gray-200 shadow-lg z-50 ${modal ? "fixed top-0 right-0 h-screen w-1/4" : "block w-10"}`} data-test="modal">
+        <div className={`flex items-center justify-between border-cinza_c2  ${modal ? "p-5 border-b-2" : "p-1"}`} data-test="modal-cabecalho">
+          <p className={`text-xl ${modal ? "" : "hidden"}`} data-test="modal-titulo" >Conteúdo do Modulo</p>
           <button type="button" onClick={() => { setModal(false) }}>
             <Image
-              className="mr-5"
+              className={`mr-5 ${modal ? "" : "hidden"}`}
+              data-test="modal-fecharModal"
               src="/x.png"
               alt="Fechar Modal"
               width={18}
               height={18}
             />
           </button>
+          <button
+            type="button"
+            className={`${modal ? "hidden" : "block"}`}
+            onClick={() => { setModal(true) }}
+            >
+            <Image
+              data-test="button-abrirModal"
+              className="pt-2 pr-2 opacity-50 hover:opacity-90 duration-500"
+              src="/seta-esquerda.png"
+              alt="botão de abrir o modal."
+              width={25}
+              height={25}
+            />
+          </button>
         </div>
-        {/* Adicionando rolagem no conteúdo do modal */}
-        <div className="overflow-y-auto h-full">
+        <div className={`overflow-y-auto h-full ${modal ? "" : "hidden"}`}>
           {data && data.data.data?.map((aula, index) => (
             <div className="flex items-center justify-start p-3" data-test={"modal-aula-" + index} key={index}>
               <Image

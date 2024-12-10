@@ -41,13 +41,13 @@ describe('Testando os caminhos felizes.', () => {
     it('Testando o modal, abrindo e fechando', () => {
 
         cy.visit('http://localhost:3000/aula?modulo_id=2')
-        cy.get('[data-test="modal-cabecalho"] > button').click()
+        cy.getByData('modal-fecharModal').click()
         cy.getByData('button-abrirModal').should('be.visible')
-        cy.get('[data-test="modal-cabecalho"] button').should('not.be.visible')
+       cy.getByData('modal-fecharModal').should('not.be.visible')
 
         cy.getByData('button-abrirModal').click()
         cy.getByData('button-abrirModal').should('not.be.visible')
-        cy.get('[data-test="modal-cabecalho"] button').should('be.visible')
+       cy.getByData('modal-fecharModal').should('be.visible')
     });
 
     it('Testando a troca de aula, selecionando outra aula para assistir', () => {

@@ -10,6 +10,7 @@ import ReactPlayer from "react-player/youtube";
 import Button from "@/components/button";
 import Image from "next/image";
 import ErrorModal from "@/components/ErrorModal";
+import './../../../global.css';
 
 env.config();
 

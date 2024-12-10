@@ -6,7 +6,6 @@ import Header from "@/components/nav-menu";
 
 env.config();
 
-
 export default function ModulosCadastrar() {
     const { isLoading, error, data } = useQuery({
         queryKey: ['repoData'],
@@ -14,20 +13,27 @@ export default function ModulosCadastrar() {
             const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + '/modulos/cadastrar')
 
             if (response.isError) {
-				throw response;
-			} else {
-				return response;
-			}
+                throw response;
+            } else {
+                return response;
+            }
         },
-    })
+    });
 
-    if (isLoading) return <span>Carregando...</span>
+    if (isLoading) {
+        return (
+            <main className="flex items-center justify-center h-screen">
+                <div className="border-t-4 border-verde border-solid w-16 h-16 rounded-full animate-spin"></div>
+            </main>
+        );
+    }
 
-    if (error) return <span>Ocorreu um erro: {error.message}</span>
-
-	return (
-		<div className="flex flex-col gap-4">
-			<Header texto="Cadastrar" link="/modulos/cadastrar" />
-		</div>
-	)
+    if (error) {
+        return <span>Ocorreu um erro: {error.message}</span>;
+    }
+    return (
+        <main className="flex flex-col gap-4">
+            <Header texto="Cadastrar" link="/modulos/cadastrar" />
+        </main>
+    );
 }

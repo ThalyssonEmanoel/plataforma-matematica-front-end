@@ -55,20 +55,6 @@
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%
   }
-  NavigationMenuList {
-    list-style: none;
-    padding: 0; 
-    margin: 0; 
-  }
-  .custom-link {
-    color: inherit;
-    text-decoration: none; 
-  }
-
-  .custom-link:hover {
-    color: blue; 
-  }
-
 }
 @layer base {
   * {

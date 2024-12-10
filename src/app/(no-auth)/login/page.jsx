@@ -1,34 +1,59 @@
 'use client'
-import { useQuery } from "@tanstack/react-query"
+
+import { useState } from "react"
+import { useMutation } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi"
+import { useRouter } from "next/navigation";
 import Image from "next/image"
 import Submit from "@/components/Submit"
 import env from "dotenv"
 import './../../../global.css';
+import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@/components/ui/label"
+import { Input } from "@/components/ui/input"
 
 env.config();
 
 export default function Login() {
-  const { isLoading, error, data } = useQuery({
-    queryKey: ['repoData'],
-    queryFn: async () => {
-      const response = await fetchApi(`${process.env.NEXT_PUBLIC_API_URL}/sua-rota`);
 
-      if (response.isError) {
-        throw response;
-      } else {
-        return response;
+  const router = useRouter();
+
+  const [matricula, setMatricula] = useState('')
+  const [senha, setSenha] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const [isError, setIsError] = useState(false)
+
+  const mutation = useMutation({
+    mutationFn: async ({ matricula, senha }) => {
+      const response = await fetchApi(
+        `${process.env.NEXT_PUBLIC_API_URL}login`,
+        "POST",
+        { matricula, senha }
+      );
+      return response.data;
+    },
+    onSuccess: (data) => {
+      if(data.error){
+        setIsError(true)
+        setMatricula("")
+        setSenha("")
+      }else{
+        router.push('/modulos')
       }
     },
   });
 
-  if (isLoading) return <span>Carregando...</span>;
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    setIsLoading(true)
+    mutation.mutate({ matricula, senha });
+    setIsLoading(false)
+  };
 
-  if (error) return <span>Ocorreu um erro: {error.message}</span>;
+  if (isLoading) return <span>Carregando...</span>;
 
   return (
     <main className="flex w-full h-screen">
-      {/* Lado esquerdo com a imagem */}
       <div className="w-1/2 h-full flex items-center justify-center bg-preto">
         <Image
           src="/m4.png"
@@ -44,40 +69,46 @@ export default function Login() {
           <h2 className="text-2xl text-center mb-10 text-preto">
             Login
           </h2>
-            <p className="text-red-600 text-sm">Matrícula ou senha incorretas!</p>
-          <form className="space-y-4">
+          {isError && <p className="text-red-600 text-sm">Matrícula ou senha incorretas!</p>}
+          <form className="space-y-4" onSubmit={handleSubmit}>
             <div>
-              <label className="block text-sm font-medium text-gray-700">
-                E-mail
-              </label>
-              <input
-                type="email"
-                placeholder="Digite seu e-mail"
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-              />
+              <Label htmlFor="matricula">
+                Matrícula
+              </Label>
+              <Input 
+                id="matricula" 
+                type="text" 
+                placeholder="Digite seu matrícula"
+                value={matricula}
+                onChange={(e) => setMatricula(e.target.value)}>
+              </Input>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <Label htmlFor="senha">
                 Senha
-              </label>
-              <input
-                type="password"
-                placeholder="Digite sua senha"
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-              />
+              </Label>
+              <Input 
+                  id="senha" 
+                  type="password" 
+                  placeholder="Digite sua senha"
+                  value={senha}
+                  onChange={(e) => setSenha(e.target.value)}>
+                    
+              </Input>
             </div>
             <div className="w-full flex items-center justify-between pt-2 pb-4">
-              <div>
-                <p>Lembrar Login</p>
+              <div className="w-1/2 flex items-center justify-start">
+                <Checkbox></Checkbox>
+                <p className="pl-2">Lembrar Login</p>
               </div>
               <button type="button" className="text-blue-600">Esqueceu sua senha?</button>
             </div>
             <div className="w-full flex items-center justify-center">
-            <Submit
-              texto="Entrar"
-              largura="15rem"
+              <Submit
+                texto="Entrar"
+                largura="15rem"
               >
-            </Submit>
+              </Submit>
             </div>
           </form>
         </div>

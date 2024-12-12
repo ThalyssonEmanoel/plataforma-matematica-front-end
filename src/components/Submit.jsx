@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import '../index.css';
+import '../global.css';
 
 
 const Submit = ({ texto, largura, onClick }) => {

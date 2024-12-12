@@ -10,6 +10,7 @@ import ReactPlayer from "react-player/youtube";
 import Button from "@/components/button";
 import Image from "next/image";
 import ErrorModal from "@/components/ErrorModal";
+import './../../../global.css';
 
 env.config();
 
@@ -36,8 +37,24 @@ export default function Aula() {
       }
     },
   })
+  
+  const { isLoading: isLoadingArquivos, error: errorArquivos, data: dataArquivos } = useQuery({
+    queryKey: ['arquivosData', index],
+    queryFn: async () => {
+      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + data.data.data[index].id);
+      
+      if (response.isError) {
+        throw response;
+      } else {
+        return response;
+      }
+    },
+    enabled: !isLoading
+  });
 
   if (data && data.data.error) {
+    console.log(data && data.data.error)
+    
     return (
       <ErrorModal
         errorCode={data.data.code}
@@ -45,20 +62,6 @@ export default function Aula() {
       />
     )
   }
-
-  const { isLoading: isLoadingArquivos, error: errorArquivos, data: dataArquivos } = useQuery({
-    queryKey: ['arquivosData', index],
-    queryFn: async () => {
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + data.data.data[index].id);
-
-      if (response.isError) {
-        throw response;
-      } else {
-        return response;
-      }
-    },
-    enabled: !isLoading,
-  });
 
   if (dataArquivos && dataArquivos.data.error) {
     return (
@@ -105,40 +108,28 @@ export default function Aula() {
 
   return (
     <main className="flex w-full">
-      <div className={modal ? "w-3/4 overflow-hidden" : "w-full"}>
+      <div className={`mb-20 ${modal ? "w-3/4 overflow-hidden" : "w-full"}`}>
         <div className="flex flex-col gap-4">
           <ReactPlayer
             url={(data.data.data[index].video).split('&list=')[0]}
             controls
             width="100%"
             height="700px"
+            data-test="aula-videoPlayer"
           />
-          <button
-            type="button"
-            className={modal ? "hidden" : "block"}
-            onClick={() => { setModal(true) }}
-          >
-            <Image
-              className="absolute top-20 -right-24 z-50 opacity-50 hover:opacity-90 hover:right-0 duration-500"
-              src="/conteudo.png"
-              alt="botão de abrir o modal."
-              width={130}
-              height={40}
-            />
-          </button>
         </div>
         <div className={modal ? "" : "w-full flex items-center justify-center"}>
           <div className={modal ? "" : "w-9/12"}>
-            <div className="flex items-center justify-between p-3">
-              <h1 className="w-full text-center text-2xl">{data && data.data.data[index].titulo}</h1>
+            <div className="flex items-center justify-between p-3"  data-test="aula-cabecalho" >
+              <h1 className="w-full text-center text-2xl" data-test="aula-titulo">{data && data.data.data[index].titulo}</h1>
               <Button className="w-1/12" texto="Finalizar" largura="10rem" onClick={nextAula}></Button>
             </div>
 
-            <p className="text-justify p-3">{data && data.data.data[index].descricao}</p>
+            <p className="text-justify p-3" data-test="aula-descricao">{data && data.data.data[index].descricao}</p>
 
             <div>
               <h2 className="pl-3 text-xl">Conteúdo em arquivo</h2>
-              {dataArquivos && dataArquivos.data.data?.map((arquivo) => {
+              {dataArquivos && dataArquivos.data.data?.map((arquivo, index) => {
                 if (arquivo.tipo == "conteúdo") {
                   return (
                     <div key={arquivo.url} className="flex items-center p-3">
@@ -148,7 +139,7 @@ export default function Aula() {
                         width={24}
                         height={24}
                       />
-                      <button type="button" onClick={() => baixarArquivo(arquivo.url)} className="pl-2 text-sm">
+                      <button type="button" onClick={() => baixarArquivo(arquivo.url)} className="pl-2 text-sm" data-test={"aula-conteudo-" + index}>
                         {arquivo.url.split('/').pop()}
                       </button>
                     </div>
@@ -157,7 +148,7 @@ export default function Aula() {
                 return null
               })}
               <h3 className="pt-3 pl-3">Gabarito</h3>
-              {dataArquivos && dataArquivos.data.data?.map((arquivo) => {
+              {dataArquivos && dataArquivos.data.data?.map((arquivo, index) => {
                 if (arquivo.tipo == "gabarito") {
                   return (
                     <div key={arquivo.url} className="flex items-center p-3">
@@ -167,7 +158,7 @@ export default function Aula() {
                         width={24}
                         height={24}
                       />
-                      <button type="button" onClick={() => baixarArquivo(arquivo.url)} className="pl-2 text-sm">
+                      <button type="button" onClick={() => baixarArquivo(arquivo.url)} className="pl-2 text-sm" data-test={"aula-gabarito-" + index}>
                         {arquivo.url.split('/').pop()}
                       </button>
                     </div>
@@ -180,24 +171,37 @@ export default function Aula() {
         </div>
       </div>
 
-      {/* Modal */}
-      <div className={`fixed top-0 right-0 h-screen w-1/4 bg-white border-l-2 border-gray-200 shadow-lg z-50 ${modal ? "block" : "hidden"}`}>
-        <div className="flex items-center justify-between p-5 border-cinza_c2 border-b-2">
-          <p className="text-xl">Conteúdo do Modulo</p>
+      <div className={`bg-white border-l-2 border-gray-200 shadow-lg z-50 ${modal ? "fixed top-0 right-0 h-screen w-1/4" : "block w-10"}`} data-test="modal">
+        <div className={`flex items-center justify-between border-cinza_c2  ${modal ? "p-5 border-b-2" : "p-1"}`} data-test="modal-cabecalho">
+          <p className={`text-xl ${modal ? "" : "hidden"}`} data-test="modal-titulo" >Conteúdo do Modulo</p>
           <button type="button" onClick={() => { setModal(false) }}>
             <Image
-              className="mr-5"
+              className={`mr-5 ${modal ? "" : "hidden"}`}
+              data-test="modal-fecharModal"
               src="/x.png"
               alt="Fechar Modal"
               width={18}
               height={18}
             />
           </button>
+          <button
+            type="button"
+            className={`${modal ? "hidden" : "block"}`}
+            onClick={() => { setModal(true) }}
+            >
+            <Image
+              data-test="button-abrirModal"
+              className="pt-2 pr-2 opacity-50 hover:opacity-90 duration-500"
+              src="/seta-esquerda.png"
+              alt="botão de abrir o modal."
+              width={25}
+              height={25}
+            />
+          </button>
         </div>
-        {/* Adicionando rolagem no conteúdo do modal */}
-        <div className="overflow-y-auto h-full">
+        <div className={`overflow-y-auto h-full ${modal ? "" : "hidden"}`}>
           {data && data.data.data?.map((aula, index) => (
-            <div className="flex items-center justify-start p-3" key={index}>
+            <div className="flex items-center justify-start p-3" data-test={"modal-aula-" + index} key={index}>
               <Image
                 src="/check.png"
                 alt="imagem se um pdf."

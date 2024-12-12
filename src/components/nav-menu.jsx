@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
-import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu";
+import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu";
 import Image from 'next/image';
-import '../index.css';
+import '../global.css';
 
 const Header = ({ texto, link, mainPage }) => {
   //Caso haja mais de 3 links no nav-bar, adicionar uma nova <li><a>

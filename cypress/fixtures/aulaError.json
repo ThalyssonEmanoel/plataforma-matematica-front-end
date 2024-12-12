@@ -1,0 +1,11 @@
+{
+    "data": [],
+    "error": true,
+    "code": 404,
+    "message": "O recurso solicitado não foi encontrado no servidor.",
+    "errors": [
+      {
+        "message": "Nenhuma aula encontrada."
+      }
+    ]
+  }

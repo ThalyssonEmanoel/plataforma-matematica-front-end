@@ -22,10 +22,10 @@ export default function ModulosCadastrar() {
 
     if (isLoading) {
         return (
-            <main className="flex items-center justify-center h-screen">
-                <div className="border-t-4 border-verde border-solid w-16 h-16 rounded-full animate-spin"></div>
-            </main>
-        );
+          <main className="flex items-center justify-center h-screen">
+              <div className="border-t-4 border-verde border-solid w-16 h-16 rounded-full animate-spin"></div>
+          </main>
+        )
     }
 
     if (error) {
@@ -33,7 +33,17 @@ export default function ModulosCadastrar() {
     }
     return (
         <main className="flex flex-col gap-4">
-            <Header texto="Cadastrar" link="/modulos/cadastrar" />
+            <Header 
+            texto={{
+                nome1: "Módulos", 
+                nome2: "Usuários",
+                nome3:"Criando Módulo" }} 
+            link={{
+                n1:"/modulos",
+                n2:"/usuarios",
+                n3:"/modulos/cadastrar"}}
+            mainPage="nome3"  
+            />
         </main>
     );
 }

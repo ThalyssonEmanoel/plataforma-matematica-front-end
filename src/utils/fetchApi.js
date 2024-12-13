@@ -1,4 +1,4 @@
-export async function fetchApi(url, method, body = null) {
+export async function fetchApi(url, method, body=null) {
     try {
         const options = {
             method: method,

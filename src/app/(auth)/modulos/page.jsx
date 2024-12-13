@@ -12,7 +12,7 @@ export default function Modulos() {
     const { isLoading, error, data } = useQuery({
         queryKey: ['repoData'],
         queryFn: async () => {
-            const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'sua rota')
+            const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'modulos')
 
             if (response.isError) {
 				throw response;

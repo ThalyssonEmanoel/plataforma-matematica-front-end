@@ -1,17 +1,13 @@
 'use client';
 
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
+import './../global.css';
 
 export default function LayoutEventos({ children }) {
   return (
     <html>
       <ReactQueryProvider>
-        <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Varela&display=swap"
-          rel="stylesheet"/>
-        </head>
-        <body>
+        <body className="overflow-x-hidden">
             {children}
         </body>
       </ReactQueryProvider>

@@ -10,7 +10,7 @@ export default function ModulosCadastrar() {
     const { isLoading, error, data } = useQuery({
         queryKey: ['repoData'],
         queryFn: async () => {
-            const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + '/modulos/cadastrar')
+            const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'modulos/cadastrar')
 
             if (response.isError) {
                 throw response;

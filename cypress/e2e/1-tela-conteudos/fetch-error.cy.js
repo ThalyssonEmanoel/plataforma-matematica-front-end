@@ -1,6 +1,14 @@
 describe('Testando os caminhos felizes.', () => {
     it('Acessando um modulo que não contém aulas.', () => {
-        cy.visit('http://localhost:3000/aula?modulo_id=29889867')
+        cy.visit('http://localhost:3000/aula?modulo_id=1000')
+
+
+        cy.fixture('aulaError.json').then((mockData) => {
+            cy.intercept('GET', 'http://localhost:3051/aula?perPage=1000&modulo_id=1000', {
+              statusCode: 200,
+              body: mockData,
+            }).as('getData');
+        });
 
         
         cy.getByData('error-modal').should('be.visible')
@@ -10,7 +18,7 @@ describe('Testando os caminhos felizes.', () => {
         cy.get('[data-test="error-redirect"] button').click()
     })
 
-    it('Acessando um modulo que não contém aulas.', () => {
+    it('Acessando um modulo que não contém arquivos.', () => {
         cy.visit('http://localhost:3000/aula?modulo_id=2')
 
         cy.fixture('arquivosError.json').then((mockData) => {

@@ -20,7 +20,7 @@ function baixarArquivo(url) {
 
 export default function Aula() {
   const [modal, setModal] = useState(true)
-  const [index, setIndex] = useState(0)
+  const [indexAula, setIndex] = useState(0)
 
   const searchParams = useSearchParams()
   const modulo_id = searchParams.get('modulo_id')
@@ -28,9 +28,10 @@ export default function Aula() {
   const { isLoading, error, data } = useQuery({
     queryKey: ['repoData'],
     queryFn: async () => {
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&modulo_id=' + modulo_id)
+      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&modulo_id=' + modulo_id, "GET")
 
       if (response.isError) {
+        console.log(response)
         throw response;
       } else {
         return response;
@@ -39,9 +40,10 @@ export default function Aula() {
   })
   
   const { isLoading: isLoadingArquivos, error: errorArquivos, data: dataArquivos } = useQuery({
-    queryKey: ['arquivosData', index],
+    
+    queryKey: ['arquivosData', indexAula],
     queryFn: async () => {
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + data.data.data[index].id);
+      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + data.data.data[indexAula].id,"GET");
       
       if (response.isError) {
         throw response;
@@ -50,7 +52,7 @@ export default function Aula() {
       }
     },
     enabled: !isLoading
-  });
+  })
 
   if (data && data.data.error) {
     console.log(data && data.data.error)
@@ -101,31 +103,31 @@ export default function Aula() {
   }
 
   const nextAula = () => {
-    if (data && index < data.data.data.length - 1) {
-      setIndex(index + 1);
+    if (data && indexAula < data.data.data.length - 1) {
+      setIndex(indexAula + 1);
     }
   };
 
   return (
-    <main className="flex w-full">
+    <main className="flex w-full overflow-hidden">
       <div className={`mb-20 ${modal ? "w-3/4 overflow-hidden" : "w-full"}`}>
         <div className="flex flex-col gap-4">
           <ReactPlayer
-            url={(data.data.data[index].video).split('&list=')[0]}
+            url={(data.data.data[indexAula].video).split('&list=')[0]}
             controls
             width="100%"
             height="700px"
             data-test="aula-videoPlayer"
           />
         </div>
-        <div className={modal ? "" : "w-full flex items-center justify-center"}>
+        <div className={modal ? "p-3" : "w-full flex items-center justify-center"}>
           <div className={modal ? "" : "w-9/12"}>
             <div className="flex items-center justify-between p-3"  data-test="aula-cabecalho" >
-              <h1 className="w-full text-center text-2xl" data-test="aula-titulo">{data && data.data.data[index].titulo}</h1>
-              <Button className="w-1/12" texto="Finalizar" largura="10rem" onClick={nextAula}></Button>
+              <h1 className="w-full text-center text-2xl" data-test="aula-titulo">{data && data.data.data[indexAula].titulo}</h1>
+              <Button className="w-1/12" texto="Marcar como feito" largura="10rem" onClick={nextAula}></Button>
             </div>
 
-            <p className="text-justify p-3" data-test="aula-descricao">{data && data.data.data[index].descricao}</p>
+            <p className="text-justify p-3" data-test="aula-descricao">{data && data.data.data[indexAula].descricao}</p>
 
             <div>
               <h2 className="pl-3 text-xl">Conteúdo em arquivo</h2>
@@ -201,14 +203,14 @@ export default function Aula() {
         </div>
         <div className={`overflow-y-auto h-full ${modal ? "" : "hidden"}`}>
           {data && data.data.data?.map((aula, index) => (
-            <div className="flex items-center justify-start p-3" data-test={"modal-aula-" + index} key={index}>
+            <div className={`flex items-center justify-start p-3 ${index == indexAula ? "bg-gray-200" : ""}`} data-test={"modal-aula-" + index} key={index}>
               <Image
                 src="/check.png"
                 alt="imagem se um pdf."
-                width={18}
-                height={18}
+                width={22}
+                height={22}
               />
-              <button className="ml-3 text-left" onClick={() => { setIndex(index) }}>
+              <button className={`ml-3 text-left`} onClick={() => { setIndex(index) }}>
                 {aula.titulo}
               </button>
             </div>

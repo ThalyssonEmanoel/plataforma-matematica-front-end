@@ -17,6 +17,7 @@ import Header from "@/components/nav-menu"
 import { fetchApi } from "@/utils/fetchApi";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { moduloSchema } from "../../../../schemas/moduloSchemas.js";
+import CustomCard from "@/components/card.jsx";
 
 export default function ModulosCadastrar() {
   const { isLoading, error, data } = useQuery({
@@ -74,7 +75,14 @@ export default function ModulosCadastrar() {
     mainPage="nome3"
   />
   <div className="flex flex-row flex-grow">
-    <div className="flex w-1/2"></div>
+    <div className="flex w-1/2">
+      <CustomCard
+        titulo="Título do Módulo"
+        description="Lizards are a widespread group of squamate reptiles, with over 6,000
+            species, ranging across all continents except Antarctica"
+        img="/random_people.jpg"
+      />
+    </div>
     <div className="flex w-1/2 bg-neutral-800 text-white items-center justify-center border-t-4 border-zinc-400">
       <div className="w-1/2 flex flex-col items-center">
         <h1 className="font-varela text-4xl text-center mb-10">Criar módulo</h1>  

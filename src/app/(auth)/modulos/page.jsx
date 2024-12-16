@@ -1,64 +1,58 @@
-'use client'
+'use client';
 import InputBusca from "@/components/InputBuscaPadrao";
 import InputFiltro from "@/components/InputFiltroPadrao";
+import CardModulo from "@/components/CardModulo";
 import { useQuery } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi";
-import env from "dotenv"
+import env from "dotenv";
 import Header from "@/components/nav-menu";
 
 env.config();
 
+// Colocar esse env la no fetchApi
+let route = process.env.NEXT_PUBLIC_API_URL;
+
 export default function Modulos() {
     const { isLoading, error, data } = useQuery({
-        queryKey: ['repoData'],
+        queryKey: ["getModulos"],
         queryFn: async () => {
-            const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'modulos')
+            const response = await fetchApi(route + "modulo");
 
             if (response.isError) {
-                throw response;
+                throw response.error;
             } else {
                 return response;
             }
         },
+        enabled: route ? true : false,
     });
 
     if (isLoading) return <span>Carregando...</span>;
-
     if (error) return <span>Ocorreu um erro: {error.message}</span>;
 
-    console.log("Resposta da API:", data); // Depuração do retorno
-
-    // Verifique se data é um array ou ajuste conforme necessário
-    const lista = Array.isArray(data?.data) ? data.data : [];
-
     return (
-        <div className="flex flex-col gap-4 p-4">
-            <Header 
-            texto={{
-                nome1: "Módulos", 
-                nome2: "Usuários" }} 
-            link={{
-                n1:"/modulos",
-                n2:"/usuarios"}}
-            mainPage="nome1"  
+        <div className="flex flex-col gap-6 p-0">
+            {/* Header */}
+            <Header
+                texto={{ nome1: "Módulos", nome2: "Usuários" }}
+                link={{ n1: "/modulos", n2: "/usuarios" }}
+                mainPage="nome1"
             />
-            {/* InputBusca */}
-            <InputBusca />
 
-               {/* InputFiltro */}
-                 <InputFiltro />
+            {/* Input de busca e filtro */}
+            <div className="flex gap-4 items-center">
+                <InputFiltro />
+                <InputBusca />
+                
+            </div>
 
-            {/* Renderizando dados */}
-            <div>
-                {lista.length > 0 ? (
-                    lista.map((item, index) => (
-                        <div key={index} className="p-2 border-b border-gray-300">
-                            {item.nome || "Sem nome disponível"}
-                        </div>
-                    ))
-                ) : (
-                    <span>Nenhum dado encontrado</span>
-                )}
+
+           
+            {/* Lista de módulos */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {data?.data?.map((modulo) => (
+                    <CardModulo key={modulo.id} titulo={modulo.titulo} descricao={modulo.descricao} />
+                ))}
             </div>
         </div>
     );

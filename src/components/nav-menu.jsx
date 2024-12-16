@@ -24,7 +24,7 @@ export const useUserData = () => {
       if (response.isError) {
         console.log(response);
         
-        throw response;
+        throw response.error;
       }
       return response;
     },
@@ -41,10 +41,11 @@ const getInitials = (nome) => {
 const Header = ({ texto, link, mainPage }) => {
 
   const { data } = useUserData();
-  console.log(data.data.data?.nome);
-  const nome = data.data.data?.nome;
-  const matricula = data.data.data?.matricula;
+
+  const nome = data?.data?.nome;
+  const matricula = data?.data?.matricula;
   const iniciais = getInitials(nome);
+
   return (
     <div className='bg-neutral-800 p-5 flex flex-row justify-between items-center'>
       <div className="text-white no-underline mr-16 ml-32 font-varela text-xl">

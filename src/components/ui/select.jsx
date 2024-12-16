@@ -22,7 +22,7 @@ const SelectTrigger = React.forwardRef(({ className, children, ...props }, ref) 
     {...props}>
     {children}
     <SelectPrimitive.Icon asChild>
-      <CircleX className="h-4 w-4 opacity-50" />
+      <CircleX className="h-4 w-4 " />
     </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
 ))

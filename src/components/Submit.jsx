@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
-import '../index.css';
+import '../global.css';
 
 
-const Submit = ({ texto, largura, onClick }) => {
+const Submit = ({ texto, largura, onClick, ...props}) => {
   return (
     <button type="submit" 
             onClick={onClick}
@@ -19,7 +19,8 @@ const Submit = ({ texto, largura, onClick }) => {
                       shadow-xl 
                       hover:text-white
                       hover:bg-verde_escuro 
-                      duration-300">
+                      duration-300"
+                      {...props}>
       {texto}
     </button>
   );

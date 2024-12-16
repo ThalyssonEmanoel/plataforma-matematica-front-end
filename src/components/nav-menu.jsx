@@ -20,7 +20,7 @@ export const useUserData = () => {
   return useQuery({
     queryKey: ['repoData'],
     queryFn: async () => {
-      const response = await fetchApi('http://localhost:3051/usuario/5');
+      const response = await fetchApi('http://localhost:3051/usuario/2');
       if (response.isError) {
         console.log(response);
         
@@ -38,8 +38,8 @@ const getInitials = (nome) => {
   const segundaLetra = palavras[1]?.[0]?.toUpperCase() || "";
   return `${primeiraLetra}${segundaLetra}`;
 };
-const Header = ({ texto, link, mainPage }) => {
 
+const Header = ({ texto, link, mainPage }) => {
   const { data } = useUserData();
   console.log(data);
   
@@ -47,11 +47,11 @@ const Header = ({ texto, link, mainPage }) => {
   const matricula = data.data.data?.matricula;
   const iniciais = getInitials(nome);
   return (
-    <div className='bg-neutral-800 p-5 flex flex-row justify-between items-center'>
+    <main className='bg-neutral-800 p-5 flex flex-row justify-between items-center'>
       <div className="text-white no-underline mr-16 ml-32 font-varela text-xl">
         <ul className="flex items-center">
           <li className="mr-16">
-            <a href="/" className="inline-block leading-none">
+            <a href="/">
               <Image src="/icon-4m.png" alt="icon for 4m" width={75} height={75} />
             </a>
           </li>
@@ -72,7 +72,7 @@ const Header = ({ texto, link, mainPage }) => {
           </li>
         </ul>
       </div>
-      <div className="mr-36 hover:bg-zinc-600 hover:rounded-full active:bg-verde_escuro rounded-full">
+      <div className="mr-36 hover:bg-zinc-600 hover:rounded-full active:bg-verde_escuro rounded-full ">
         <DropdownMenu>
           <DropdownMenuTrigger className='flex items-center'>
             <Avatar>
@@ -83,18 +83,18 @@ const Header = ({ texto, link, mainPage }) => {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52 bg-zinc-700 text-white rounded-lg border-zinc-600 mt-5">  
             <DropdownMenuItem>
-              <DropdownMenuLabel>Nome: <span className="font-normal">{nome}</span></DropdownMenuLabel>
+              <DropdownMenuLabel className="text-xl">Nome: <span className="font-normal ">{nome}</span></DropdownMenuLabel>
             </DropdownMenuItem>
             <DropdownMenuItem >
-              <DropdownMenuLabel>Matrícula: <span className="font-normal">{matricula}</span></DropdownMenuLabel>
+              <DropdownMenuLabel className="text-xl">Matrícula: <span className="font-normal">{matricula}</span></DropdownMenuLabel>
             </DropdownMenuItem>
             <a href="/login">
-              <DropdownMenuItem className="text-red-600 text-sm pl-5">Alterar senha</DropdownMenuItem>
+              <DropdownMenuItem className="text-red-600 text-lg pl-5 hover:cursor-pointer">Alterar senha</DropdownMenuItem>
             </a>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-    </div>
+    </main>
   );
 };
 

@@ -8,7 +8,7 @@ import PropTypes from 'prop-types';
 
 const CustomCard = ({ titulo, description, img}) => {
   return (
-    <Card sx={{ maxWidth: 400 }}>
+    <Card sx={{ maxWidth: 400, ":hover": { boxShadow: 3 }, border: 1, borderColor: 'gray' }}>
       <CardActionArea>
         <CardMedia
           component="img"
@@ -16,11 +16,11 @@ const CustomCard = ({ titulo, description, img}) => {
           image={img}
           alt={titulo}
         />
-        <CardContent>
-          <Typography gutterBottom variant="h5" component="div">
+        <CardContent sx={{ backgroundColor: 'grey.900' }}>
+          <Typography gutterBottom variant="h5" component="div" sx={{ color: 'white' }}>
             {titulo}
           </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          <Typography variant="body2" sx={{ color: 'white' }}>
             {description}
           </Typography>
         </CardContent>

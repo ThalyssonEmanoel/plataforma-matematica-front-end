@@ -38,8 +38,7 @@ export default function Login() {
         setMatricula("")
         setSenha("")
       }else{
-        console.log("logou")
-        // router.push('/modulos')
+        router.push('/modulos')
       }
     },
   });

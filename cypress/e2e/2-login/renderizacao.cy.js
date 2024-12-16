@@ -31,12 +31,14 @@ describe('Testando os caminhos tristes.', () => {
 
 describe('Testando um usuário válido.', () => {
     it('Não deve permitir realizar login com credenciais inválidas.', () => {
-
         cy.visit('http://localhost:3000/login')
 
         cy.getByData('input-matricula').type('12345')
         cy.getByData('input-senha').type('senhatest')
         cy.getByData('form-submit').click()
+
+        cy.url().should('include', '/modulos')
+
     })
 })
 

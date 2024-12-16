@@ -51,7 +51,7 @@ export default function Modulos() {
             {/* Lista de módulos */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {data?.data?.map((modulo) => (
-                    <CardModulo key={modulo.id} titulo={modulo.titulo} descricao={modulo.descricao} />
+                    <CardModulo key={modulo.id} titulo={modulo.titulo} descricao={modulo.descricao} image={modulo.image} />
                 ))}
             </div>
         </div>

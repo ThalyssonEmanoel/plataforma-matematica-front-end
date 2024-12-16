@@ -20,7 +20,7 @@ export const useUserData = () => {
   return useQuery({
     queryKey: ['repoData'],
     queryFn: async () => {
-      const response = await fetchApi('http://localhost:3051/usuario/1');
+      const response = await fetchApi('http://localhost:3051/usuario/3');
       if (response.isError) {
         console.log(response);
         
@@ -32,7 +32,7 @@ export const useUserData = () => {
 };
 
 const getInitials = (nome) => {
-  if (!nome) return ""; // Caso o nome seja indefinido ou vazio
+  if (!nome) return ""; 
   const palavras = nome.trim().split(" ");
   const primeiraLetra = palavras[0]?.[0]?.toUpperCase() || "";
   const segundaLetra = palavras[1]?.[0]?.toUpperCase() || "";
@@ -41,7 +41,8 @@ const getInitials = (nome) => {
 const Header = ({ texto, link, mainPage }) => {
 
   const { data } = useUserData();
-  console.log(data.data.data?.nome);
+  console.log(data);
+  
   const nome = data.data.data?.nome;
   const matricula = data.data.data?.matricula;
   const iniciais = getInitials(nome);
@@ -76,7 +77,7 @@ const Header = ({ texto, link, mainPage }) => {
           <DropdownMenuTrigger className='flex items-center'>
             <Avatar>
               <AvatarImage src='/default-avatar.jpg' />{/* Atualizar futuramente para pegar o avatar do usuário */}
-              <AvatarFallback className="text-white bg-verde">{iniciais}</AvatarFallback>
+              <AvatarFallback className="text-white bg-verde text-xl">{iniciais}</AvatarFallback>
             </Avatar>
             <ChevronDown className="ml-1 text-white" />
           </DropdownMenuTrigger>

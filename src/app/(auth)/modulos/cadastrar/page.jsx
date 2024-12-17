@@ -3,7 +3,8 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { useQuery } from "@tanstack/react-query";
-import Button from "@/components/button";
+// import Button from "@/components/button";
+import { Button } from "@/components/ui/button"
 import {
   Form,
   FormControl,
@@ -18,12 +19,13 @@ import { fetchApi } from "@/utils/fetchApi";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { moduloSchema } from "../../../../schemas/moduloSchemas.js";
 import CustomCard from "@/components/card.jsx";
+import React from "react";
 
 export default function ModulosCadastrar() {
   const { isLoading, error, data } = useQuery({
     queryKey: ['repoData'],
     queryFn: async () => {
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'modulos/cadastrar')
+      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'modulos', 'POST')
 
       if (response.isError) {
         throw response;
@@ -43,7 +45,7 @@ export default function ModulosCadastrar() {
     },
   });
 
-  const { watch } = form;
+  const { watch, setValue } = form;
   const moduleName = watch("moduleName");
   const moduleDescription = watch("moduleDescription");
   const imageCard = watch("imageCard");
@@ -133,7 +135,8 @@ export default function ModulosCadastrar() {
                   control={form.control}
                   name="imageCard"
                   render={({ field }) => (
-                    <FormItem className="flex items-center pb-5 pl-2">
+                    <FormItem>
+                      <div className="flex items-center pb-5 pl-2">
                       <FormControl>
                         <Input
                           id="picture"
@@ -142,7 +145,8 @@ export default function ModulosCadastrar() {
                         />
                       </FormControl>
                       <FormLabel className="ml-4 mt-10 text-lg">Aperte o botão e insira uma imagem</FormLabel>
-                      <FormMessage />
+                      </div>
+                      <FormMessage className="pl-4 mt-5" />
                     </FormItem>
                   )}
                 />
@@ -151,16 +155,16 @@ export default function ModulosCadastrar() {
                   name="turma"
                   render={({ field }) => (
                     <FormItem>
-                      <Select>
+                      <Select onValueChange={(value) => setValue("turma", value)}>
                         <FormLabel className="text-base">Relacionar ano</FormLabel>
-                        <SelectTrigger className="w-[130px] mr-64 text-lg mb-8">
-                          <SelectValue placeholder="Série" {...field} />
+                        <SelectTrigger className="w-[130px] mr-64 text-lg mb-2">
+                          <SelectValue placeholder="Série" />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectGroup>
-                            <SelectItem value="ano1">1º Ano</SelectItem>
-                            <SelectItem value="ano2">2º Ano</SelectItem>
-                            <SelectItem value="ano3">3º Ano</SelectItem>
+                            <SelectItem value="1">1º Ano</SelectItem>
+                            <SelectItem value="2">2º Ano</SelectItem>
+                            <SelectItem value="3">3º Ano</SelectItem>
                           </SelectGroup>
                         </SelectContent>
                         <FormMessage />
@@ -168,7 +172,11 @@ export default function ModulosCadastrar() {
                     </FormItem>
                   )}
                 />
-                <Button texto="Criar" tipo="submit" largura="15rem" />
+                <Button 
+                type="submit" 
+                className="btn h-10 border border-cinza_c2 bg-verde rounded text-sm shadow-xlhover:text-white hover:bg-verde_escuro duration-300 w-60 text-black" 
+                >Criar</Button>
+                {/* <Button texto="Criar" tipo="submit" largura="15rem" /> */}
               </form>
             </Form>
           </div>

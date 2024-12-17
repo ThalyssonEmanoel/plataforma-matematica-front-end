@@ -20,7 +20,7 @@ const CustomCard = ({ titulo, description, img}) => {
           <Typography gutterBottom variant="h5" component="div" sx={{ color: 'white' }}>
             {titulo}
           </Typography>
-          <Typography variant="body2" sx={{ color: 'white' }}>
+          <Typography variant="body2" sx={{ color: 'white', wordWrap: 'break-word', overflowWrap: 'break-word' }}>
             {description}
           </Typography>
         </CardContent>

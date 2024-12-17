@@ -7,13 +7,13 @@ const Input = React.forwardRef(({ className, type, placeholder, ...props }, ref)
   if (type === "file") {
     return (
       <label className="cursor-pointer p-1">
-        <ImagePlus className="h-24 w-24 border-4 border-white rounded-3xl p-4 -mb-8 " />
-        <input
-          type={type}
-          className="hidden"
-          ref={ref}
-          {...props}
-        />
+      <ImagePlus className="h-20 w-20 border-2 border-white rounded-3xl p-4 -mb-8 hover:shadow-md hover:shadow-white active:shadow-lg active:shadow-white" />
+      <input
+        type={type}
+        className="hidden"
+        ref={ref}
+        {...props}
+      />
       </label>
     )
   }

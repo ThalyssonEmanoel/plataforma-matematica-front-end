@@ -16,20 +16,20 @@ import env from "dotenv"
 
 env.config();
 
-export const useUserData = () => {
-  return useQuery({
-    queryKey: ['repoData'],
-    queryFn: async () => {
-      const response = await fetchApi('http://localhost:3051/usuario/2');
-      if (response.isError) {
-        console.log(response);
+// export const useUserData = () => {
+//   return useQuery({
+//     queryKey: ['repoData'],
+//     queryFn: async () => {
+//       const response = await fetchApi('http://localhost:3051/usuario/1');
+//       if (response.isError) {
+//         console.log(response);
         
-        throw response;
-      }
-      return response;
-    },
-  });
-};
+//         throw response;
+//       }
+//       return response;
+//     },
+//   });
+// };
 
 const getInitials = (nome) => {
   if (!nome) return ""; 
@@ -39,12 +39,9 @@ const getInitials = (nome) => {
   return `${primeiraLetra}${segundaLetra}`;
 };
 
-const Header = ({ texto, link, mainPage }) => {
-  const { data } = useUserData();
-  console.log(data);
-  
-  const nome = data.data.data?.nome;
-  const matricula = data.data.data?.matricula;
+  // const { data } = useUserData();
+  const nome = 'Professor'
+  const matricula = "20200102034"
   const iniciais = getInitials(nome);
   return (
     <main className='bg-neutral-800 p-5 flex flex-row justify-between items-center'>

@@ -15,7 +15,6 @@ export async function fetchApi(url, method, body = null) {
 
         const data = await response.json();
         
-        // A requisição não irá cair no catch, apenas se der erro no front-end o erro da api deve se validado aqui do try
         if (data.error) {
             return {
                 code: data.code,

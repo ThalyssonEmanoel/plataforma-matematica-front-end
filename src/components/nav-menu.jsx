@@ -40,7 +40,6 @@ const getInitials = (nome) => {
 };
 
 const Header = ({ texto, link, mainPage }) => {
-
   // const { data } = useUserData();
   const nome = 'Professor'
   const matricula = "20200102034"

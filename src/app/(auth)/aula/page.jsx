@@ -107,11 +107,11 @@ export default function Aula() {
             texto={{
                 nome1: "Módulos", 
                 nome2: "Usuários",
-                nome3: "Criando Módulo" }} 
+                nome3: "Conteúdo" }} 
             link={{
                 n1:"/modulos",
                 n2:"/usuarios",
-                n3:"/modulos/cadastrar"}}
+                n3:"/aula?modulo_id=2"}}
             mainPage="nome3"  
             >
 

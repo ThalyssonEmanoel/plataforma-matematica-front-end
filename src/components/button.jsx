@@ -15,7 +15,7 @@ const Button = ({ texto, largura, onClick }) => {
                   rounded 
                   text-sm 
                   shadow-xl 
-                  hover:text-white
+                  hover:text-white 
                   hover:bg-verde_escuro 
                   duration-300" >
       {texto}

@@ -1,15 +1,90 @@
-import React from "react";
+"use client"
 
-const InputFiltro = () => {
-    return (
-        <div className="border border-gray-300 rounded-md w-44 p-1 flex items-center">
-            <input
-                type="text"
-                placeholder="Filtrar por ano"
-                className="w-full outline-none text-gray-700 text-sm"
-            />
-        </div>
-    );
-};
+import * as React from "react"
+import { Check, ChevronsUpDown } from "lucide-react"
 
-export default InputFiltro;
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+
+const frameworks = [
+  {
+    value: "1º Ano",
+    label: "1º Ano"
+  },
+  {
+    value: "2º Ano",
+    label: "2º Ano"
+  },
+  {
+    value: "3º Ano",
+    label: "3º Ano"
+  },
+  {
+    value: "Graduação",
+    label: "Graduação"
+  }
+]
+
+export function ComboboxDemo() {
+  const [open, setOpen] = React.useState(false)
+  const [value, setValue] = React.useState("")
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          role="combobox"
+          aria-expanded={open}
+          className="w-[200px] justify-between h-10 border border-gray-300 "
+        >
+          {value
+            ? frameworks.find((framework) => framework.value === value)?.label
+            : "Filtrar por ano"}
+          <ChevronsUpDown className="opacity-50" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-[200px] p-0">
+        <Command>
+          <CommandInput placeholder="Search framework..." />
+          <CommandList>
+            <CommandEmpty>No framework found.</CommandEmpty>
+            <CommandGroup>
+              {frameworks.map((framework) => (
+                <CommandItem
+                  key={framework.value}
+                  value={framework.value}
+                  onSelect={(currentValue) => {
+                    setValue(currentValue === value ? "" : currentValue)
+                    setOpen(false)
+                  }}
+                >
+                  {framework.label}
+                  <Check
+                    className={cn(
+                      "ml-auto",
+                      value === framework.value ? "opacity-100" : "opacity-0"
+                    )}
+                  />
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  )
+}

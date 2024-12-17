@@ -10,7 +10,7 @@ env.config();
 
 export default function Modulos() {
     const { isLoading, error, data } = useQuery({
-        queryKey: ['repoData'],
+        queryKey: ['testedata'],
         queryFn: async () => {
             const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'sua rota')
 

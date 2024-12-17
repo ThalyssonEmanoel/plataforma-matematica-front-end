@@ -18,7 +18,7 @@ env.config();
 
 export const useUserData = () => {
   return useQuery({
-    queryKey: ['repoData'],
+    queryKey: ['navData'],
     queryFn: async () => {
       const response = await fetchApi('http://localhost:3051/usuario/1');
       if (response.isError) {

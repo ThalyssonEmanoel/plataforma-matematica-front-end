@@ -1,5 +1,12 @@
-const CardModulo = ({ titulo, descricao,image }) => {
+'use client'
+import { useRouter } from "next/navigation";
+  
+const CardModulo = ({ titulo, descricao,image,id }) => {
+    const router = useRouter();
+
     return (
+        <button onClick={() => {router.push(`/aula?modulo_id=${id}`)}}>
+
         <div className="bg-white shadow-md rounded-lg overflow-hidden max-w-sm">
             {/* Imagem */}
             <div className="h-40 bg-gray-200">
@@ -7,7 +14,7 @@ const CardModulo = ({ titulo, descricao,image }) => {
                     src={image}
                     alt="Imagem do módulo"
                     className="w-full h-full object-cover"
-                />
+                    />
             </div>
 
             {/* Conteúdo */}
@@ -20,6 +27,7 @@ const CardModulo = ({ titulo, descricao,image }) => {
                 </p>
             </div>
         </div>
+    </button>
     );
 };
 

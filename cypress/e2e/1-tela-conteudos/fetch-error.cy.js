@@ -9,13 +9,13 @@ describe('Testando os caminhos felizes.', () => {
               body: mockData,
             }).as('getData');
         });
-
         
         cy.getByData('error-modal').should('be.visible')
         cy.getByData('error-codigo').should('exist').and('have.text', 'Código do erro: 404')
         cy.getByData('error-menssage').should('exist').and('have.text', 'Mensagem: Nenhuma aula encontrada.')
 
         cy.get('[data-test="error-redirect"] button').click()
+        cy.url().should('include', '/modulos')
     })
 
     it('Acessando um modulo que não contém arquivos.', () => {
@@ -35,5 +35,6 @@ describe('Testando os caminhos felizes.', () => {
         cy.getByData('error-menssage').should('exist').and('have.text', 'Mensagem: Nenhum arquivo encontrado.')
 
         cy.get('[data-test="error-redirect"] button').click()
+        cy.url().should('include', '/modulos')
     })
 })

@@ -1,24 +1,38 @@
-export async function fetchApi(url, method) {
+export async function fetchApi(url, method, body = null) {
     try {
-        const response = await fetch(url, {
+        const options = {
             method: method,
             headers: {
                 "Content-type": "application/json",
-            }
-        });
+            },
+        };
+
+        if (method !== "GET" && body) {
+            options.body = JSON.stringify(body);
+        }
+
+        const response = await fetch(url, options);
 
         const data = await response.json();
-
-        return {
-            data: data,
-            isError: false,
-            error: null
+        
+        if (data.error) {
+            return {
+                code: data.code,
+                data: data.data,
+                isError: data.error,
+                error: data.errors,
+                message: data.message
+            };
         }
+
+        return data;
     } catch (error) {
+
+        console.log(error)
         return {
             data: [],
             isError: true,
-            error: [{ message: error?.message || "Erro inesperado" }]
-        }
+            error: [{ message: error?.message || "Erro inesperado" }],
+        };
     }
 }

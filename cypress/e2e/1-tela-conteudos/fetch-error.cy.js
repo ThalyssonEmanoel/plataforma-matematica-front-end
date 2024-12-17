@@ -1,0 +1,40 @@
+describe('Testando os caminhos felizes.', () => {
+    it('Acessando um modulo que não contém aulas.', () => {
+        cy.visit('http://localhost:3000/aula?modulo_id=1000')
+
+
+        cy.fixture('aulaError.json').then((mockData) => {
+            cy.intercept('GET', 'http://localhost:3051/aula?perPage=1000&modulo_id=1000', {
+              statusCode: 200,
+              body: mockData,
+            }).as('getData');
+        });
+        
+        cy.getByData('error-modal').should('be.visible')
+        cy.getByData('error-codigo').should('exist').and('have.text', 'Código do erro: 404')
+        cy.getByData('error-menssage').should('exist').and('have.text', 'Mensagem: Nenhuma aula encontrada.')
+
+        cy.get('[data-test="error-redirect"] button').click()
+        cy.url().should('include', '/modulos')
+    })
+
+    it('Acessando um modulo que não contém arquivos.', () => {
+        cy.visit('http://localhost:3000/aula?modulo_id=2')
+
+        cy.fixture('arquivosError.json').then((mockData) => {
+            cy.intercept('GET', 'http://localhost:3051/arquivos?aula_id=1', {
+              statusCode: 200,
+              body: mockData,
+            }).as('getData');
+        });
+
+        cy.wait('@getData').its('response.statusCode').should('eq', 200);
+
+        cy.getByData('error-modal').should('be.visible')
+        cy.getByData('error-codigo').should('exist').and('have.text', 'Código do erro: 404')
+        cy.getByData('error-menssage').should('exist').and('have.text', 'Mensagem: Nenhum arquivo encontrado.')
+
+        cy.get('[data-test="error-redirect"] button').click()
+        cy.url().should('include', '/modulos')
+    })
+})

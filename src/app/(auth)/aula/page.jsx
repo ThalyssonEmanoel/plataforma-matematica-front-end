@@ -32,11 +32,7 @@ export default function Aula() {
     queryFn: async () => {
       const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&modulo_id=' + modulo_id, "GET")
 
-      if (response.isError) {
-        throw response;
-      } else {
         return response;
-      }
     },
   })
 
@@ -46,30 +42,27 @@ export default function Aula() {
     queryFn: async () => {
       const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + data.data[indexAula].id, "GET");
 
-      if (response.isError) {
-        throw response;
-      } else {
         return response;
-      }
+
     },
     enabled: !isLoading
   })
-
-  if (data && data.data.error) {
+  
+  if (data && data.isError) {
 
     return (
       <ErrorModal
-        errorCode={data.data.code}
-        errorMessage={data.data.errors[0].message}
+        errorCode={data.code}
+        errorMessage={data.error[0].message}
       />
     )
   }
 
-  if (dataArquivos && dataArquivos.data.error) {
+  if (dataArquivos && dataArquivos.isError) {
     return (
       <ErrorModal
-        errorCode={dataArquivos.data.code}
-        errorMessage={dataArquivos.data.errors[0].message}
+        errorCode={dataArquivos.code}
+        errorMessage={dataArquivos.error[0].message}
       />
     )
   }
@@ -125,7 +118,6 @@ export default function Aula() {
     </Header>
       <main className="flex w-full overflow-hidden">
         <div className={`mb-20 ${modal ? "w-3/4 overflow-hidden" : "w-full"}`}>
-        {console.log(data)}
           <div className="flex flex-col gap-4">
             <ReactPlayer
               url={(data.data[indexAula].video).split('&list=')[0]}

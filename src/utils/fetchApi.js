@@ -27,6 +27,8 @@ export async function fetchApi(url, method, body = null) {
 
         return data;
     } catch (error) {
+
+        console.log(error)
         return {
             data: [],
             isError: true,

@@ -22,7 +22,7 @@ const Input = React.forwardRef(({ className, type, placeholder, ...props }, ref)
     <input
       type={type}
       className={cn(
-        "flex h-10 rounded-md border border-input bg-transparent px-3 py-1 placeholder:text-lg placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+        "flex h-10 w-80 rounded-md border border-input bg-transparent px-3 py-1 placeholder:text-lg placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
         className
       )}
       placeholder={placeholder}

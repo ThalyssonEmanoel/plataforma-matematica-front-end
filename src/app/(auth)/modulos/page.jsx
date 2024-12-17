@@ -43,7 +43,7 @@ export default function Modulos() {
             />
         <main className="flex flex-col gap-6 p-4 items-center">
 
-            <h1>Módulos</h1>
+            <h1 className="text-4xl font-semibold pb-3 pt-3">Módulos</h1>
             {/* Header */}
             <div className="w-full max-w-7xl">
                 {/* Input de busca e filtro */}

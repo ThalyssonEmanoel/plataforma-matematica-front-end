@@ -19,19 +19,23 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 
-const InputFiltro = [
+const frameworks = [
   {
-    value: "1º Ano ",
-    label: "1º Ano ",
+    value: "1º Ano",
+    label: "1º Ano"
   },
   {
-    value: "2º Ano ",
-    label: "2º Ano ",
+    value: "2º Ano",
+    label: "2º Ano"
   },
   {
-    value: "3º Ano ",
-    label: "3º Ano",
+    value: "3º Ano",
+    label: "3º Ano"
   },
+  {
+    value: "Graduação",
+    label: "Graduação"
+  }
 ]
 
 export function ComboboxDemo() {
@@ -45,7 +49,7 @@ export function ComboboxDemo() {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[200px] justify-between"
+          className="w-[200px] justify-between h-10 border border-gray-300 "
         >
           {value
             ? frameworks.find((framework) => framework.value === value)?.label
@@ -84,6 +88,3 @@ export function ComboboxDemo() {
     </Popover>
   )
 }
-
-
-export default InputFiltro;

@@ -28,7 +28,7 @@ export default function Aula() {
   const modulo_id = searchParams.get('modulo_id')
 
   const { isLoading, error, data } = useQuery({
-    queryKey: ['aulaData'],
+    queryKey: ['teste'],
     queryFn: async () => {
       const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&modulo_id=' + modulo_id, "GET")
 
@@ -44,7 +44,7 @@ export default function Aula() {
 
     queryKey: ['arquivosData', indexAula],
     queryFn: async () => {
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + data.data.data[indexAula].id, "GET");
+      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + data.data[indexAula].id, "GET");
 
       if (response.isError) {
         throw response;
@@ -103,7 +103,7 @@ export default function Aula() {
   }
 
   const nextAula = () => {
-    if (data && indexAula < data.data.data.length - 1) {
+    if (data && indexAula < data.data.length - 1) {
       setIndex(indexAula + 1);
     }
   };
@@ -114,20 +114,21 @@ export default function Aula() {
             texto={{
                 nome1: "Módulos", 
                 nome2: "Usuários",
-                nome3: "Conteúdo" }} 
+                nome3: "Criando Módulo" }} 
             link={{
                 n1:"/modulos",
                 n2:"/usuarios",
-                n3:"/aula?modulo_id=2"}}
+                n3:"/modulos/cadastrar"}}
             mainPage="nome3"  
             >
 
     </Header>
       <main className="flex w-full overflow-hidden">
         <div className={`mb-20 ${modal ? "w-3/4 overflow-hidden" : "w-full"}`}>
+        {console.log(data)}
           <div className="flex flex-col gap-4">
             <ReactPlayer
-              url={(data.data.data[indexAula].video).split('&list=')[0]}
+              url={(data.data[indexAula].video).split('&list=')[0]}
               controls
               width="100%"
               height="700px"
@@ -137,15 +138,15 @@ export default function Aula() {
           <div className={modal ? "p-3" : "w-full flex items-center justify-center"}>
             <div className={modal ? "" : "w-9/12"}>
               <div className="flex items-center justify-between p-3" data-test="aula-cabecalho" >
-                <h1 className="w-full text-center text-2xl" data-test="aula-titulo">{data && data.data.data[indexAula].titulo}</h1>
+                <h1 className="w-full text-center text-2xl" data-test="aula-titulo">{data && data.data[indexAula].titulo}</h1>
                 <Button className="w-1/12" texto="Marcar como feito" largura="10rem" onClick={nextAula}></Button>
               </div>
 
-              <p className="text-justify p-3" data-test="aula-descricao">{data && data.data.data[indexAula].descricao}</p>
+              <p className="text-justify p-3" data-test="aula-descricao">{data && data.data[indexAula].descricao}</p>
 
               <div>
                 <h2 className="pl-3 text-xl">Conteúdo em arquivo</h2>
-                {dataArquivos && dataArquivos.data.data?.map((arquivo, index) => {
+                {dataArquivos && dataArquivos.data?.map((arquivo, index) => {
                   if (arquivo.tipo == "conteúdo") {
                     return (
                       <div key={arquivo.url} className="flex items-center p-3">
@@ -164,7 +165,7 @@ export default function Aula() {
                   return null
                 })}
                 <h3 className="pt-3 pl-3">Gabarito</h3>
-                {dataArquivos && dataArquivos.data.data?.map((arquivo, index) => {
+                {dataArquivos && dataArquivos.data?.map((arquivo, index) => {
                   if (arquivo.tipo == "gabarito") {
                     return (
                       <div key={arquivo.url} className="flex items-center p-3">
@@ -216,7 +217,7 @@ export default function Aula() {
             </button>
           </div>
           <div className={`overflow-y-auto h-full ${modal ? "" : "hidden"}`}>
-            {data && data.data.data?.map((aula, index) => (
+            {data && data.data?.map((aula, index) => (
               <div className={`flex items-center justify-start p-3 ${index == indexAula ? "bg-gray-200" : ""}`} data-test={"modal-aula-" + index} key={index}>
                 <Image
                   src="/check.png"

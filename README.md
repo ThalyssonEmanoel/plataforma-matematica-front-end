@@ -30,7 +30,7 @@
 ## 1 - Introdução
 
 A plataforma de matemática é um projeto da fábrica de software que tem o objetivo trazer as aulas dadas pelo Marcos, o cliente, para que os 
-alunos possam se manter sempre atualizados, eles acessaram o site da plataforma de matemática, escolheram um módulo que quiserem visualizar, 
+alunos possam se manter sempre atualizados, eles acessarão o site da plataforma de matemática, escolheram um módulo que quiserem visualizar, 
 assistiram as aulas, faram as atividades e no final marcaram a aula como feita.
 
 ## 2 - Arquitetura

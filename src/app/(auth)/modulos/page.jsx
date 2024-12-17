@@ -7,6 +7,7 @@ import { fetchApi } from "@/utils/fetchApi";
 import env from "dotenv";
 import Header from "@/components/nav-menu";
 import Submit from "@/components/Submit";
+import { useRouter } from "next/navigation";
 
 env.config();
 
@@ -27,6 +28,8 @@ export default function Modulos() {
         },
         enabled: route ? true : false,
     });
+
+    const router = useRouter();
 
     if (isLoading) return <span>Carregando...</span>;
     if (error) return <span>Ocorreu um erro: {error.message}</span>;
@@ -53,7 +56,7 @@ export default function Modulos() {
                     </div>
 
                     <div className="flex gap-4">
-                        <Submit texto={"Criar modulo"} largura="7rem"></Submit>
+                        <Submit texto={"Criar modulo"} largura="7rem" onClick={() => {router.push("/modulos/cadastrar")}}></Submit>
                         <Submit texto={"Gerenciar modulo"} largura="9rem"></Submit>
                     </div>
                     

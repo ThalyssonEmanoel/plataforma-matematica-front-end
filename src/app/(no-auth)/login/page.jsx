@@ -30,10 +30,10 @@ export default function Login() {
         "POST",
         { matricula, senha }
       );
-      return response.data;
+      return response;
     },
     onSuccess: (data) => {
-      if(data.error){
+      if(data.isError){
         setIsError(true)
         setMatricula("")
         setSenha("")

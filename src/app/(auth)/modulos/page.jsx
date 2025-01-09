@@ -4,12 +4,9 @@ import InputFiltro, { ComboboxDemo } from "@/components/InputFiltroPadrao";
 import CardModulo from "@/components/CardModulo";
 import { useQuery } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi";
-import env from "dotenv";
 import Header from "@/components/nav-menu";
 import Submit from "@/components/Submit";
 import { useRouter } from "next/navigation";
-
-env.config();
 
 // Colocar esse env la no fetchApi
 let route = process.env.NEXT_PUBLIC_API_URL;

@@ -2,9 +2,6 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi";
-import env from "dotenv"
-
-env.config();
 
 export default function Example() {
     const { isLoading, error, data } = useQuery({

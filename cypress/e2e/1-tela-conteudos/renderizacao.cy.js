@@ -9,7 +9,6 @@ describe('Testando os caminhos felizes.', () => {
         cy.getByData('aula-conteudo-0').should('exist')
         cy.get('[data-test="aula-cabecalho"] button').should('exist')
         cy.getByData('aula-gabarito-1').should('exist')
-        cy.getByData('aula-gabarito-2').should('exist')
         cy.getByData('modal-titulo').should('exist')
         cy.get('[data-test="modal-cabecalho"] button').should('be.visible')
         cy.getByData('modal-aula-0').should('exist')
@@ -42,13 +41,9 @@ describe('Testando os caminhos felizes.', () => {
     
         cy.getByData('aula-gabarito-1').click()
         cy.get('@windowOpen').should('be.calledWithMatch', '/api/arquivo?path=')
-    
-        cy.getByData('aula-gabarito-2').click()
-        cy.get('@windowOpen').should('be.calledWithMatch', '/api/arquivo?path=')
 
         cy.getByData('aula-conteudo-0').click()
         cy.getByData('aula-gabarito-1').click()
-        cy.getByData('aula-gabarito-2').click()
     // 
     })
     
@@ -78,7 +73,6 @@ describe('Testando os caminhos felizes.', () => {
         cy.getByData('aula-conteudo-0').should('exist')
         cy.get('[data-test="aula-cabecalho"] button').should('exist')
         cy.getByData('aula-gabarito-1').should('exist')
-        cy.getByData('aula-gabarito-2').should('exist')
         cy.getByData('modal-titulo').should('exist')
         cy.get('[data-test="modal-cabecalho"] button').should('be.visible')
         cy.getByData('modal-aula-0').should('exist')

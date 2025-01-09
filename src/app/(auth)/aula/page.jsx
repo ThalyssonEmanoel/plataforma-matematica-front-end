@@ -4,7 +4,6 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi";
 import { useSearchParams } from 'next/navigation'
 import { useState } from "react";
-import env from "dotenv"
 import React from "react";
 import ReactPlayer from "react-player/youtube";
 import Button from "@/components/button";
@@ -12,9 +11,6 @@ import Image from "next/image";
 import ErrorModal from "@/components/ErrorModal";
 import './../../../global.css';
 import Header from "@/components/nav-menu";
-
-
-env.config();
 
 function baixarArquivo(url) {
   window.open(`/api/arquivo?path=${encodeURIComponent(url)}`, '_blank');

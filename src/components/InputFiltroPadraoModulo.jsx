@@ -30,7 +30,7 @@ export function ComboboxDemoModulos({ onSelect, frameworks }) {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[200px] justify-between h-10 border border-gray-300 "
+          className="w-[400px] justify-between h-10 border border-gray-300 "
         >
           {value
             ? frameworks.find((framework) => framework.value === value)?.label
@@ -38,7 +38,7 @@ export function ComboboxDemoModulos({ onSelect, frameworks }) {
           <ChevronsUpDown className="opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[200px] p-0">
+      <PopoverContent className="w-[400px] p-0">
         <Command>
           <CommandInput placeholder="Search módulo..." />
           <CommandList>

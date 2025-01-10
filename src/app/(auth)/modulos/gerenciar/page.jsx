@@ -7,6 +7,8 @@ import { ComboboxDemoModulos } from "@/components/InputFiltroPadraoModulo";
 import { useState } from "react";
 import Button from "@/components/button";
 import Image from "next/image";
+import CardModulo from "@/components/CardModulo";
+import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 
 
 export default function Modulos() {
@@ -71,52 +73,86 @@ export default function Modulos() {
 
         <h1 className="text-4xl font-semibold pb-3 pt-3">Gerenciar modulo</h1>
 
-        <div className="w-full max-w-7xl">
+        <div className="w-full max-w-7xl pb-[100px]">
           <div className="flex gap-4 items-center mb-6 justify-between">
             <div className="flex items-center gap-4 w-1/2">
               <ComboboxDemo onSelect={(id) => setfiltroAno(id)} />
               <ComboboxDemoModulos frameworks={data ? getFrameworks() : []} onSelect={(id) => getModulo(id)} ></ComboboxDemoModulos>
             </div>
           </div>
+
+          {modulo &&
+            <div>
+              <div className="border-t-2 p-3">
+                <div className="w-full flex items-center justify-end ">
+                  <Button texto="Atualizar Modulo" largura="8rem" key={modulo.id}></Button>
+                </div>
+                <div className="w-full pb-4">
+                  <h2 className="text-center text-2xl">Modulo de {modulo.titulo}</h2>
+                </div>
+                <div className="w-full flex items-center justify-center" >
+                  <CardModulo key={modulo.id} titulo={modulo.titulo} descricao={modulo.descricao} image={modulo.image} id={modulo.id} />
+                </div>
+              </div>
+              <div className="border-t-2 p-3 mt-6">
+                <div className="w-full flex items-center justify-end ">
+                  <Button className="w-1/12" texto="Criar Aula" largura="6rem" key={modulo.id + "-criar-aula"} ></Button>
+                </div>
+                <div className="w-full pb-4">
+                  <h2 className="text-center text-2xl">Aulas do Modulo</h2>
+                </div>
+              </div>
+            </div>
+          }
+          <div className="w-full flex items-center justify-center">
+            <div className="w-7/12">
+
+              {dataAula?.data?.map((aula) => (
+                <div key={aula.id} className="flex items-center justify-between p-3 border-b-2">
+                  <div>
+                    <p className="text-xl">{aula.titulo}</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button>
+                      <Image
+                        src="/lapis.png"
+                        alt="editar aula"
+                        width={25}
+                        height={25}
+                      />
+                    </button>
+                    <button>
+                      <Image
+                        src="/lixeira.png"
+                        alt="deletar aula"
+                        width={28}
+                        height={28}
+                      />
+                    </button>
+                  </div>
+                </div>
+              ))}
+              { dataAula &&
+                <Pagination className={"mt-4"}>
+                  <PaginationContent>
+                    <PaginationItem>
+                      <PaginationPrevious href="#" />
+                    </PaginationItem>
+                    <PaginationItem>
+                      <PaginationLink href="#">1</PaginationLink>
+                    </PaginationItem>
+                    <PaginationItem>
+                      <PaginationEllipsis />
+                    </PaginationItem>
+                    <PaginationItem>
+                      <PaginationNext href="#" />
+                    </PaginationItem>
+                  </PaginationContent>
+                </Pagination>
+              }
+            </div>
+          </div>
         </div>
-        {modulo &&
-          <div>
-            <h1>{modulo.titulo}</h1>
-            <Button className="w-1/12" texto="Marcar como feito" largura="10rem" key={modulo.id}></Button>
-            <p>{modulo.descricao}</p>
-            <img
-              key={modulo.id + "-image"}
-              src={modulo.image}
-              alt="Imagem do módulo"
-              className="w-5/12 h-full object-cover"
-            />
-          </div>
-        }
-        {dataAula?.data?.map((aula) => (
-          <div key={aula.id}> {/* Coloque o key no div mais externo */}
-            <div>
-              <p>{aula.titulo}</p>
-            </div>
-            <div>
-              <button>
-                <Image
-                  src="/lapis.png"
-                  alt="editar aula"
-                  width={18}
-                  height={18}
-                />
-              </button>
-              <button>
-                <Image
-                  src="/lixeira.png"
-                  alt="deletar aula"
-                  width={18}
-                  height={18}
-                />
-              </button>
-            </div>
-          </div>
-        ))}
 
       </main>
     </>

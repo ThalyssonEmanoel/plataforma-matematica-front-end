@@ -26,9 +26,7 @@ export async function fetchApi(url, method, body = null, token = null) {
         if (method !== "GET" && body) {
             options.body = JSON.stringify(body);
         }
-
-        console.log(options)
-
+        
         const response = await fetch(url, options);
 
         const data = await response.json();

@@ -1,0 +1,38 @@
+"use client";
+
+import Button from "@/components/button";
+import CardModulo from "@/components/CardModulo";
+
+export default function ModuloCard({ modulo }) {
+  if (!modulo) return null;
+
+  return (
+    <div>
+      <div className="border-t-2 p-3">
+        <div className="w-full flex items-center justify-end ">
+          <Button texto="Atualizar Modulo" largura="8rem" key={modulo.id}></Button>
+        </div>
+        <div className="w-full pb-4">
+          <h2 className="text-center text-2xl">Modulo de {modulo.titulo}</h2>
+        </div>
+        <div className="w-full flex items-center justify-center">
+          <CardModulo
+            key={modulo.id}
+            titulo={modulo.titulo}
+            descricao={modulo.descricao}
+            image={modulo.image}
+            id={modulo.id}
+          />
+        </div>
+      </div>
+      <div className="border-t-2 p-3 mt-6">
+        <div className="w-full flex items-center justify-end">
+          <Button className="w-1/12" texto="Criar Aula" largura="6rem" key={`${modulo.id}-criar-aula`} />
+        </div>
+        <div className="w-full pb-4">
+          <h2 className="text-center text-2xl">Aulas do Modulo</h2>
+        </div>
+      </div>
+    </div>
+  );
+}

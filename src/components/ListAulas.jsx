@@ -10,9 +10,9 @@ import {
 } from "@/components/ui/pagination";
 import ConfirmModal from "@/components/ConfirmModal";
 import ModalBase from "./modalBase";
+import FormAtzModulo from "./FormAtzModulo";
 
 export default function ListAulas({ dataAula, page, setPage, totalPages }) {
-
 
     const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -22,11 +22,6 @@ export default function ListAulas({ dataAula, page, setPage, totalPages }) {
 
     const handleCloseModal = () => {
         setIsModalOpen(false);
-    };
-
-    const handleButtonClick = () => {
-        alert("Botão clicado!");
-        handleCloseModal();
     };
 
     const [showModal, setShowModal] = useState(false);
@@ -47,7 +42,6 @@ export default function ListAulas({ dataAula, page, setPage, totalPages }) {
                 });
                 if (response.ok) {
                     alert("Aula excluída com sucesso!");
-                    // Atualize a lista de aulas após a exclusão, se necessário.
                 } else {
                     alert("Erro ao excluir a aula.");
                 }
@@ -77,7 +71,7 @@ export default function ListAulas({ dataAula, page, setPage, totalPages }) {
                             <p className="text-xl">{aula.titulo}</p>
                         </div>
                         <div className="flex gap-2">
-                            <button>
+                            <button onClick={handleOpenModal} >
                                 <Image src="/lapis.png" alt="editar aula" width={25} height={25} />
                             </button>
                             <button onClick={() => handleDeleteClick(aula)}>
@@ -109,26 +103,20 @@ export default function ListAulas({ dataAula, page, setPage, totalPages }) {
                     </PaginationContent>
                 </Pagination>
 
-                <div className="p-8">
-                    <button
-                        onClick={handleOpenModal}
-                        className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
-                    >
-                        Abrir Modal
-                    </button>
 
-                    <ModalBase
-                        isOpen={isModalOpen}
-                        onClose={handleCloseModal}
-                        title="Título do Modal"
-                        inputPlaceholder="Digite algo aqui..."
-                        buttonText="Confirmar"
-                        onButtonClick={handleButtonClick}
-                    >
-
-                        aqui vai o form
-                    </ModalBase>
-                </div>
+                {isModalOpen &&
+                    <div className="p-8">
+                        <ModalBase
+                            isOpen={isModalOpen}
+                            onClose={handleCloseModal}
+                            title="Título do Modal"
+                            buttonText="Confirmar"
+                            onButtonClick={handleCloseModal}
+                        >
+                            <FormAtzModulo></FormAtzModulo>
+                        </ModalBase>
+                    </div>
+                }
 
                 {showModal && (
                     <ConfirmModal

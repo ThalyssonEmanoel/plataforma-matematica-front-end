@@ -22,23 +22,27 @@ import {
 const frameworks = [
   {
     value: "1º Ano",
-    label: "1º Ano"
+    label: "1º Ano",
+    id: 1
   },
   {
     value: "2º Ano",
-    label: "2º Ano"
+    label: "2º Ano",
+    id: 2
   },
   {
     value: "3º Ano",
-    label: "3º Ano"
+    label: "3º Ano",
+    id: 3
   },
   {
     value: "Graduação",
-    label: "Graduação"
+    label: "Graduação",
+    id: 4
   }
 ]
 
-export function ComboboxDemo() {
+export function ComboboxDemo({ onSelect }) {
   const [open, setOpen] = React.useState(false)
   const [value, setValue] = React.useState("")
 
@@ -68,8 +72,17 @@ export function ComboboxDemo() {
                   key={framework.value}
                   value={framework.value}
                   onSelect={(currentValue) => {
-                    setValue(currentValue === value ? "" : currentValue)
+                    const selectedValue = currentValue === value ? "" : currentValue
+                    setValue(selectedValue)
                     setOpen(false)
+                    
+                    const selectedFramework = frameworks.find(
+                      (framework) => framework.value === selectedValue
+                    )
+
+                    if (onSelect && selectedFramework) {
+                      onSelect(selectedFramework.id) // Passa o `id` correspondente
+                    }
                   }}
                 >
                   {framework.label}

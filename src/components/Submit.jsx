@@ -7,20 +7,17 @@ const Submit = ({ texto, largura, onClick, ...props}) => {
     <button type="submit" 
             onClick={onClick}
             style={{ width: largura }} 
-            className="flex 
-                      items-center 
-                      justify-center 
-                      h-10 
-                      border 
-                      border-cinza_c2 
-                      bg-verde 
-                      rounded
-                      text-sm 
-                      shadow-xl 
-                      hover:text-white
-                      hover:bg-verde_escuro 
-                      duration-300"
-                      {...props}>
+            className="btn 
+                  h-10 border 
+                  border-cinza_c2 
+                  bg-verde 
+                  rounded 
+                  text-black
+                  text-sm 
+                  shadow-xl 
+                  hover:text-white 
+                  hover:bg-verde_escuro 
+                  duration-300" >
       {texto}
     </button>
   );

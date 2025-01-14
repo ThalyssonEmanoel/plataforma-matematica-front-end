@@ -42,12 +42,13 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
   const form = useForm({
     resolver: zodResolver(moduloSchema),
     defaultValues: {
-      titulo: "",
-      descricao: "",
+      titulo: modulo?.titulo || "",
+      descricao: modulo?.descricao || "",
       imagem: null,
-      turma_id: "",
+      turma_id: modulo?.turma_id || "",
     },
   });
+
 
   const { setValue } = form;
 
@@ -60,9 +61,10 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
     if (data.imagem instanceof File) {
       formData.append("imagem", data.imagem); // Adiciona a imagem somente se for válida
     }
-    setDadosAtualizados(formData);
-
-
+    setDadosAtualizados(formData)
+    if (dadosAtualizados) {
+      fecharModal()
+    }
 
   };
 
@@ -78,7 +80,8 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
               <FormControl>
                 <Input
                   type="text"
-                  className="w-96"
+                  className="w-80"
+                  value={field.value}
                   placeholder="Ex: Equações fatoriais"
                   {...field}
                 />
@@ -97,7 +100,7 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
               <FormControl>
                 <Input
                   type="text"
-                  className="w-96 h-20"
+                  className="w-80 h-20"
                   placeholder="Insira uma breve descrição aqui."
                   {...field}
                 />
@@ -110,23 +113,33 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
         <FormField
           control={form.control}
           name="imagem"
-          render={({ field }) => (
-            <FormItem>
-              <div className="flex items-center pb-5 pl-2">
-                <FormControl>
-                  <Input
-                    id="picture"
-                    type="file"
-                    onChange={(e) => field.onChange(e.target.files[0])}
-                  />
-                </FormControl>
-                <FormLabel className="ml-4 mt-10 text-base">
-                  Aperte o botão e insira uma imagem
-                </FormLabel>
-              </div>
-              <FormMessage className="pl-4 mt-5" />
-            </FormItem>
-          )}
+          render={({ field }) => {
+            const [fileName, setFileName] = React.useState("Aperte o botão e insira uma imagem");
+
+            const handleFileChange = (e) => {
+              const file = e.target.files[0];
+              setFileName(file ? file.name : "Aperte o botão e insira uma imagem");
+              field.onChange(file); // Atualiza o valor no formulário
+            };
+
+            return (
+              <FormItem>
+                <div className="flex items-center justify-start w-80 pb-5 pl-2">
+                  <FormControl>
+                    <Input
+                      id="picture"
+                      type="file"
+                      onChange={handleFileChange}
+                    />
+                  </FormControl>
+                  <FormLabel className="ml-4 mt-10 text-base">
+                    {fileName}
+                  </FormLabel>
+                </div>
+                <FormMessage className="pl-4 mt-5" />
+              </FormItem>
+            );
+          }}
         />
 
         <FormField
@@ -134,21 +147,25 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
           name="turma_id"
           render={({ field }) => (
             <FormItem>
-              <Select onValueChange={(value) => setValue("turma_id", value)}>
-                <FormLabel className="text-sm">Selecionar Série</FormLabel>
-                <SelectTrigger className="w-[130px] mr-64 text-base mb-2">
-                  <SelectValue placeholder="Série" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectItem value="1">1º Ano</SelectItem>
-                    <SelectItem value="2">2º Ano</SelectItem>
-                    <SelectItem value="3">3º Ano</SelectItem>
-                    <SelectItem value="4">Graduação</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-                <FormMessage />
-              </Select>
+              <div className="flex items-center justify-start w-80 pb-5 pl-2">
+                <div>
+                  <Select onValueChange={(value) => setValue("turma_id", value)}>
+                    <FormLabel className="text-sm">Selecionar Série</FormLabel>
+                    <SelectTrigger className="w-[130px] mr-64 text-base mb-2">
+                      <SelectValue placeholder="Série" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        <SelectItem value="1">1º Ano</SelectItem>
+                        <SelectItem value="2">2º Ano</SelectItem>
+                        <SelectItem value="3">3º Ano</SelectItem>
+                        <SelectItem value="4">Graduação</SelectItem>
+                      </SelectGroup>
+                    </SelectContent>
+                    <FormMessage />
+                  </Select>
+                </div>
+              </div>
             </FormItem>
           )}
         />

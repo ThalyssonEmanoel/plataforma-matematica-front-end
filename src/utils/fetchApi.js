@@ -1,54 +1,36 @@
 export async function fetchApi(url, method, body = null, token = null) {
-    /**
-     * CASO VOCÊ TENHA QUE ENVIAR O TOKEN A CHAMDA DA FUNÇÃO TEM QUE SER ASSIM,
-     * const response = await fetchApi(
-            process.env.NEXT_PUBLIC_API_URL + 'arquivos', // URL
-            "DELETE", // Método
-            null, // Corpo (opcional)
-            process.env.NEXT_PUBLIC_PROFESSOR_TOKEN // Token PODE SER O DO PROFESSOR OU DO AULO
-    );
-    */
     try {
-        const headers = {
-            "Content-type": "application/json",
+        const options = {
+            method,
+            headers: {},
         };
 
         // Adiciona o token ao cabeçalho, se fornecido
         if (token) {
-            headers["Authorization"] = `Bearer ${token}`;
+            options.headers["Authorization"] = `Bearer ${token}`;
         }
 
-        const options = {
-            method: method,
-            headers: headers,
-        };
-
+        // Configura o body (FormData ou JSON)
         if (method !== "GET" && body) {
-            options.body = JSON.stringify(body);
+            if (body instanceof FormData) {
+                options.body = body; // FormData
+            } else {
+                options.body = JSON.stringify(body);
+                options.headers["Content-Type"] = "application/json"; // JSON
+            }
         }
-        
-        const response = await fetch(url, options);
 
+        const response = await fetch(url, options);
+        console.log(response)
         const data = await response.json();
 
-        if (data.error) {
-            return {
-                code: data.code,
-                data: data.data,
-                isError: data.error,
-                error: data.errors,
-                message: data.message
-            };
+        if (!response.ok) {
+            throw new Error(data.message || "Erro desconhecido");
         }
 
         return data;
     } catch (error) {
-
-        console.log(error)
-        return {
-            data: [],
-            isError: true,
-            error: [{ message: error?.message || "Erro inesperado" }],
-        };
+        console.error("Erro na API:", error);
+        return { isError: true, message: error.message };
     }
 }

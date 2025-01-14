@@ -13,6 +13,7 @@ const Button = ({ texto, largura, onClick }) => {
                   border-cinza_c2 
                   bg-verde 
                   rounded 
+                  text-black
                   text-sm 
                   shadow-xl 
                   hover:text-white 

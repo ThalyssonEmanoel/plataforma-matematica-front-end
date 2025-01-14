@@ -1,10 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
-import { Button } from "@/components/ui/button";
+import Submit from "./Submit";
 import {
   Form,
   FormControl,
@@ -18,134 +18,143 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 import { fetchApi } from "@/utils/fetchApi";
 import { moduloSchema } from "../schemas/moduloSchemas";
 
-export default function FormAtzModulo() {
-  const { isLoading, error, data } = useQuery({
-    queryKey: ["modulosData"],
-    queryFn: async () => {
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + "modulos", "PATCH");
+export default function FormAtzModulo({ modulo, fecharModal }) {
+  const [dadosAtualizados, setDadosAtualizados] = useState(null);
 
+  const { isLoading, error, data } = useQuery({
+    queryKey: ["modulosAtualizar", dadosAtualizados],
+    queryFn: async () => {
+      const response = await fetchApi(
+        process.env.NEXT_PUBLIC_API_URL + "modulo/" + modulo.id,
+        "PATCH",
+        dadosAtualizados,
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Il9pZCI6Mn0sImlhdCI6MTczNDQ4NjI2MSwiZXhwIjoxNzQ3NDQ2MjYxfQ.R71ByTnt_3UbuPCnmHTM1Esxmd5cLDQk7cS9Zle8RQY"
+      );
       if (response.isError) {
         throw response;
       } else {
         return response;
       }
     },
+    enabled: !!dadosAtualizados,
   });
 
   const form = useForm({
     resolver: zodResolver(moduloSchema),
     defaultValues: {
-      moduleName: "",
-      moduleDescription: "",
-      imageCard: null,
-      turma: "",
+      titulo: "",
+      descricao: "",
+      imagem: null,
+      turma_id: "",
     },
   });
 
-  const { watch, setValue } = form;
+  const { setValue } = form;
 
   const onSubmit = (data) => {
-    console.log("Informações submetidas:", data);
+    const formData = new FormData();
+    formData.append("titulo", data.titulo);
+    formData.append("descricao", data.descricao);
+    formData.append("turma_id", data.turma_id);
+
+    if (data.imagem instanceof File) {
+      formData.append("imagem", data.imagem); // Adiciona a imagem somente se for válida
+    }
+    setDadosAtualizados(formData);
+
+
+
   };
 
   return (
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 flex flex-col items-center">
-          {/* Campo de Título */}
-          <FormField
-            control={form.control}
-            name="moduleName"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-lg">Título</FormLabel>
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 flex flex-col items-center text-white">
+        <FormField
+          control={form.control}
+          name="titulo"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="text-sm">Título</FormLabel>
+              <FormControl>
+                <Input
+                  type="text"
+                  className="w-96"
+                  placeholder="Ex: Equações fatoriais"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="descricao"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="text-base">Descrição</FormLabel>
+              <FormControl>
+                <Input
+                  type="text"
+                  className="w-96 h-20"
+                  placeholder="Insira uma breve descrição aqui."
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="imagem"
+          render={({ field }) => (
+            <FormItem>
+              <div className="flex items-center pb-5 pl-2">
                 <FormControl>
                   <Input
-                    type="text"
-                    className="w-96"
-                    placeholder="Ex: Equações fatoriais"
-                    {...field}
+                    id="picture"
+                    type="file"
+                    onChange={(e) => field.onChange(e.target.files[0])}
                   />
                 </FormControl>
+                <FormLabel className="ml-4 mt-10 text-base">
+                  Aperte o botão e insira uma imagem
+                </FormLabel>
+              </div>
+              <FormMessage className="pl-4 mt-5" />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="turma_id"
+          render={({ field }) => (
+            <FormItem>
+              <Select onValueChange={(value) => setValue("turma_id", value)}>
+                <FormLabel className="text-sm">Selecionar Série</FormLabel>
+                <SelectTrigger className="w-[130px] mr-64 text-base mb-2">
+                  <SelectValue placeholder="Série" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem value="1">1º Ano</SelectItem>
+                    <SelectItem value="2">2º Ano</SelectItem>
+                    <SelectItem value="3">3º Ano</SelectItem>
+                    <SelectItem value="4">Graduação</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
                 <FormMessage />
-              </FormItem>
-            )}
-          />
+              </Select>
+            </FormItem>
+          )}
+        />
 
-          {/* Campo de Descrição */}
-          <FormField
-            control={form.control}
-            name="moduleDescription"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-lg">Descrição</FormLabel>
-                <FormControl>
-                  <Input
-                    type="text"
-                    className="w-96 h-20"
-                    placeholder="Insira uma breve descrição aqui."
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          {/* Campo para Upload de Imagem */}
-          <FormField
-            control={form.control}
-            name="imageCard"
-            render={({ field }) => (
-              <FormItem>
-                <div className="flex items-center pb-5 pl-2">
-                  <FormControl>
-                    <Input
-                      id="picture"
-                      type="file"
-                      onChange={(e) => field.onChange(e.target.files[0])}
-                    />
-                  </FormControl>
-                  <FormLabel className="ml-4 mt-10 text-lg">
-                    Aperte o botão e insira uma imagem
-                  </FormLabel>
-                </div>
-                <FormMessage className="pl-4 mt-5" />
-              </FormItem>
-            )}
-          />
-
-          {/* Campo de Seleção de Ano */}
-          <FormField
-            control={form.control}
-            name="turma"
-            render={({ field }) => (
-              <FormItem>
-                <Select onValueChange={(value) => setValue("turma", value)}>
-                  <FormLabel className="text-base">Relacionar ano</FormLabel>
-                  <SelectTrigger className="w-[130px] mr-64 text-lg mb-2">
-                    <SelectValue placeholder="Série" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectItem value="1">1º Ano</SelectItem>
-                      <SelectItem value="2">2º Ano</SelectItem>
-                      <SelectItem value="3">3º Ano</SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                  <FormMessage />
-                </Select>
-              </FormItem>
-            )}
-          />
-
-          {/* Botão de Enviar */}
-          <Button
-            type="submit"
-            className="btn h-10 border border-cinza_c2 bg-verde rounded text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-60 text-black"
-          >
-            Atualizar
-          </Button>
-        </form>
-      </Form>
+        <Submit className="" texto="Atualizar módulo" largura="12rem" />
+      </form>
+    </Form>
   );
 }

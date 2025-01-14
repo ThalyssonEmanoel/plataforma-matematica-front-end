@@ -18,11 +18,10 @@ export default function ModalBase({ children, isOpen, onClose, title, buttonText
                 </div>
 
                 <div className="flex-1 p-4 flex flex-col justify-center items-center">
-                    <h2 className="text-white text-xl">{title}</h2>
+                    <h2 className="text-white text-xl pb-6">{title}</h2>
                     <div>
                         {children}
                     </div>
-                    <Button texto={buttonText} largura="10rem" onClick={onButtonClick} ></Button>
                 </div>
             </div>
         </div>

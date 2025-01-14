@@ -1,0 +1,132 @@
+import { useState } from "react";
+import Image from "next/image";
+import {
+    Pagination,
+    PaginationContent,
+    PaginationItem,
+    PaginationLink,
+    PaginationNext,
+    PaginationPrevious,
+} from "@/components/ui/pagination";
+import ConfirmModal from "@/components/ConfirmModal";
+import ModalBase from "./modalBase";
+import FormAtzModulo from "./FormAtzModulo";
+
+export default function ListAulas({ dataAula, page, setPage, totalPages }) {
+
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+    const handleOpenModal = () => {
+        setIsModalOpen(true);
+    };
+
+    const handleCloseModal = () => {
+        setIsModalOpen(false);
+    };
+
+    const [showModal, setShowModal] = useState(false);
+    const [selectedAula, setSelectedAula] = useState(null);
+
+    if (!dataAula || !dataAula.data) return null;
+
+    const handleDeleteClick = (aula) => {
+        setSelectedAula(aula);
+        setShowModal(true);
+    };
+
+    const handleConfirmDelete = async () => {
+        if (selectedAula) {
+            try {
+                const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}aula/${selectedAula.id}`, {
+                    method: "DELETE",
+                });
+                if (response.ok) {
+                    alert("Aula excluída com sucesso!");
+                } else {
+                    alert("Erro ao excluir a aula.");
+                }
+            } catch (error) {
+                console.error("Erro ao excluir a aula:", error);
+                alert("Erro ao excluir a aula.");
+            }
+        }
+        setShowModal(false);
+        setSelectedAula(null);
+    };
+
+    const handlePrevious = () => {
+        if (page > 1) setPage(page - 1);
+    };
+
+    const handleNext = () => {
+        if (page < totalPages) setPage(page + 1);
+    };
+
+    return (
+        <div className="w-full flex items-center justify-center">
+            <div className="w-7/12">
+                {dataAula.data.map((aula) => (
+                    <div key={aula.id} className="flex items-center justify-between p-3 border-b-2">
+                        <div>
+                            <p className="text-xl">{aula.titulo}</p>
+                        </div>
+                        <div className="flex gap-2">
+                            <button onClick={handleOpenModal} >
+                                <Image src="/lapis.png" alt="editar aula" width={25} height={25} />
+                            </button>
+                            <button onClick={() => handleDeleteClick(aula)}>
+                                <Image src="/lixeira.png" alt="deletar aula" width={28} height={28} />
+                            </button>
+                        </div>
+                    </div>
+                ))}
+
+                <Pagination className="mt-4">
+                    <PaginationContent>
+                        <PaginationItem>
+                            <PaginationPrevious onClick={handlePrevious} disabled={page === 1} />
+                        </PaginationItem>
+                        {[...Array(totalPages)].map((_, index) => (
+                            <PaginationItem key={index}>
+                                <PaginationLink
+                                    href="#"
+                                    onClick={() => setPage(index + 1)}
+                                    className={page === index + 1 ? "active" : ""}
+                                >
+                                    {index + 1}
+                                </PaginationLink>
+                            </PaginationItem>
+                        ))}
+                        <PaginationItem>
+                            <PaginationNext onClick={handleNext} disabled={page === totalPages} />
+                        </PaginationItem>
+                    </PaginationContent>
+                </Pagination>
+
+
+                {isModalOpen &&
+                    <div className="p-8">
+                        <ModalBase
+                            isOpen={isModalOpen}
+                            onClose={handleCloseModal}
+                            title="Título do Modal"
+                            buttonText="Confirmar"
+                            onButtonClick={handleCloseModal}
+                        >
+                            <FormAtzModulo></FormAtzModulo>
+                        </ModalBase>
+                    </div>
+                }
+
+                {showModal && (
+                    <ConfirmModal
+                        title="Confirmar Exclusão"
+                        message={`Tem certeza de que deseja excluir a aula "${selectedAula?.titulo}"?`}
+                        onCancel={() => setShowModal(false)}
+                        onConfirm={handleConfirmDelete}
+                    />
+                )}
+            </div>
+        </div>
+    );
+}

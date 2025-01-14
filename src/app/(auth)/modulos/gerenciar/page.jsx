@@ -1,0 +1,79 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import { fetchApi } from "@/utils/fetchApi";
+import Header from "@/components/nav-menu";
+import { ComboboxDemo } from "@/components/InputFiltroPadrao";
+import { ComboboxDemoModulos } from "@/components/InputFiltroPadraoModulo";
+import { useState } from "react";
+import ModuloCard from "@/components/ModuloCard";
+import ListAulas from "@/components/ListAulas";
+
+export default function Modulos() {
+  const [filtroAno, setfiltroAno] = useState(null);
+  const [modulo, setmodulo] = useState(null);
+  const [page, setPage] = useState(1);
+  const perPage = 15;
+
+  const { isLoading, error, data } = useQuery({
+    queryKey: ["getModulosGerenciar", filtroAno],
+    queryFn: async () => {
+      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + "modulo?turma_id=" + filtroAno);
+      return response;
+    },
+    enabled: !!filtroAno,
+  });
+
+  const { isLoading: isLoadingAula, error: errorAula, data: dataAula } = useQuery({
+    queryKey: ["getModulosGerenciar", modulo, page],
+    queryFn: async () => {
+      const response = await fetchApi(`${process.env.NEXT_PUBLIC_API_URL}aula?modulo_id=${modulo?.id}&page=${page}&perPage=${perPage}`);
+      return response;
+    },
+    enabled: !!modulo,
+  });
+
+  function getFrameworks() {
+    return data?.data.map((linha) => ({
+      value: linha.titulo,
+      label: linha.titulo,
+      id: linha.id,
+    }));
+  }
+
+  function getModulo(id) {
+    const selectedModulo = data?.data.find((linha) => linha.id === id);
+    if (selectedModulo) setmodulo(selectedModulo);
+  }
+
+  if (isLoading) return <span>Carregando...</span>;
+  if (error) return <span>Ocorreu um erro: {error.message}</span>;
+
+  return (
+    <>
+      <Header
+        texto={{ nome1: "Módulos", nome2: "Usuários", nome3: "Gerenciar modulo" }}
+        link={{ n1: "/modulos", n2: "/usuarios", n3: "/modulos/gerenciar" }}
+        mainPage="nome3"
+      />
+      <main className="flex flex-col gap-6 p-4 items-center">
+        <h1 className="text-4xl font-semibold pb-3 pt-3">Gerenciar modulo</h1>
+        <div className="w-full max-w-7xl pb-[100px]">
+          <div className="flex gap-4 items-center mb-6 justify-between">
+            <div className="flex items-center gap-4 w-1/2">
+              <ComboboxDemo onSelect={(id) => setfiltroAno(id)} />
+              <ComboboxDemoModulos frameworks={data ? getFrameworks() : []} onSelect={(id) => getModulo(id)} />
+            </div>
+          </div>
+          <ModuloCard modulo={modulo} />
+          <ListAulas
+            dataAula={dataAula}
+            page={page}
+            setPage={setPage}
+            totalPages={dataAula?.totalPages || 1}
+          />
+        </div>
+      </main>
+    </>
+  );
+}

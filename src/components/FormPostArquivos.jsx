@@ -13,8 +13,8 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
 import { fetchApi } from "@/utils/fetchApi";
+import { InputArquivos } from "./ui/input-arquivos";
 
 export default function FormPostArquivos({ aula, fecharModal }) {
   const [arquivosAula, setArquivosAula] = useState(null);
@@ -72,30 +72,68 @@ export default function FormPostArquivos({ aula, fecharModal }) {
           control={form.control}
           name="conteudo"
           render={({ field }) => {
-            const [fileNames, setFileNames] = useState([]);
+            const [files, setFiles] = React.useState([]);
 
             const handleFileChange = (e) => {
-              const files = Array.from(e.target.files);
-              setFileNames(files.map((file) => file.name));
-              field.onChange(files);
+              const newFiles = Array.from(e.target.files);
+              const updatedFiles = [...files, ...newFiles];
+
+              const uniqueFiles = updatedFiles.reduce((acc, file) => {
+                if (!acc.find((f) => f.name === file.name)) {
+                  acc.push(file);
+                }
+                return acc;
+              }, []);
+
+              setFiles(uniqueFiles);
+              field.onChange(uniqueFiles);
+
+              // Reseta o valor do input
+              e.target.value = "";
+            };
+
+            const removeFile = (fileName) => {
+              const updatedFiles = files.filter((file) => file.name !== fileName);
+              setFiles(updatedFiles);
+              field.onChange(updatedFiles);
             };
 
             return (
               <FormItem>
-                <div className="flex flex-col w-80 pb-5">
-                  <FormLabel className="mb-2">Conteúdo</FormLabel>
-                  <FormControl>
-                    <Input
-                      id="conteudo"
-                      type="file"
-                      multiple
-                      onChange={handleFileChange}
-                    />
-                  </FormControl>
-                  <div className="mt-2 text-sm">
-                    {fileNames.length > 0
-                      ? fileNames.join(", ")
-                      : "Nenhum arquivo selecionado"}
+                <div className="flex flex-col w-72 pb-5">
+                  <div className="flex items-center justify-between">
+                    <FormLabel className="mb-2">Conteúdo</FormLabel>
+                    <FormControl>
+                      <InputArquivos
+                        id="conteudo"
+                        multiple
+                        onChange={handleFileChange}
+                      />
+                    </FormControl>
+                  </div>
+                  <div className="mt-2 text-sm space-y-2">
+                    {files.map((file) => (
+                      <div key={file.name} className="flex items-center justify-start">
+                        <button
+                          type="button"
+                          onClick={() => removeFile(file.name)}
+                          className="ml-2"
+                        >
+                          <img
+                            src="/lixeiraVermelha.png"
+                            alt="Remover arquivo"
+                            className="h-5 w-5"
+                          />
+                        </button>
+                        <span
+                          className="truncate max-w-[calc(100%-2rem)]"
+                          title={file.name}
+                        >
+                          {file.name}
+                        </span>
+                      </div>
+                    ))}
+                    { files.length == 0 && <span>Nem um arquivo selecionado</span>}
                   </div>
                 </div>
                 <FormMessage />
@@ -108,30 +146,68 @@ export default function FormPostArquivos({ aula, fecharModal }) {
           control={form.control}
           name="gabarito"
           render={({ field }) => {
-            const [fileNames, setFileNames] = useState([]);
+            const [files, setFiles] = React.useState([]);
 
             const handleFileChange = (e) => {
-              const files = Array.from(e.target.files);
-              setFileNames(files.map((file) => file.name));
-              field.onChange(files);
+              const newFiles = Array.from(e.target.files);
+              const updatedFiles = [...files, ...newFiles];
+
+              const uniqueFiles = updatedFiles.reduce((acc, file) => {
+                if (!acc.find((f) => f.name === file.name)) {
+                  acc.push(file);
+                }
+                return acc;
+              }, []);
+
+              setFiles(uniqueFiles);
+              field.onChange(uniqueFiles);
+
+              // Reseta o valor do input
+              e.target.value = "";
+            };
+
+            const removeFile = (fileName) => {
+              const updatedFiles = files.filter((file) => file.name !== fileName);
+              setFiles(updatedFiles);
+              field.onChange(updatedFiles);
             };
 
             return (
               <FormItem>
-                <div className="flex flex-col w-80 pb-5">
-                  <FormLabel className="mb-2">Gabarito</FormLabel>
-                  <FormControl>
-                    <Input
-                      id="gabarito"
-                      type="file"
-                      multiple
-                      onChange={handleFileChange}
-                    />
-                  </FormControl>
-                  <div className="mt-2 text-sm">
-                    {fileNames.length > 0
-                      ? fileNames.join(", ")
-                      : "Nenhum arquivo selecionado"}
+                <div className="flex flex-col w-72 pb-5">
+                  <div className="flex items-center justify-between">
+                    <FormLabel className="mb-2">Gabarito</FormLabel>
+                    <FormControl>
+                      <InputArquivos
+                        id="gabarito"
+                        multiple
+                        onChange={handleFileChange}
+                      />
+                    </FormControl>
+                  </div>
+                  <div className="mt-2 text-sm space-y-2">
+                    {files.map((file) => (
+                      <div key={file.name} className="flex items-center justify-start">
+                        <button
+                          type="button"
+                          onClick={() => removeFile(file.name)}
+                          className="ml-2"
+                        >
+                          <img
+                            src="/lixeiraVermelha.png"
+                            alt="Remover arquivo"
+                            className="h-5 w-5"
+                          />
+                        </button>
+                        <span
+                          className="truncate max-w-[calc(100%-2rem)]"
+                          title={file.name}
+                        >
+                          {file.name}
+                        </span>
+                      </div>
+                    ))}
+                  { files.length == 0 && <span>Nem um arquivo selecionado</span>}
                   </div>
                 </div>
                 <FormMessage />

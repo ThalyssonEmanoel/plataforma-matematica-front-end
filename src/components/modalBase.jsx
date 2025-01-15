@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Button from "./button";
 
-export default function ModalBase({ children, isOpen, onClose, title, buttonText, onButtonClick }) {
+export default function ModalBase({ children, isOpen, onClose, title }) {
     if (!isOpen) return null;
 
     return (

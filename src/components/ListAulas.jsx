@@ -117,8 +117,7 @@ export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPag
                             buttonText="Confirmar"
                             onButtonClick={handleCloseModal}
                         >
-                            <FormPostArquivos aula={isAula} fecharModal={handleCloseModal}></FormPostArquivos>
-                            {/* <FormModalAulaAtz modulo_id={modulo_id} aula={isAula}></FormModalAulaAtz> */}
+                            <FormModalAulaAtz modulo_id={modulo_id} aula={isAula}></FormModalAulaAtz>
                         </ModalBase>
                     </div>
                 }

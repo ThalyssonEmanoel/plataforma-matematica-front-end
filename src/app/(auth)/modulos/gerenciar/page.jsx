@@ -66,7 +66,7 @@ export default function Modulos() {
               <ComboboxDemoModulos frameworks={data ? getFrameworks() : []} onSelect={(id) => getModulo(id)} />
             </div>
           </div>
-          <ModuloCard modulo={modulo} aula={dataAula}/>
+          <ModuloCard modulo={modulo}/>
           <ListAulas
             modulo_id={modulo?.id}
             dataAula={dataAula}

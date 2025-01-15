@@ -56,6 +56,8 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal }) {
   };
 
   return (
+    <>
+    
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 flex flex-col items-center text-white">
         <FormField
@@ -120,5 +122,6 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal }) {
         <Submit className="" texto="Atualizar Aula" largura="12rem" />
       </form>
     </Form>
+    </>
   );
 }

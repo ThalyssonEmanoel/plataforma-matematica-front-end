@@ -7,7 +7,7 @@ import ModalBase from "./modalBase";
 import FormAtzModulo from "./FormAtzModulo";
 import FormModalAula from "./FormModalAula";
 
-export default function ModuloCard({ modulo, aula }) {
+export default function ModuloCard({ modulo }) {
 
   const [isModalAula, setIsModalAula] = useState(false);
   const [isModalModulo, setIsModalModulo] = useState(false);
@@ -48,7 +48,7 @@ export default function ModuloCard({ modulo, aula }) {
       </div>
       <div className="border-t-2 p-3 mt-6">
         <div className="w-full flex items-center justify-end">
-          <Button className="w-1/12" texto="Criar Aula" largura="6rem" key={`${modulo.id}-criar-aula`} onClick={handleOpenModalAula}/>
+          <Button className="w-1/12" texto="Criar Aula" largura="6rem" key={`${modulo.id}-criar-aula`} onClick={handleOpenModalAula} />
         </div>
         <div className="w-full pb-4">
           <h2 className="text-center text-2xl">Aulas do Modulo</h2>
@@ -57,14 +57,11 @@ export default function ModuloCard({ modulo, aula }) {
 
       {isModalAula &&
         <div className="p-8">
-          <ModalBase
-            isOpen={isModalAula}
-            onClose={handleCloseModal}
-            title="Criar aula"
-            onButtonClick={handleCloseModal}
-          >
-            <FormModalAula aula={aula} modulo_id={modulo.id} fecharModal={handleCloseModal}></FormModalAula>
-          </ModalBase>
+            <FormModalAula
+              modulo_id={modulo.id}
+              fecharModal={handleCloseModal}
+              isOpen={isModalAula}>
+            </FormModalAula>
         </div>
       }
 

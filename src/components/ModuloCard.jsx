@@ -5,18 +5,25 @@ import CardModulo from "@/components/CardModulo";
 import { useState } from "react";
 import ModalBase from "./modalBase";
 import FormAtzModulo from "./FormAtzModulo";
+import FormModalAula from "./FormModalAula";
 
-export default function ModuloCard({ modulo }) {
+export default function ModuloCard({ modulo, aula }) {
 
-    const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isModalAula, setIsModalAula] = useState(false);
+  const [isModalModulo, setIsModalModulo] = useState(false);
 
-    const handleOpenModal = () => {
-        setIsModalOpen(true);
-    };
+  const handleOpenModalAula = () => {
+    setIsModalAula(true);
+  };
 
-    const handleCloseModal = () => {
-        setIsModalOpen(false);
-    };
+  const handleOpenModalModulo = () => {
+    setIsModalModulo(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalAula(false);
+    setIsModalModulo(false);
+  };
 
   if (!modulo) return null;
 
@@ -24,7 +31,7 @@ export default function ModuloCard({ modulo }) {
     <div>
       <div className="border-t-2 p-3">
         <div className="w-full flex items-center justify-end ">
-          <Button texto="Atualizar Modulo" largura="8rem" key={modulo.id} onClick={handleOpenModal}></Button>
+          <Button texto="Atualizar Modulo" largura="8rem" key={modulo.id} onClick={handleOpenModalModulo}></Button>
         </div>
         <div className="w-full pb-4">
           <h2 className="text-center text-2xl">Modulo de {modulo.titulo}</h2>
@@ -41,20 +48,32 @@ export default function ModuloCard({ modulo }) {
       </div>
       <div className="border-t-2 p-3 mt-6">
         <div className="w-full flex items-center justify-end">
-          <Button className="w-1/12" texto="Criar Aula" largura="6rem" key={`${modulo.id}-criar-aula`} />
+          <Button className="w-1/12" texto="Criar Aula" largura="6rem" key={`${modulo.id}-criar-aula`} onClick={handleOpenModalAula}/>
         </div>
         <div className="w-full pb-4">
           <h2 className="text-center text-2xl">Aulas do Modulo</h2>
         </div>
       </div>
 
-      {isModalOpen &&
+      {isModalAula &&
         <div className="p-8">
           <ModalBase
-            isOpen={isModalOpen}
+            isOpen={isModalAula}
             onClose={handleCloseModal}
-            title="Título do Modal"
-            buttonText="Confirmar"
+            title="Criar aula"
+            onButtonClick={handleCloseModal}
+          >
+            <FormModalAula aula={aula} modulo_id={modulo.id} fecharModal={handleCloseModal}></FormModalAula>
+          </ModalBase>
+        </div>
+      }
+
+      {isModalModulo &&
+        <div className="p-8">
+          <ModalBase
+            isOpen={isModalModulo}
+            onClose={handleCloseModal}
+            title="Atualizar módulo"
             onButtonClick={handleCloseModal}
           >
             <FormAtzModulo modulo={modulo} fecharModal={handleCloseModal}></FormAtzModulo>

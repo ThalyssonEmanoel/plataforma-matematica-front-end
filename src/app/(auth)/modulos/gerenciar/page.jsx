@@ -28,6 +28,7 @@ export default function Modulos() {
     queryKey: ["getModulosGerenciar", modulo, page],
     queryFn: async () => {
       const response = await fetchApi(`${process.env.NEXT_PUBLIC_API_URL}aula?modulo_id=${modulo?.id}&page=${page}&perPage=${perPage}`);
+      console.log(response)
       return response;
     },
     enabled: !!modulo,
@@ -65,8 +66,9 @@ export default function Modulos() {
               <ComboboxDemoModulos frameworks={data ? getFrameworks() : []} onSelect={(id) => getModulo(id)} />
             </div>
           </div>
-          <ModuloCard modulo={modulo} />
+          <ModuloCard modulo={modulo} aula={dataAula}/>
           <ListAulas
+            modulo_id={modulo?.id}
             dataAula={dataAula}
             page={page}
             setPage={setPage}

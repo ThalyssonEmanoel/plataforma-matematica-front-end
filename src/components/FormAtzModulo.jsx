@@ -170,7 +170,7 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
           )}
         />
 
-        <Submit className="" texto="Atualizar módulo" largura="12rem" />
+        <Submit className="" texto="Atualizar" largura="12rem" />
       </form>
     </Form>
   );

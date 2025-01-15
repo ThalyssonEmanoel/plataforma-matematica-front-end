@@ -11,13 +11,16 @@ import {
 import ConfirmModal from "@/components/ConfirmModal";
 import ModalBase from "./modalBase";
 import FormAtzModulo from "./FormAtzModulo";
+import FormModalAulaAtz from "./FormModalAulaAtz";
 
-export default function ListAulas({ dataAula, page, setPage, totalPages }) {
+export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPages }) {
 
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isAula, setIsAula] = useState({});
 
-    const handleOpenModal = () => {
+    const handleOpenModal = (dadosAula) => {
         setIsModalOpen(true);
+        setIsAula(dadosAula)
     };
 
     const handleCloseModal = () => {
@@ -71,7 +74,7 @@ export default function ListAulas({ dataAula, page, setPage, totalPages }) {
                             <p className="text-xl">{aula.titulo}</p>
                         </div>
                         <div className="flex gap-2">
-                            <button onClick={handleOpenModal} >
+                            <button onClick={() => handleOpenModal(aula)}>
                                 <Image src="/lapis.png" alt="editar aula" width={25} height={25} />
                             </button>
                             <button onClick={() => handleDeleteClick(aula)}>
@@ -113,7 +116,7 @@ export default function ListAulas({ dataAula, page, setPage, totalPages }) {
                             buttonText="Confirmar"
                             onButtonClick={handleCloseModal}
                         >
-                            <FormAtzModulo></FormAtzModulo>
+                            <FormModalAulaAtz modulo_id={modulo_id} aula={isAula}></FormModalAulaAtz>
                         </ModalBase>
                     </div>
                 }

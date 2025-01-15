@@ -12,6 +12,7 @@ import ConfirmModal from "@/components/ConfirmModal";
 import ModalBase from "./modalBase";
 import FormAtzModulo from "./FormAtzModulo";
 import FormModalAulaAtz from "./FormModalAulaAtz";
+import FormPostArquivos from "./FormPostArquivos";
 
 export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPages }) {
 
@@ -116,7 +117,8 @@ export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPag
                             buttonText="Confirmar"
                             onButtonClick={handleCloseModal}
                         >
-                            <FormModalAulaAtz modulo_id={modulo_id} aula={isAula}></FormModalAulaAtz>
+                            <FormPostArquivos aula={isAula} fecharModal={handleCloseModal}></FormPostArquivos>
+                            {/* <FormModalAulaAtz modulo_id={modulo_id} aula={isAula}></FormModalAulaAtz> */}
                         </ModalBase>
                     </div>
                 }

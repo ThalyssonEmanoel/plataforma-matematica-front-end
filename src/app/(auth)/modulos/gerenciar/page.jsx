@@ -25,10 +25,9 @@ export default function Modulos() {
   });
 
   const { isLoading: isLoadingAula, error: errorAula, data: dataAula } = useQuery({
-    queryKey: ["getModulosGerenciar", modulo, page],
+    queryKey: ["getAulaGerenciar", modulo, page],
     queryFn: async () => {
-      const response = await fetchApi(`${process.env.NEXT_PUBLIC_API_URL}aula?modulo_id=${modulo?.id}&page=${page}&perPage=${perPage}`);
-      console.log(response)
+      const response = await fetchApi(`${process.env.NEXT_PUBLIC_API_URL}aula?modulo_id=${modulo}&page=${page}&perPage=${perPage}`);
       return response;
     },
     enabled: !!modulo,
@@ -43,8 +42,7 @@ export default function Modulos() {
   }
 
   function getModulo(id) {
-    const selectedModulo = data?.data.find((linha) => linha.id === id);
-    if (selectedModulo) setmodulo(selectedModulo);
+    setmodulo(id);
   }
 
   if (isLoading) return <span>Carregando...</span>;
@@ -66,7 +64,7 @@ export default function Modulos() {
               <ComboboxDemoModulos frameworks={data ? getFrameworks() : []} onSelect={(id) => getModulo(id)} />
             </div>
           </div>
-          <ModuloCard modulo={modulo}/>
+          <ModuloCard modulo_id={modulo}/>
           <ListAulas
             modulo_id={modulo?.id}
             dataAula={dataAula}

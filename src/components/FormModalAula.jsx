@@ -18,8 +18,13 @@ import { fetchApi } from "@/utils/fetchApi";
 import { aulaSchemaAtualizarCriar } from "../schemas/moduloSchemas";
 import FormPostArquivos from "./FormPostArquivos";
 import ModalBase from "./modalBase";
+import { useQueryClient } from "@tanstack/react-query";
+
 
 export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
+
+  const queryClient = useQueryClient()
+
   const [dadosForm, setDadosForm] = useState(null);
   const [aulaCriada, setAulaCriada] = useState(null);
 
@@ -35,6 +40,8 @@ export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
       if (response.isError) {
         throw response;
       } else {
+        queryClient.invalidateQueries(["getAulaGerenciar"])
+        setAulaCriada(response)
         return response;
       }
     },
@@ -53,9 +60,6 @@ export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
   const onSubmit = (dataForm) => {
     dataForm["modulo_id"] = modulo_id
     setDadosForm(dataForm)
-    if (!isLoading) {
-      setAulaCriada(data)
-    }
   };
 
   {

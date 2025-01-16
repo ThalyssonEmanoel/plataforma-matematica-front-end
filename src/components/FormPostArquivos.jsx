@@ -31,6 +31,7 @@ export default function FormPostArquivos({ aula, fecharModal }) {
       if (response.isError) {
         throw response;
       } else {
+        fecharModal()
         return response;
       }
     },
@@ -59,9 +60,6 @@ export default function FormPostArquivos({ aula, fecharModal }) {
     formData.append("aula_id", aula?.id)
     setArquivosAula(formData);
 
-    if (arquivosAula) {
-      fecharModal();
-    }
   };
 
   return (

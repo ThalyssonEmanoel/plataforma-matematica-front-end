@@ -14,11 +14,15 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { fetchApi } from "@/utils/fetchApi";
 import { moduloSchema } from "../schemas/moduloSchemas";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function FormAtzModulo({ modulo, fecharModal }) {
+
+  const queryClient = useQueryClient()
+
   const [dadosAtualizados, setDadosAtualizados] = useState(null);
 
   const { isLoading, error, data } = useQuery({
@@ -33,6 +37,8 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
       if (response.isError) {
         throw response;
       } else {
+        queryClient.invalidateQueries(["getModulosid"])
+        fecharModal()
         return response;
       }
     },
@@ -62,9 +68,6 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
       formData.append("imagem", data.imagem); // Adiciona a imagem somente se for válida
     }
     setDadosAtualizados(formData)
-    if (dadosAtualizados) {
-      fecharModal()
-    }
 
   };
 

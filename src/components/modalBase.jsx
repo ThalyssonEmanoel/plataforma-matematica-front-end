@@ -6,7 +6,7 @@ export default function ModalBase({ children, isOpen, onClose, title, newModal =
 
     return (
         <div className="fixed inset-0 flex justify-end ">
-            <div className="w-1/4 bg-neutral-800 h-full shadow-lg flex flex-col p-3 border-l-[1px]">
+            <div className="w-[460px] bg-neutral-800 h-full shadow-lg flex flex-col p-3 border-l-[1px]">
                 <div className="p-4 flex items-center justify-between">
                     <button
                         onClick={onClose}

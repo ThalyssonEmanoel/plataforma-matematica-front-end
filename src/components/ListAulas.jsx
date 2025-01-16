@@ -63,6 +63,10 @@ export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPag
         if (page < totalPages) setPage(page + 1);
     };
 
+    if(!dataAula) {
+        return (<div>Nem uma aula postada...</div>)
+    }
+
     return (
         <div className="w-full flex items-center justify-center">
             <div className="w-7/12">

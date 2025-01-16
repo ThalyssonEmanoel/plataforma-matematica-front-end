@@ -15,7 +15,7 @@ export default function ModuloCard({ modulo_id }) {
   const [isModalModulo, setIsModalModulo] = useState(false);
 
   const { isLoading, error, data } = useQuery({
-    queryKey: ["getModulosid"],
+    queryKey: ["getModulosid", modulo_id],
     queryFn: async () => {
       const response = await fetchApi(
               process.env.NEXT_PUBLIC_API_URL + "modulo/" + modulo_id,
@@ -23,7 +23,6 @@ export default function ModuloCard({ modulo_id }) {
               {},
               "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Il9pZCI6Mn0sImlhdCI6MTczNDQ4NjI2MSwiZXhwIjoxNzQ3NDQ2MjYxfQ.R71ByTnt_3UbuPCnmHTM1Esxmd5cLDQk7cS9Zle8RQY"
             );
-      console.log("chamou")
       return response.data;
     },
     enabled: !!modulo_id,

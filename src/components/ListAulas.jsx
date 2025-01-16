@@ -9,10 +9,7 @@ import {
     PaginationPrevious,
 } from "@/components/ui/pagination";
 import ConfirmModal from "@/components/ConfirmModal";
-import ModalBase from "./modalBase";
-import FormAtzModulo from "./FormAtzModulo";
 import FormModalAulaAtz from "./FormModalAulaAtz";
-import FormPostArquivos from "./FormPostArquivos";
 
 export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPages }) {
 
@@ -110,15 +107,13 @@ export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPag
 
                 {isModalOpen &&
                     <div className="p-8">
-                        <ModalBase
-                            isOpen={isModalOpen}
-                            onClose={handleCloseModal}
-                            title="Título do Modal"
-                            buttonText="Confirmar"
-                            onButtonClick={handleCloseModal}
-                        >
-                            <FormModalAulaAtz modulo_id={modulo_id} aula={isAula}></FormModalAulaAtz>
-                        </ModalBase>
+                            <FormModalAulaAtz
+                                modulo_id={modulo_id}
+                                aula={isAula}
+                                isOpen={true}
+                                fecharModal={handleCloseModal}
+                                >
+                            </FormModalAulaAtz>
                     </div>
                 }
 

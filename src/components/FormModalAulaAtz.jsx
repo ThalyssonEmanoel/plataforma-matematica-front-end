@@ -16,9 +16,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { fetchApi } from "@/utils/fetchApi";
 import { aulaSchemaAtualizarCriar } from "../schemas/moduloSchemas";
+import ModalBase from "./modalBase";
+import FormArquivosAtz from "./FormArquivosAtz";
 
-export default function FormModalAulaAtz({ aula, modulo_id, fecharModal }) {
+export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen }) {
   const [dadosAtualizados, setDadosAtualizados] = useState(null);
+  const [aulaAtualizada, setAulaAtualizada] = useState(false);
 
   const { isLoading, error, data } = useQuery({
     queryKey: ["aulaAtualizar", dadosAtualizados],
@@ -32,6 +35,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal }) {
       if (response.isError) {
         throw response;
       } else {
+        fecharModal()
         return response;
       }
     },
@@ -47,81 +51,105 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal }) {
     },
   });
 
-  const onSubmit = (data) => {
-    data["modulo_id"] = modulo_id
-    setDadosAtualizados(data)
-    if (dadosAtualizados) {
-      fecharModal()
-    }
+  const onSubmit = (dataAtz) => {
+    dataAtz["modulo_id"] = modulo_id
+    setDadosAtualizados(dataAtz)
   };
 
-  return (
-    <>
-    
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 flex flex-col items-center text-white">
-        <FormField
-          control={form.control}
-          name="titulo"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="text-sm">Título</FormLabel>
-              <FormControl>
-                <Input
-                  type="text"
-                  className="w-80"
-                  value={field.value}
-                  placeholder="Ex: Equações fatoriais"
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+  const modalArquivos = () => {
+    setAulaAtualizada(aula)
+  };
 
-        <FormField
-          control={form.control}
-          name="descricao"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="text-base">Descrição</FormLabel>
-              <FormControl>
-                <Input
-                  type="text"
-                  className="w-80 h-20"
-                  placeholder="Insira uma breve descrição aqui."
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+  if (aulaAtualizada) {
+    return (
+      <>
+        <ModalBase
+          isOpen={isOpen}
+          onClose={fecharModal}
+          title="Atualizar aula"
+        >
+          <FormArquivosAtz aula={aula} fecharModal={fecharModal} ></FormArquivosAtz>
+        </ModalBase>
+      </>
+    )
 
-        <FormField
-          control={form.control}
-          name="video"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="text-sm">Link da vídeoAula</FormLabel>
-              <FormControl>
-                <Input
-                  type="text"
-                  className="w-80"
-                  value={field.value}
-                  placeholder="http://youtube.com.br/08nj98"
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+  } else {
+    return (
+      <>
+        <ModalBase
+          isOpen={isOpen}
+          onClose={fecharModal}
+          title="Atualizar aula"
+          newModal={modalArquivos}
+          titulobutton={"Atualizar Arquivos"}
+        >
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 flex flex-col items-center text-white">
+              <FormField
+                control={form.control}
+                name="titulo"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-sm">Título</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="text"
+                        className="w-80"
+                        value={field.value}
+                        placeholder="Ex: Equações fatoriais"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-        <Submit className="" texto="Atualizar Aula" largura="12rem" />
-      </form>
-    </Form>
-    </>
-  );
+              <FormField
+                control={form.control}
+                name="descricao"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-base">Descrição</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="text"
+                        className="w-80 h-20"
+                        placeholder="Insira uma breve descrição aqui."
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="video"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-sm">Link da vídeoAula</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="text"
+                        className="w-80"
+                        value={field.value}
+                        placeholder="http://youtube.com.br/08nj98"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <Submit className="" texto="Atualizar Aula" largura="12rem" />
+            </form>
+          </Form>
+        </ModalBase>
+      </>
+    );
+  }
+
 }

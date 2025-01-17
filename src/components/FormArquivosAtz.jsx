@@ -19,7 +19,6 @@ import FormArquivosDelete from "./FormArquivosDelete";
 
 export default function FormArquivosAtz({ aula, fecharModal }) {
   const [arquivosAula, setArquivosAula] = useState(null);
-  console.log(aula)
 
   const { isLoading, error, data } = useQuery({
     queryKey: ["arquivosPost", arquivosAula],
@@ -113,7 +112,7 @@ export default function FormArquivosAtz({ aula, fecharModal }) {
                   </div>
                   <FormArquivosDelete aula_id={aula?.id} tipoArquivo="conteudo"></FormArquivosDelete>
 
-                  { files.length == 0 ? <span className="pr-3 pl-3 pt-4">Selecione novos conteúdos...</span> : <span className="pr-3 pl-3 pt-4">Novos conteúdos: {files.length}</span>}
+                  { files.length == 0 ? <span className="pr-3 pl-3 pt-4">Selecione novos conteúdos...</span> : null}
 
                   <div className="mt-2 text-sm space-y-2">
                     {files.map((file) => (

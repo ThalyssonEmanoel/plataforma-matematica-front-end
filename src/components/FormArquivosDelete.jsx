@@ -43,6 +43,7 @@ export default function FormArquivosDelete({ aula_id, tipoArquivo }) {
 
   if (isLoading) return <div>Carregando...</div>;
   if (error) return <div>Erro ao carregar arquivos.</div>;
+  if (!data.data) return 
 
   return (
     <>

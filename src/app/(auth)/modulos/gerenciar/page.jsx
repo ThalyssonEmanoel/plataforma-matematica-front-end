@@ -14,7 +14,7 @@ export default function Modulos() {
   const [filtroAno, setfiltroAno] = useState(null);
   const [modulo, setmodulo] = useState(null);
   const [page, setPage] = useState(1);
-  const perPage = 15;
+  const perPage = 10;
 
   const { isLoading, error, data } = useQuery({
     queryKey: ["getModulosGerenciar", filtroAno],
@@ -29,6 +29,7 @@ export default function Modulos() {
     queryKey: ["getAulaGerenciar", modulo, page],
     queryFn: async () => {
       const response = await fetchApi(`${process.env.NEXT_PUBLIC_API_URL}aula?modulo_id=${modulo}&page=${page}&perPage=${perPage}`);
+      console.log(response?.data.pagination?.totalPages)
       return response;
     },
     enabled: !!modulo,
@@ -71,7 +72,7 @@ export default function Modulos() {
             dataAula={dataAula}
             page={page}
             setPage={setPage}
-            totalPages={dataAula?.totalPages || 1}
+            totalPages={dataAula?.data.pagination.totalPages || 1}
           />
         </div>
       </main>

@@ -10,8 +10,12 @@ import {
 } from "@/components/ui/pagination";
 import ConfirmModal from "@/components/ConfirmModal";
 import FormModalAulaAtz from "./FormModalAulaAtz";
+import { fetchApi } from "@/utils/fetchApi";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPages }) {
+
+    const queryClient = useQueryClient()
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isAula, setIsAula] = useState({});
@@ -38,13 +42,19 @@ export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPag
     const handleConfirmDelete = async () => {
         if (selectedAula) {
             try {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}aula/${selectedAula.id}`, {
-                    method: "DELETE",
-                });
-                if (response.ok) {
+                const response = await fetchApi(
+                    `${process.env.NEXT_PUBLIC_API_URL}aula/${selectedAula.id}`,
+                    "DELETE",
+                    {},
+                    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Il9pZCI6Mn0sImlhdCI6MTczNDQ4NjI2MSwiZXhwIjoxNzQ3NDQ2MjYxfQ.R71ByTnt_3UbuPCnmHTM1Esxmd5cLDQk7cS9Zle8RQY"
+                );
+                console.log(response)
+
+                if (!response.error) {
+                    queryClient.invalidateQueries(["getAulaGerenciar"])
                     alert("Aula excluída com sucesso!");
                 } else {
-                    alert("Erro ao excluir a aula.");
+                    alert("Erro ao excluir a aula..");
                 }
             } catch (error) {
                 console.error("Erro ao excluir a aula:", error);
@@ -63,14 +73,19 @@ export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPag
         if (page < totalPages) setPage(page + 1);
     };
 
-    if(!dataAula) {
-        return (<div>Nem uma aula postada...</div>)
+    if (dataAula.data.aulas == null) {
+        return (
+            <div className="w-full flex items-center justify-center">
+                <div className="w-7/12 flex items-center justify-center border-b-2">
+                    <p className="text-xl">Módulo sem aulas</p>
+                </div>
+            </div>)
     }
 
     return (
         <div className="w-full flex items-center justify-center">
             <div className="w-7/12">
-                {dataAula.data.map((aula) => (
+                {dataAula.data.aulas.map((aula) => (
                     <div key={aula.id} className="flex items-center justify-between p-3 border-b-2">
                         <div>
                             <p className="text-xl">{aula.titulo}</p>
@@ -111,13 +126,13 @@ export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPag
 
                 {isModalOpen &&
                     <div className="p-8">
-                            <FormModalAulaAtz
-                                modulo_id={modulo_id}
-                                aula={isAula}
-                                isOpen={true}
-                                fecharModal={handleCloseModal}
-                                >
-                            </FormModalAulaAtz>
+                        <FormModalAulaAtz
+                            modulo_id={modulo_id}
+                            aula={isAula}
+                            isOpen={true}
+                            fecharModal={handleCloseModal}
+                        >
+                        </FormModalAulaAtz>
                     </div>
                 }
 

@@ -10,10 +10,11 @@ import ModuloCard from "@/components/ModuloCard";
 import ListAulas from "@/components/ListAulas";
 
 export default function Modulos() {
+
   const [filtroAno, setfiltroAno] = useState(null);
   const [modulo, setmodulo] = useState(null);
   const [page, setPage] = useState(1);
-  const perPage = 15;
+  const perPage = 10;
 
   const { isLoading, error, data } = useQuery({
     queryKey: ["getModulosGerenciar", filtroAno],
@@ -25,9 +26,10 @@ export default function Modulos() {
   });
 
   const { isLoading: isLoadingAula, error: errorAula, data: dataAula } = useQuery({
-    queryKey: ["getModulosGerenciar", modulo, page],
+    queryKey: ["getAulaGerenciar", modulo, page],
     queryFn: async () => {
-      const response = await fetchApi(`${process.env.NEXT_PUBLIC_API_URL}aula?modulo_id=${modulo?.id}&page=${page}&perPage=${perPage}`);
+      const response = await fetchApi(`${process.env.NEXT_PUBLIC_API_URL}aula?modulo_id=${modulo}&page=${page}&perPage=${perPage}`);
+      console.log(response?.data.pagination?.totalPages)
       return response;
     },
     enabled: !!modulo,
@@ -42,8 +44,7 @@ export default function Modulos() {
   }
 
   function getModulo(id) {
-    const selectedModulo = data?.data.find((linha) => linha.id === id);
-    if (selectedModulo) setmodulo(selectedModulo);
+    setmodulo(id);
   }
 
   if (isLoading) return <span>Carregando...</span>;
@@ -65,12 +66,13 @@ export default function Modulos() {
               <ComboboxDemoModulos frameworks={data ? getFrameworks() : []} onSelect={(id) => getModulo(id)} />
             </div>
           </div>
-          <ModuloCard modulo={modulo} />
+          <ModuloCard modulo_id={modulo}/>
           <ListAulas
+            modulo_id={modulo?.id}
             dataAula={dataAula}
             page={page}
             setPage={setPage}
-            totalPages={dataAula?.totalPages || 1}
+            totalPages={dataAula?.data.pagination.totalPages || 1}
           />
         </div>
       </main>

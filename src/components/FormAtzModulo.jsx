@@ -1,6 +1,4 @@
-"use client";
-
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
@@ -14,12 +12,28 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { fetchApi } from "@/utils/fetchApi";
 import { moduloSchema } from "../schemas/moduloSchemas";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function FormAtzModulo({ modulo, fecharModal }) {
+  const queryClient = useQueryClient();
   const [dadosAtualizados, setDadosAtualizados] = useState(null);
+  const [imagemInicial, setImagemInicial] = useState(null);
+
+  useEffect(() => {
+    if (modulo?.image) {
+      fetch(modulo.image)
+        .then((res) => res.blob())
+        .then((blob) => {
+          const file = new File([blob], "imagem-atual.jpg", { type: blob.type });
+          setImagemInicial(file);
+          form.setValue("imagem", file);
+        })
+        .catch((err) => console.error("Erro ao carregar imagem:", err));
+    }
+  }, [modulo?.image]);
 
   const { isLoading, error, data } = useQuery({
     queryKey: ["modulosAtualizar", dadosAtualizados],
@@ -33,6 +47,8 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
       if (response.isError) {
         throw response;
       } else {
+        queryClient.invalidateQueries(["getModulosid"]);
+        fecharModal();
         return response;
       }
     },
@@ -49,7 +65,6 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
     },
   });
 
-
   const { setValue } = form;
 
   const onSubmit = (data) => {
@@ -59,13 +74,10 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
     formData.append("turma_id", data.turma_id);
 
     if (data.imagem instanceof File) {
-      formData.append("imagem", data.imagem); // Adiciona a imagem somente se for válida
-    }
-    setDadosAtualizados(formData)
-    if (dadosAtualizados) {
-      fecharModal()
+      formData.append("imagem", data.imagem);
     }
 
+    setDadosAtualizados(formData);
   };
 
   return (
@@ -114,12 +126,12 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
           control={form.control}
           name="imagem"
           render={({ field }) => {
-            const [fileName, setFileName] = React.useState("Aperte o botão e insira uma imagem");
+            const [fileName, setFileName] = useState(imagemInicial?.name || "Aperte o botão e insira uma imagem");
 
             const handleFileChange = (e) => {
               const file = e.target.files[0];
               setFileName(file ? file.name : "Aperte o botão e insira uma imagem");
-              field.onChange(file); // Atualiza o valor no formulário
+              field.onChange(file);
             };
 
             return (
@@ -130,11 +142,10 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
                       id="picture"
                       type="file"
                       onChange={handleFileChange}
+                      defaultValue={imagemInicial || ""}
                     />
                   </FormControl>
-                  <FormLabel className="ml-4 mt-10 text-base">
-                    {fileName}
-                  </FormLabel>
+                  <FormLabel className="ml-4 mt-10 text-base">{fileName}</FormLabel>
                 </div>
                 <FormMessage className="pl-4 mt-5" />
               </FormItem>
@@ -170,7 +181,7 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
           )}
         />
 
-        <Submit className="" texto="Atualizar módulo" largura="12rem" />
+        <Submit className="" texto="Atualizar" largura="12rem" />
       </form>
     </Form>
   );

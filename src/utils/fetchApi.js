@@ -21,8 +21,8 @@ export async function fetchApi(url, method, body = null, token = null) {
         }
 
         const response = await fetch(url, options);
-        console.log(response)
         const data = await response.json();
+        console.log(data)
 
         if (!response.ok) {
             throw new Error(data.message || "Erro desconhecido");

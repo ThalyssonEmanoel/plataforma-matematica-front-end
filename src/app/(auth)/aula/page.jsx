@@ -11,6 +11,7 @@ import Image from "next/image";
 import ErrorModal from "@/components/ErrorModal";
 import './../../../global.css';
 import Header from "@/components/nav-menu";
+import ModalLateralAulas from "@/components/ModalLateralAulas";
 
 function baixarArquivo(url) {
   window.open(`/api/arquivo?path=${encodeURIComponent(url)}`, '_blank');
@@ -19,6 +20,7 @@ function baixarArquivo(url) {
 export default function Aula() {
   const [modal, setModal] = useState(true)
   const [indexAula, setIndex] = useState(0)
+  const [dadosAulas, setDadosAulas] = useState(0)
 
   const searchParams = useSearchParams()
   const modulo_id = searchParams.get('modulo_id')
@@ -26,9 +28,15 @@ export default function Aula() {
   const { isLoading, error, data } = useQuery({
     queryKey: ['teste'],
     queryFn: async () => {
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&modulo_id=' + modulo_id, "GET")
+      const response = await fetchApi(
+        process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&modulo_id=' + modulo_id,
+        "GET",
+        {},
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Il9pZCI6Mn0sImlhdCI6MTczNDQ4NjI2MSwiZXhwIjoxNzQ3NDQ2MjYxfQ.R71ByTnt_3UbuPCnmHTM1Esxmd5cLDQk7cS9Zle8RQY"
+      );
+      setDadosAulas((response.data.aulas))
 
-        return response;
+      return response;
     },
   })
 
@@ -36,14 +44,19 @@ export default function Aula() {
 
     queryKey: ['arquivosData', indexAula],
     queryFn: async () => {
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + data.data[indexAula].id, "GET");
-
-        return response;
+      const response = await fetchApi(
+        process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + dadosAulas[indexAula].id,
+        "GET",
+        {},
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Il9pZCI6Mn0sImlhdCI6MTczNDQ4NjI2MSwiZXhwIjoxNzQ3NDQ2MjYxfQ.R71ByTnt_3UbuPCnmHTM1Esxmd5cLDQk7cS9Zle8RQY"
+      );
+      console.log("acessou")
+      return response;
 
     },
     enabled: !isLoading
   })
-  
+
   if (data && data.isError) {
 
     return (
@@ -92,31 +105,33 @@ export default function Aula() {
   }
 
   const nextAula = () => {
-    if (data && indexAula < data.data.length - 1) {
+    if (dadosAulas && indexAula < dadosAulas.length - 1) {
       setIndex(indexAula + 1);
     }
   };
 
   return (
     <>
-                <Header 
-            texto={{
-                nome1: "Módulos", 
-                nome2: "Usuários",
-                nome3: "Conteúdo" }} 
-            link={{
-                n1:"/modulos",
-                n2:"/usuarios",
-                n3:"/aula?modulo_id=2"}}
-            mainPage="nome3"  
-            >
+      <Header
+        texto={{
+          nome1: "Módulos",
+          nome2: "Usuários",
+          nome3: "Conteúdo"
+        }}
+        link={{
+          n1: "/modulos",
+          n2: "/usuarios",
+          n3: "/aula?modulo_id=2"
+        }}
+        mainPage="nome3"
+      >
 
-    </Header>
+      </Header>
       <main className="flex w-full overflow-hidden">
         <div className={`mb-20 ${modal ? "w-3/4 overflow-hidden" : "w-full"}`}>
           <div className="flex flex-col gap-4">
             <ReactPlayer
-              url={(data.data[indexAula].video).split('&list=')[0]}
+              url={(dadosAulas[indexAula].video).split('&list=')[0]}
               controls
               width="100%"
               height="700px"
@@ -126,11 +141,11 @@ export default function Aula() {
           <div className={modal ? "p-3" : "w-full flex items-center justify-center"}>
             <div className={modal ? "" : "w-9/12"}>
               <div className="flex items-center justify-between p-3" data-test="aula-cabecalho" >
-                <h1 className="w-full text-center text-2xl" data-test="aula-titulo">{data && data.data[indexAula].titulo}</h1>
+                <h1 className="w-full text-center text-2xl" data-test="aula-titulo">{dadosAulas && dadosAulas[indexAula].titulo}</h1>
                 <Button className="w-1/12" texto="Marcar como feito" largura="10rem" onClick={nextAula}></Button>
               </div>
 
-              <p className="text-justify p-3" data-test="aula-descricao">{data && data.data[indexAula].descricao}</p>
+              <p className="text-justify p-3" data-test="aula-descricao">{dadosAulas && dadosAulas[indexAula].descricao}</p>
 
               <div>
                 <h2 className="pl-3 text-xl">Conteúdo em arquivo</h2>
@@ -175,51 +190,7 @@ export default function Aula() {
             </div>
           </div>
         </div>
-        {/* modal */}
-        <div className={`bg-white border-l-2 border-gray-200 shadow-lg ${modal ? "min-h-screen w-1/4" : "block w-10"}`} data-test="modal">
-          <div className={`flex items-center justify-between border-cinza_c2  ${modal ? "p-5 border-b-2" : "p-1"}`} data-test="modal-cabecalho">
-            <p className={`text-xl ${modal ? "" : "hidden"}`} data-test="modal-titulo" >Conteúdo do Modulo</p>
-            <button type="button" onClick={() => { setModal(false) }}>
-              <Image
-                className={`mr-5 ${modal ? "" : "hidden"}`}
-                data-test="modal-fecharModal"
-                src="/x.png"
-                alt="Fechar Modal"
-                width={18}
-                height={18}
-              />
-            </button>
-            <button
-              type="button"
-              className={`${modal ? "hidden" : "block"}`}
-              onClick={() => { setModal(true) }}
-            >
-              <Image
-                data-test="button-abrirModal"
-                className="pt-2 pr-2 opacity-50 hover:opacity-90 duration-500"
-                src="/seta-esquerda.png"
-                alt="botão de abrir o modal."
-                width={25}
-                height={25}
-              />
-            </button>
-          </div>
-          <div className={`overflow-y-auto h-full ${modal ? "" : "hidden"}`}>
-            {data && data.data?.map((aula, index) => (
-              <div className={`flex items-center justify-start p-3 ${index == indexAula ? "bg-gray-200" : ""}`} data-test={"modal-aula-" + index} key={index}>
-                <Image
-                  src="/check.png"
-                  alt="imagem se um pdf."
-                  width={22}
-                  height={22}
-                />
-                <button className={`ml-3 text-left`} onClick={() => { setIndex(index) }}>
-                  {aula.titulo}
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
+        <ModalLateralAulas setModal={setModal} dadosAulas={dadosAulas} setIndex={setIndex} modal={modal} indexAula={indexAula} feitas={data.data.feitas}></ModalLateralAulas>
       </main>
     </>
   )

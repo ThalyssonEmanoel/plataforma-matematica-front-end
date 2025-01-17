@@ -135,7 +135,7 @@ export default function Aula() {
               <div>
                 <h2 className="pl-3 text-xl">Conteúdo em arquivo</h2>
                 {dataArquivos && dataArquivos.data?.map((arquivo, index) => {
-                  if (arquivo.tipo == "conteúdo") {
+                  if (arquivo.tipo == "conteudo") {
                     return (
                       <div key={arquivo.url} className="flex items-center p-3">
                         <Image

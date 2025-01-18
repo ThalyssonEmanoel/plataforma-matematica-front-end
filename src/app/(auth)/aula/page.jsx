@@ -12,6 +12,7 @@ import ErrorModal from "@/components/ErrorModal";
 import './../../../global.css';
 import Header from "@/components/nav-menu";
 import ModalLateralAulas from "@/components/ModalLateralAulas";
+import FinalizarAula from "@/components/finalizarAula";
 
 function baixarArquivo(url) {
   window.open(`/api/arquivo?path=${encodeURIComponent(url)}`, '_blank');
@@ -26,14 +27,15 @@ export default function Aula() {
   const modulo_id = searchParams.get('modulo_id')
 
   const { isLoading, error, data } = useQuery({
-    queryKey: ['teste'],
+    queryKey: ['aulasConteudoGet'],
     queryFn: async () => {
       const response = await fetchApi(
-        process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&modulo_id=' + modulo_id,
+        process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&aluno_id=3&modulo_id=' + modulo_id,
         "GET",
-        {},
+        {aulo_id:3},
         "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Il9pZCI6Mn0sImlhdCI6MTczNDQ4NjI2MSwiZXhwIjoxNzQ3NDQ2MjYxfQ.R71ByTnt_3UbuPCnmHTM1Esxmd5cLDQk7cS9Zle8RQY"
       );
+      console.log(response)
       setDadosAulas((response.data.aulas))
 
       return response;
@@ -142,7 +144,7 @@ export default function Aula() {
             <div className={modal ? "" : "w-9/12"}>
               <div className="flex items-center justify-between p-3" data-test="aula-cabecalho" >
                 <h1 className="w-full text-center text-2xl" data-test="aula-titulo">{dadosAulas && dadosAulas[indexAula].titulo}</h1>
-                <Button className="w-1/12" texto="Marcar como feito" largura="10rem" onClick={nextAula}></Button>
+                <FinalizarAula aula_id={dadosAulas[indexAula].id} feitas={data.data.feitas} ></FinalizarAula>
               </div>
 
               <p className="text-justify p-3" data-test="aula-descricao">{dadosAulas && dadosAulas[indexAula].descricao}</p>

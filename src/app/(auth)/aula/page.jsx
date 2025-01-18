@@ -13,6 +13,8 @@ import './../../../global.css';
 import Header from "@/components/nav-menu";
 import ModalLateralAulas from "@/components/ModalLateralAulas";
 import FinalizarAula from "@/components/finalizarAula";
+import InfoModal from "@/components/InfoModal";
+import ModalAulaCarregando from "@/components/ModalAulaCarregando";
 
 function baixarArquivo(url) {
   window.open(`/api/arquivo?path=${encodeURIComponent(url)}`, '_blank');
@@ -21,7 +23,7 @@ function baixarArquivo(url) {
 export default function Aula() {
   const [modal, setModal] = useState(true)
   const [indexAula, setIndex] = useState(0)
-  const [dadosAulas, setDadosAulas] = useState(0)
+  const [dadosAulas, setDadosAulas] = useState(null)
 
   const searchParams = useSearchParams()
   const modulo_id = searchParams.get('modulo_id')
@@ -32,11 +34,10 @@ export default function Aula() {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&aluno_id=3&modulo_id=' + modulo_id,
         "GET",
-        {aulo_id:3},
+        { aulo_id: 3 },
         "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Il9pZCI6Mn0sImlhdCI6MTczNDQ4NjI2MSwiZXhwIjoxNzQ3NDQ2MjYxfQ.R71ByTnt_3UbuPCnmHTM1Esxmd5cLDQk7cS9Zle8RQY"
       );
-      console.log(response)
-      setDadosAulas((response.data.aulas))
+      setDadosAulas(response.data.aulas)
 
       return response;
     },
@@ -52,7 +53,7 @@ export default function Aula() {
         {},
         "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Il9pZCI6Mn0sImlhdCI6MTczNDQ4NjI2MSwiZXhwIjoxNzQ3NDQ2MjYxfQ.R71ByTnt_3UbuPCnmHTM1Esxmd5cLDQk7cS9Zle8RQY"
       );
-      console.log("acessou")
+      console.log(response)
       return response;
 
     },
@@ -60,7 +61,6 @@ export default function Aula() {
   })
 
   if (data && data.isError) {
-
     return (
       <ErrorModal
         errorCode={data.code}
@@ -78,39 +78,33 @@ export default function Aula() {
     )
   }
 
-  if (dataArquivos && dataArquivos.isError || data && data.isError) {
-    return (
-      <ErrorModal
-        errorCode="500"
-        errorMessage="Ocorreu um erro interno."
-      />
-    )
-  }
 
   if (isLoading || isLoadingArquivos) {
     return (
-      <main>
-        <div className={modal ? "w-3/4 overflow-hidden" : "w-full"}>
-          <div className="flex items-center justify-center h-screen">
-            <div className="border-t-4 border-verde border-solid w-16 h-16 rounded-full animate-spin"></div>
-          </div>
-        </div>
-        <div className={`fixed top-0 right-0 h-screen w-1/4 bg-white border-l-2 border-gray-200 shadow-lg z-50 ${modal ? "block" : "hidden"}`}>
-          <div className="flex items-center justify-between p-9 border-cinza_c2 border-b-2">
-          </div>
-          <div className="flex items-center justify-center h-screen">
-            <div className="border-t-4 border-verde border-solid w-16 h-16 rounded-full animate-spin"></div>
-          </div>
-        </div>
-      </main>
+      <ModalAulaCarregando modal={modal}></ModalAulaCarregando>
     )
   }
 
-  const nextAula = () => {
-    if (dadosAulas && indexAula < dadosAulas.length - 1) {
-      setIndex(indexAula + 1);
-    }
-  };
+  if (data?.data.aulas == null) {
+    return (
+      <>
+        <Header
+          texto={{
+            nome1: "Módulos",
+            nome2: "Usuários",
+            nome3: "Conteúdo"
+          }}
+          link={{
+            n1: "/modulos",
+            n2: "/usuarios",
+            n3: "/aula?modulo_id=2"
+          }}
+          mainPage="nome3"
+        ></Header>
+        <InfoModal></InfoModal>
+      </>
+    )
+  }
 
   return (
     <>
@@ -192,7 +186,14 @@ export default function Aula() {
             </div>
           </div>
         </div>
-        <ModalLateralAulas setModal={setModal} dadosAulas={dadosAulas} setIndex={setIndex} modal={modal} indexAula={indexAula} feitas={data.data.feitas}></ModalLateralAulas>
+        <ModalLateralAulas
+          setModal={setModal}
+          dadosAulas={dadosAulas}
+          setIndex={setIndex}
+          modal={modal}
+          indexAula={indexAula}
+          feitas={data.data.feitas}>
+        </ModalLateralAulas>
       </main>
     </>
   )

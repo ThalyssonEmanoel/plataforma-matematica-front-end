@@ -6,19 +6,14 @@ import { useSearchParams } from 'next/navigation'
 import { useState } from "react";
 import React from "react";
 import ReactPlayer from "react-player/youtube";
-import Button from "@/components/button";
-import Image from "next/image";
 import ErrorModal from "@/components/ErrorModal";
 import './../../../global.css';
 import Header from "@/components/nav-menu";
 import ModalLateralAulas from "@/components/ModalLateralAulas";
-import FinalizarAula from "@/components/finalizarAula";
 import InfoModal from "@/components/InfoModal";
 import ModalAulaCarregando from "@/components/ModalAulaCarregando";
+import DescricaoAula from "@/components/descricaoAula";
 
-function baixarArquivo(url) {
-  window.open(`/api/arquivo?path=${encodeURIComponent(url)}`, '_blank');
-};
 
 export default function Aula() {
   const [modal, setModal] = useState(true)
@@ -134,57 +129,7 @@ export default function Aula() {
               data-test="aula-videoPlayer"
             />
           </div>
-          <div className={modal ? "p-3" : "w-full flex items-center justify-center"}>
-            <div className={modal ? "" : "w-9/12"}>
-              <div className="flex items-center justify-between p-3" data-test="aula-cabecalho" >
-                <h1 className="w-full text-center text-2xl" data-test="aula-titulo">{dadosAulas && dadosAulas[indexAula].titulo}</h1>
-                <FinalizarAula aula_id={dadosAulas[indexAula].id} feitas={data.data.feitas} ></FinalizarAula>
-              </div>
-
-              <p className="text-justify p-3" data-test="aula-descricao">{dadosAulas && dadosAulas[indexAula].descricao}</p>
-
-              <div>
-                <h2 className="pl-3 text-xl">Conteúdo em arquivo</h2>
-                {dataArquivos && dataArquivos.data?.map((arquivo, index) => {
-                  if (arquivo.tipo == "conteudo") {
-                    return (
-                      <div key={arquivo.url} className="flex items-center p-3">
-                        <Image
-                          src="/pdf-image.png"
-                          alt="imagem se um pdf."
-                          width={24}
-                          height={24}
-                        />
-                        <button type="button" onClick={() => baixarArquivo(arquivo.url)} className="pl-2 text-sm" data-test={"aula-conteudo-" + index}>
-                          {arquivo.url.split('/').pop()}
-                        </button>
-                      </div>
-                    );
-                  }
-                  return null
-                })}
-                <h3 className="pt-3 pl-3">Gabarito</h3>
-                {dataArquivos && dataArquivos.data?.map((arquivo, index) => {
-                  if (arquivo.tipo == "gabarito") {
-                    return (
-                      <div key={arquivo.url} className="flex items-center p-3">
-                        <Image
-                          src="/pdf-image.png"
-                          alt="imagem se um pdf."
-                          width={24}
-                          height={24}
-                        />
-                        <button type="button" onClick={() => baixarArquivo(arquivo.url)} className="pl-2 text-sm" data-test={"aula-gabarito-" + index}>
-                          {arquivo.url.split('/').pop()}
-                        </button>
-                      </div>
-                    );
-                  }
-                  return null
-                })}
-              </div>
-            </div>
-          </div>
+          <DescricaoAula dadosAulas={dadosAulas} data={data} dataArquivos={dataArquivos} modal={modal} indexAula={indexAula}></DescricaoAula>
         </div>
         <ModalLateralAulas
           setModal={setModal}

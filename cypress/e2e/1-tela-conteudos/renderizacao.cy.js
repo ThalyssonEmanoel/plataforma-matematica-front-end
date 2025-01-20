@@ -47,8 +47,6 @@ describe('Testando os caminhos felizes.', () => {
     // 
     })
     
-
-
     it('Testando o modal, abrindo e fechando', () => {
 
         cy.visit('http://localhost:3000/aula?modulo_id=2')

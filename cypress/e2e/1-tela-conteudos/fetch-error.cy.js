@@ -1,24 +1,24 @@
-describe('Testando os caminhos felizes.', () => {
-    it('Acessando um modulo que não contém aulas.', () => {
-        cy.visit('http://localhost:3000/aula?modulo_id=1000')
+describe('Testando os caminhos não felizes.', () => {
+    it('Acessando a tela de conteúdo sem o id de modulo.', () => {
+        cy.visit('http://localhost:3000/aula')
 
 
         cy.fixture('aulaError.json').then((mockData) => {
-            cy.intercept('GET', 'http://localhost:3051/aula?perPage=1000&modulo_id=1000', {
+            cy.intercept('GET', 'http://localhost:3051/aula?perPage=1000&aluno_id=3&modulo_id=undefined', {
               statusCode: 200,
               body: mockData,
             }).as('getData');
         });
         
         cy.getByData('error-modal').should('be.visible')
-        cy.getByData('error-codigo').should('exist').and('have.text', 'Código do erro: 404')
-        cy.getByData('error-menssage').should('exist').and('have.text', 'Mensagem: Nenhuma aula encontrada.')
+        cy.getByData('error-codigo').should('exist').and('have.text', 'Código do erro: 400')
+        cy.getByData('error-menssage').should('exist').and('have.text', 'Mensagem: ID do módulo deve ser um número')
 
         cy.get('[data-test="error-redirect"] button').click()
         cy.url().should('include', '/modulos')
     })
 
-    it('Acessando um modulo que não contém arquivos.', () => {
+    it('Acessando buscando arquivos sem passar o id de aula', () => {
         cy.visit('http://localhost:3000/aula?modulo_id=2')
 
         cy.fixture('arquivosError.json').then((mockData) => {

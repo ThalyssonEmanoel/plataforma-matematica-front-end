@@ -24,10 +24,6 @@ export async function fetchApi(url, method, body = null, token = null) {
         const data = await response.json();
         console.log(data)
 
-        if (!response.ok) {
-            throw new Error(data.message || "Erro desconhecido");
-        }
-
         return data;
     } catch (error) {
         console.error("Erro na API:", error);

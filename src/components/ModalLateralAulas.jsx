@@ -43,6 +43,7 @@ export default function ModalLateralAulas({ setModal, dadosAulas, setIndex, moda
                 alt="imagem se um pdf."
                 width={22}
                 height={22}
+                data-test={"finalizada-"+index}
               />
               :
               <Image
@@ -50,6 +51,7 @@ export default function ModalLateralAulas({ setModal, dadosAulas, setIndex, moda
                 alt="imagem se um pdf."
                 width={22}
                 height={22}
+                data-test={"naoFinalizada-"+index}
               />
             }
             <button className={`ml-3 text-left`} onClick={() => { setIndex(index) }}>

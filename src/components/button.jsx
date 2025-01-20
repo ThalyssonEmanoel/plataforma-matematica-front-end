@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import '../global.css';
 
 
-const Button = ({ texto, largura, onClick }) => {
+const Button = ({ texto, largura, onClick}) => {
   return (
     <button 
         type='button'

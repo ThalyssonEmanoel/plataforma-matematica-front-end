@@ -1,5 +1,5 @@
 describe('Testando os caminhos não felizes.', () => {
-    it('Acessando um modulo que não contém aulas.', () => {
+    it('Acessando a tela de conteúdo sem o id de modulo.', () => {
         cy.visit('http://localhost:3000/aula')
 
 
@@ -18,7 +18,7 @@ describe('Testando os caminhos não felizes.', () => {
         cy.url().should('include', '/modulos')
     })
 
-    it('Acessando um modulo que não contém arquivos.', () => {
+    it('Acessando buscando arquivos sem passar o id de aula', () => {
         cy.visit('http://localhost:3000/aula?modulo_id=2')
 
         cy.fixture('arquivosError.json').then((mockData) => {

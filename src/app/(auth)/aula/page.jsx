@@ -73,14 +73,7 @@ export default function Aula() {
     )
   }
 
-
-  if (isLoading || isLoadingArquivos) {
-    return (
-      <ModalAulaCarregando modal={modal}></ModalAulaCarregando>
-    )
-  }
-
-  if (data?.data.aulas == null) {
+  if (data?.data.aulas == null & !isLoading) {
     return (
       <>
         <Header
@@ -100,6 +93,14 @@ export default function Aula() {
       </>
     )
   }
+
+  if (isLoading || isLoadingArquivos) {
+    return (
+      <ModalAulaCarregando modal={modal}></ModalAulaCarregando>
+    )
+  }
+
+
 
   return (
     <>

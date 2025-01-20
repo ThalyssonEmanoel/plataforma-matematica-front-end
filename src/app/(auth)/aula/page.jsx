@@ -30,7 +30,7 @@ export default function Aula() {
         process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&aluno_id=3&modulo_id=' + modulo_id,
         "GET",
         { aulo_id: 3 },
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Il9pZCI6Mn0sImlhdCI6MTczNDQ4NjI2MSwiZXhwIjoxNzQ3NDQ2MjYxfQ.R71ByTnt_3UbuPCnmHTM1Esxmd5cLDQk7cS9Zle8RQY"
+        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
       );
       setDadosAulas(response.data.aulas)
 
@@ -46,7 +46,7 @@ export default function Aula() {
         process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + dadosAulas[indexAula].id,
         "GET",
         {},
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Il9pZCI6Mn0sImlhdCI6MTczNDQ4NjI2MSwiZXhwIjoxNzQ3NDQ2MjYxfQ.R71ByTnt_3UbuPCnmHTM1Esxmd5cLDQk7cS9Zle8RQY"
+        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
       );
       console.log(response)
       return response;
@@ -114,12 +114,12 @@ export default function Aula() {
           n2: "/usuarios",
           n3: "/aula?modulo_id=2"
         }}
-        mainPage="nome3"
-      >
-
+        mainPage="nome3">
       </Header>
+
       <main className="flex w-full overflow-hidden">
         <div className={`mb-20 ${modal ? "w-3/4 overflow-hidden" : "w-full"}`}>
+
           <div className="flex flex-col gap-4">
             <ReactPlayer
               url={(dadosAulas[indexAula].video).split('&list=')[0]}
@@ -129,8 +129,16 @@ export default function Aula() {
               data-test="aula-videoPlayer"
             />
           </div>
-          <DescricaoAula dadosAulas={dadosAulas} data={data} dataArquivos={dataArquivos} modal={modal} indexAula={indexAula}></DescricaoAula>
+
+          <DescricaoAula
+            dadosAulas={dadosAulas}
+            data={data}
+            dataArquivos={dataArquivos}
+            modal={modal}
+            indexAula={indexAula}>
+          </DescricaoAula>
         </div>
+
         <ModalLateralAulas
           setModal={setModal}
           dadosAulas={dadosAulas}

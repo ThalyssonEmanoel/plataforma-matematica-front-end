@@ -26,7 +26,7 @@ export default function FormPostArquivos({ aula, fecharModal }) {
         process.env.NEXT_PUBLIC_API_URL + "arquivos",
         "POST",
         arquivosAula,
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Il9pZCI6Mn0sImlhdCI6MTczNDQ4NjI2MSwiZXhwIjoxNzQ3NDQ2MjYxfQ.R71ByTnt_3UbuPCnmHTM1Esxmd5cLDQk7cS9Zle8RQY"
+        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
       );
       if (response.isError) {
         throw response;

@@ -21,7 +21,7 @@ export default function FinalizarAula({ aula_id, feitas }) {
                 "aula_id": aula_id,
                 "feito": true
             },
-            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Il9pZCI6Mn0sImlhdCI6MTczNDQ4NjI2MSwiZXhwIjoxNzQ3NDQ2MjYxfQ.R71ByTnt_3UbuPCnmHTM1Esxmd5cLDQk7cS9Zle8RQY"
+            process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
           );
 
           queryClient.invalidateQueries(["aulasConteudoGet"])

@@ -72,7 +72,7 @@ export default function Modulos() {
             dataAula={dataAula}
             page={page}
             setPage={setPage}
-            totalPages={dataAula?.data.pagination.totalPages || 1}
+            totalPages={dataAula?.data?.pagination?.totalPages || 1}
           />
         </div>
       </main>

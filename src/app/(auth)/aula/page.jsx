@@ -33,8 +33,9 @@ export default function Aula() {
         process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
       );
       setDadosAulas(response.data.aulas)
-
+      console.log(response)
       return response;
+      
     },
   })
 
@@ -48,27 +49,26 @@ export default function Aula() {
         {},
         process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
       );
-      console.log(response)
       return response;
 
     },
     enabled: !isLoading
   })
 
-  if (data && data.isError) {
+  if (data && data.error) {
     return (
       <ErrorModal
         errorCode={data.code}
-        errorMessage={data.error[0].message}
+        errorMessage={data.errors[0].message}
       />
     )
   }
 
-  if (dataArquivos && dataArquivos.isError) {
+  if (dataArquivos && dataArquivos.error) {
     return (
       <ErrorModal
         errorCode={dataArquivos.code}
-        errorMessage={dataArquivos.error[0].message}
+        errorMessage={dataArquivos.errors[0].message}
       />
     )
   }

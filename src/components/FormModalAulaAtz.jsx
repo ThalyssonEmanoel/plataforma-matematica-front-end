@@ -99,6 +99,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                     <FormLabel className="text-sm">Título</FormLabel>
                     <FormControl>
                       <Input
+                        data-test="inputTitulo"
                         type="text"
                         className="w-80"
                         value={field.value}
@@ -119,6 +120,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                     <FormLabel className="text-base">Descrição</FormLabel>
                     <FormControl>
                       <Input
+                        data-test="inputDescricao"
                         type="text"
                         className="w-80 h-20"
                         placeholder="Insira uma breve descrição aqui."
@@ -138,6 +140,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                     <FormLabel className="text-sm">Link da vídeoAula</FormLabel>
                     <FormControl>
                       <Input
+                        data-test="inputUrl"
                         type="text"
                         className="w-80"
                         value={field.value}
@@ -150,7 +153,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                 )}
               />
 
-              <Submit className="" texto="Atualizar Aula" largura="12rem" />
+              <Submit dataTest="buttonAtzAula" className="" texto="Atualizar Aula" largura="12rem" />
             </form>
           </Form>
         </ModalBase>

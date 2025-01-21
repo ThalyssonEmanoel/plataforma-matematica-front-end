@@ -50,7 +50,7 @@ export default function ModuloCard({ modulo_id }) {
           <Button texto="Atualizar Modulo" largura="8rem" key={data.id} dataTest="buttonAtzModulo" onClick={handleOpenModalModulo}></Button>
         </div>
         <div className="w-full pb-4">
-          <h2 className="text-center text-2xl" data-test="titulo-modulo">Modulo de {data.titulo}</h2>
+          <h2 className="text-center text-2xl" data-test="titulo-modulo">Módulo de {data.titulo}</h2>
         </div>
         <div className="w-full flex items-center justify-center">
           <CardModulo

@@ -101,7 +101,7 @@ export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
                           {...field}
                         />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage data-test="errorTitulo"/>
                     </FormItem>
                   )}
                 />
@@ -121,7 +121,7 @@ export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
                           {...field}
                         />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage data-test="errorDescricao"/>
                     </FormItem>
                   )}
                 />
@@ -142,7 +142,7 @@ export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
                           {...field}
                         />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage data-test="errorUrl"/>
                     </FormItem>
                   )}
                 />

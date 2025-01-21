@@ -99,7 +99,7 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
                   {...field}
                 />
               </FormControl>
-              <FormMessage />
+              <FormMessage data-test="errorTitulo" />
             </FormItem>
           )}
         />
@@ -119,7 +119,7 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
                   {...field}
                 />
               </FormControl>
-              <FormMessage />
+              <FormMessage data-test="errorDescicao"/>
             </FormItem>
           )}
         />
@@ -149,7 +149,7 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
                   </FormControl>
                   <FormLabel className="ml-4 mt-10 text-base">{fileName}</FormLabel>
                 </div>
-                <FormMessage className="pl-4 mt-5" />
+                <FormMessage className="pl-4 mt-5" data-test="errorImagem"/>
               </FormItem>
             );
           }}

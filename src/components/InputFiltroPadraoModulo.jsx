@@ -29,6 +29,7 @@ export function ComboboxDemoModulos({ onSelect, frameworks }) {
         <Button
           variant="outline"
           role="combobox"
+          data-test="filtrarModulo"
           aria-expanded={open}
           className="w-[400px] justify-between h-10 border border-gray-300 "
         >
@@ -45,31 +46,34 @@ export function ComboboxDemoModulos({ onSelect, frameworks }) {
             <CommandEmpty>No módulo found.</CommandEmpty>
             <CommandGroup>
               {frameworks.map((framework) => (
-                <CommandItem
-                  key={framework.id}
-                  value={framework.value}
-                  onSelect={(currentValue) => {
-                    const selectedValue = currentValue === value ? "" : currentValue
-                    setValue(selectedValue)
-                    setOpen(false)
-                    
-                    const selectedFramework = frameworks.find(
-                      (framework) => framework.value === selectedValue
-                    )
+                <div key={framework.value}>
+                  <CommandItem
+                    key={framework.id}
+                    value={framework.value}
+                    data-test={framework.value}
+                    onSelect={(currentValue) => {
+                      const selectedValue = currentValue === value ? "" : currentValue
+                      setValue(selectedValue)
+                      setOpen(false)
 
-                    if (onSelect && selectedFramework) {
-                      onSelect(selectedFramework.id)
-                    }
-                  }}
-                >
-                  {framework.label}
-                  <Check
-                    className={cn(
-                      "ml-auto",
-                      value === framework.value ? "opacity-100" : "opacity-0"
-                    )}
-                  />
-                </CommandItem>
+                      const selectedFramework = frameworks.find(
+                        (framework) => framework.value === selectedValue
+                      )
+
+                      if (onSelect && selectedFramework) {
+                        onSelect(selectedFramework.id)
+                      }
+                    }}
+                  >
+                    {framework.label}
+                    <Check
+                      className={cn(
+                        "ml-auto",
+                        value === framework.value ? "opacity-100" : "opacity-0"
+                      )}
+                    />
+                  </CommandItem>
+                </div>
               ))}
             </CommandGroup>
           </CommandList>

@@ -1,6 +1,6 @@
-describe('Testando a atualização de um módulo.', () => {
+describe('Testando a atualização de aula.', () => {
 
-    it('Acessando o módulo e o atualizando. caminho feliz.', () => {
+    it('Acessando o módulo e atualizando a aula 25 duas vezes. caminho feliz.', () => {
         cy.visit('http://localhost:3000/modulos/gerenciar')
 
         cy.intercept('PATCH', 'http://localhost:3051/aula/25').as('patchRequest');
@@ -36,7 +36,6 @@ describe('Testando a atualização de um módulo.', () => {
         //valida se a requisição foi bem sucedida
         cy.wait('@patchRequest').then((interception) => {
             expect(interception.response.statusCode).to.eq(200);
-            console.log(interception.response.body)
 
             expect(interception.response.body).to.have.property('error', false);
         });
@@ -53,7 +52,6 @@ describe('Testando a atualização de um módulo.', () => {
         //valida se a requisição foi bem sucedida
         cy.wait('@patchRequest').then((interception) => {
             expect(interception.response.statusCode).to.eq(200);
-            console.log(interception.response.body)
 
             expect(interception.response.body).to.have.property('error', false);
         });

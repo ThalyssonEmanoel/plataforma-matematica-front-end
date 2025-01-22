@@ -77,6 +77,8 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
       formData.append("imagem", data.imagem);
     }
 
+    console.log(formData)
+
     setDadosAtualizados(formData);
   };
 
@@ -119,7 +121,7 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
                   {...field}
                 />
               </FormControl>
-              <FormMessage data-test="errorDescicao"/>
+              <FormMessage data-test="errorDescricao"/>
             </FormItem>
           )}
         />
@@ -175,7 +177,7 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
                         <SelectItem data-test="inputAno-4" value="4">Graduação</SelectItem>
                       </SelectGroup>
                     </SelectContent>
-                    <FormMessage />
+                    <FormMessage data-test="errorSerie" />
                   </Select>
                 </div>
               </div>

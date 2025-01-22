@@ -17,9 +17,10 @@ export const moduloSchema = z.object({
     .refine((file) => file && file.size <= 5 * 1024 * 1024, {
       message: "A imagem deve ter no máximo 5MB.",
     }),
-  turma_id: z.number({
-    message: "Você precisa selecionar uma turma.",
-  }),
+    turma_id: z.string({message: "Você precisa selecionar uma turma."})
+      .nonempty({
+      message: "Você precisa selecionar uma turma.",
+    }),
 });
 
 export const aulaSchemaAtualizarCriar = z.object({

@@ -12,7 +12,7 @@ export default function ModalBase({ children, isOpen, onClose, title, newModal =
                         onClick={onClose}
                         className="text-gray-500 hover:text-gray-700"
                     >
-                        <Image src="/x-branco.png" alt="editar aula" width={22} height={22} />
+                        <Image data-test="fecharModal" src="/x-branco.png" alt="editar aula" width={22} height={22} />
                     </button>
                     <button
                         onClick={newModal}

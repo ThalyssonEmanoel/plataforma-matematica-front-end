@@ -91,6 +91,7 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
               <FormLabel className="text-sm">Título</FormLabel>
               <FormControl>
                 <Input
+                  data-test="inputTitulo"
                   type="text"
                   className="w-80"
                   value={field.value}
@@ -98,7 +99,7 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
                   {...field}
                 />
               </FormControl>
-              <FormMessage />
+              <FormMessage data-test="errorTitulo" />
             </FormItem>
           )}
         />
@@ -111,13 +112,14 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
               <FormLabel className="text-base">Descrição</FormLabel>
               <FormControl>
                 <Input
+                  data-test="inputDescricao"
                   type="text"
                   className="w-80 h-20"
                   placeholder="Insira uma breve descrição aqui."
                   {...field}
                 />
               </FormControl>
-              <FormMessage />
+              <FormMessage data-test="errorDescicao"/>
             </FormItem>
           )}
         />
@@ -147,7 +149,7 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
                   </FormControl>
                   <FormLabel className="ml-4 mt-10 text-base">{fileName}</FormLabel>
                 </div>
-                <FormMessage className="pl-4 mt-5" />
+                <FormMessage className="pl-4 mt-5" data-test="errorImagem"/>
               </FormItem>
             );
           }}
@@ -162,15 +164,15 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
                 <div>
                   <Select onValueChange={(value) => setValue("turma_id", value)}>
                     <FormLabel className="text-sm">Selecionar Série</FormLabel>
-                    <SelectTrigger className="w-[130px] mr-64 text-base mb-2">
+                    <SelectTrigger data-test="inputAno" className="w-[130px] mr-64 text-base mb-2">
                       <SelectValue placeholder="Série" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectGroup>
-                        <SelectItem value="1">1º Ano</SelectItem>
-                        <SelectItem value="2">2º Ano</SelectItem>
-                        <SelectItem value="3">3º Ano</SelectItem>
-                        <SelectItem value="4">Graduação</SelectItem>
+                        <SelectItem data-test="inputAno-1" value="1">1º Ano</SelectItem>
+                        <SelectItem data-test="inputAno-2" value="2">2º Ano</SelectItem>
+                        <SelectItem data-test="inputAno-3" value="3">3º Ano</SelectItem>
+                        <SelectItem data-test="inputAno-4" value="4">Graduação</SelectItem>
                       </SelectGroup>
                     </SelectContent>
                     <FormMessage />
@@ -181,7 +183,7 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
           )}
         />
 
-        <Submit className="" texto="Atualizar" largura="12rem" />
+        <Submit dataTest="buttonAtualizarModulo" className="" texto="Atualizar" largura="12rem" />
       </form>
     </Form>
   );

@@ -76,8 +76,8 @@ export default function Login() {
       </div>
 
       <div className="w-1/2 h-full flex items-center justify-center bg-white">
-        <div className="w-full max-w-sm px-8 py-6 bg-white ">
-          <h2 className="text-2xl text-center mb-10 text-preto" data-test="form-login">
+        <div data-test="formLogin" className="w-full max-w-sm px-8 py-6 bg-white ">
+          <h2 className="text-2xl text-center mb-10 text-preto">
             Login
           </h2>
           {errorLogin && <p className="text-red-600 text-sm" data-test="credenciais-error">Matrícula ou senha incorretas!</p>}
@@ -136,7 +136,7 @@ export default function Login() {
                 <Submit
                   texto="Entrar"
                   largura="15rem"
-                  data-test="form-submit"
+                  dataTest="form-submit"
                 >
                 </Submit>
               </div>

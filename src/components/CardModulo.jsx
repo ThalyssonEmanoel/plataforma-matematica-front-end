@@ -1,11 +1,11 @@
 'use client'
 import { useRouter } from "next/navigation";
   
-const CardModulo = ({ titulo, descricao,image,id }) => {
+const CardModulo = ({ titulo, descricao,image,id, dataTest=null }) => {
     const router = useRouter();
 
     return (
-        <button onClick={() => {router.push(`/aula?modulo_id=${id}`)}}>
+        <button data-test={dataTest} onClick={() => {router.push(`/aula?modulo_id=${id}`)}}>
 
         <div className="bg-white shadow-md rounded-lg overflow-hidden max-w-sm">
             {/* Imagem */}

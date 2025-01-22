@@ -99,6 +99,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                     <FormLabel className="text-sm">Título</FormLabel>
                     <FormControl>
                       <Input
+                        data-test="inputTitulo"
                         type="text"
                         className="w-80"
                         value={field.value}
@@ -106,7 +107,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                         {...field}
                       />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage data-test="errorTitulo"/>
                   </FormItem>
                 )}
               />
@@ -119,13 +120,14 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                     <FormLabel className="text-base">Descrição</FormLabel>
                     <FormControl>
                       <Input
+                        data-test="inputDescricao"
                         type="text"
                         className="w-80 h-20"
                         placeholder="Insira uma breve descrição aqui."
                         {...field}
                       />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage data-test="errorDescricao"/>
                   </FormItem>
                 )}
               />
@@ -138,6 +140,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                     <FormLabel className="text-sm">Link da vídeoAula</FormLabel>
                     <FormControl>
                       <Input
+                        data-test="inputUrl"
                         type="text"
                         className="w-80"
                         value={field.value}
@@ -145,12 +148,12 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                         {...field}
                       />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage data-test="errorUrl"/>
                   </FormItem>
                 )}
               />
 
-              <Submit className="" texto="Atualizar Aula" largura="12rem" />
+              <Submit dataTest="buttonAtzAula" className="" texto="Atualizar Aula" largura="12rem" />
             </form>
           </Form>
         </ModalBase>

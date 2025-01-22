@@ -47,13 +47,14 @@ export default function ModuloCard({ modulo_id }) {
     <div>
       <div className="border-t-2 p-3">
         <div className="w-full flex items-center justify-end ">
-          <Button texto="Atualizar Modulo" largura="8rem" key={data.id} onClick={handleOpenModalModulo}></Button>
+          <Button texto="Atualizar Modulo" largura="8rem" key={data.id} dataTest="buttonAtzModulo" onClick={handleOpenModalModulo}></Button>
         </div>
         <div className="w-full pb-4">
-          <h2 className="text-center text-2xl">Modulo de {data.titulo}</h2>
+          <h2 className="text-center text-2xl" data-test="titulo-modulo">Módulo de {data.titulo}</h2>
         </div>
         <div className="w-full flex items-center justify-center">
           <CardModulo
+            dataTest="cardModulo"
             key={data.id}
             titulo={data.titulo}
             descricao={data.descricao}
@@ -64,7 +65,7 @@ export default function ModuloCard({ modulo_id }) {
       </div>
       <div className="border-t-2 p-3 mt-6">
         <div className="w-full flex items-center justify-end">
-          <Button className="w-1/12" texto="Criar Aula" largura="6rem" key={`${data.id}-criar-aula`} onClick={handleOpenModalAula} />
+          <Button className="w-1/12" texto="Criar Aula" largura="6rem" key={`${data.id}-criar-aula`} dataTest="buttonCriarAula" onClick={handleOpenModalAula} />
         </div>
         <div className="w-full pb-4">
           <h2 className="text-center text-2xl">Aulas do Modulo</h2>

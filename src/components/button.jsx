@@ -2,11 +2,12 @@ import PropTypes from 'prop-types';
 import '../global.css';
 
 
-const Button = ({ texto, largura, onClick}) => {
+const Button = ({ texto, largura, onClick, dataTest=null}) => {
   return (
     <button 
         type='button'
         onClick={onClick}
+        data-test={dataTest}
         style={{ width: largura }} 
         className="btn 
                   h-10 border 

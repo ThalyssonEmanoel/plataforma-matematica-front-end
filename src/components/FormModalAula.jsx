@@ -37,7 +37,7 @@ export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
         dadosForm,
         process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
       );
-      if (response.isError) {
+      if (response.error) {
         throw response;
       } else {
         queryClient.invalidateQueries(["getAulaGerenciar"])

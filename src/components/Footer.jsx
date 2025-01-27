@@ -31,7 +31,15 @@ const Footer = () => {
         </div>
       </div>
       <div className="container mx-auto mt-4 text-center text-gray-400 text-sm">
-        Copyright © 2025. Todos os direitos reservados.
+        Copyright © 2025. Todos os direitos reservados. 
+        <a 
+          href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="text-blue-500 hover:text-green-500 ml-1"
+        >
+          Saiba mais
+        </a>
       </div>
     </footer>
   );

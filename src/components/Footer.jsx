@@ -19,12 +19,12 @@ const Footer = () => {
         {/* Logos à direita */}
         <div className="flex items-center space-x-4">
           <img
-            src="/logotipo-IFRO-portal-principal.png"
+            src="/ifrologob.png"
             alt="Instituto Federal Rondônia"
             className="h-12"
           />
           <img
-            src="/fs.jpeg"
+            src="/fsl.jpeg"
             alt="FSLab"
             className="h-8"
           />

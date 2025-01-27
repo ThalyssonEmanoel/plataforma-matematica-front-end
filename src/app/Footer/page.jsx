@@ -7,15 +7,15 @@ const Footer = () => {
         {/* Logo à esquerda */}
         <div className="flex items-center space-x-2">
           <img
-            src="/4me.png" 
+            src="/4me.png"
             alt="Logo 4M"
             className="h-10"
           />
-          <span className="  text-gray-400 text-sm">
-            Aprimore suas habilidades e supere desafios matemáticos com confiança
-          </span>
         </div>
-
+        {/* Texto central */}
+        <span className="text-center text-gray-400 text-sm">
+          Aprimore suas habilidades e supere desafios matemáticos com confiança
+        </span>
         {/* Logos à direita */}
         <div className="flex items-center space-x-4">
           <img
@@ -37,4 +37,17 @@ const Footer = () => {
   );
 };
 
-export default Footer;
+const App = () => {
+  return (
+    <div className="flex flex-col min-h-screen">
+      {/* Conteúdo principal */}
+      <main className="flex-grow">
+        <h1 className="text-center mt-10">Conteúdo da Página</h1>
+      </main>
+      {/* Footer */}
+      <Footer />
+    </div>
+  );
+};
+
+export default App;

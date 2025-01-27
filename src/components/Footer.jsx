@@ -9,7 +9,8 @@ const Footer = () => {
           <img
             src="/4me.png"
             alt="Logo 4M"
-            className="h-10"
+            className="w-22 h-8
+            "
           />
         </div>
         {/* Texto central */}
@@ -31,7 +32,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="container mx-auto mt-4 text-center text-gray-400 text-sm">
-        Copyright © 2025. Todos os direitos reservados. 
+        Copyright © 2025. Todos os direitos reservados aos desenvolvedores. 
         <a 
           href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" 
           target="_blank" 

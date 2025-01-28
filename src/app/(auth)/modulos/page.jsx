@@ -7,6 +7,7 @@ import { fetchApi } from "@/utils/fetchApi";
 import Header from "@/components/nav-menu";
 import Submit from "@/components/Submit";
 import { useRouter } from "next/navigation";
+import Footer from "@/components/Footer";
 
 // Colocar esse env la no fetchApi
 let route = process.env.NEXT_PUBLIC_API_URL;
@@ -67,6 +68,7 @@ export default function Modulos() {
 
             </div>
         </main>
+        <Footer /> {/* Footer adicionado aqui */}
         </>
     );
 }

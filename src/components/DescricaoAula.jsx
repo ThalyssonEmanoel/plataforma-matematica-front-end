@@ -1,7 +1,7 @@
 'use client'
 
 import AulaArquivosList from "./AulaArquivosList";
-import FinalizarAula from "./finalizarAula";
+import FinalizarAula from "./FinalizarAula";
 
 const DescricaoAula = ({ dadosAulas, data, dataArquivos, modal, indexAula }) => {
   return (

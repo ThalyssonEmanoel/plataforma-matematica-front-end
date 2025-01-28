@@ -12,7 +12,7 @@ import Header from "@/components/nav-menu";
 import ModalLateralAulas from "@/components/ModalLateralAulas";
 import InfoModal from "@/components/InfoModal";
 import ModalAulaCarregando from "@/components/ModalAulaCarregando";
-import DescricaoAula from "@/components/descricaoAula";
+import DescricaoAula from "@/components/DescricaoAula";
 
 
 export default function Aula() {

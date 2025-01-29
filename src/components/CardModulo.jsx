@@ -1,7 +1,7 @@
 'use client'
 import { useRouter } from "next/navigation";
   
-const CardModulo = ({ titulo, descricao,image,id, dataTest=null }) => {
+const CardModulo = ({ titulo, descricao, image, id=null, dataTest=null }) => {
     const router = useRouter();
 
     return (

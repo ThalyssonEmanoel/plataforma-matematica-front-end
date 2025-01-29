@@ -50,7 +50,7 @@ const Header = ({ texto, link, mainPage }) => {
       <div className="text-white no-underline mr-16 ml-32 font-varela text-xl">
         <ul className="flex items-center">
           <li className="mr-16">
-            <a href="/">
+            <a href="/modulos">
               <Image src="/icon-4m.png" alt="icon for 4m" width={75} height={75} />
             </a>
           </li>

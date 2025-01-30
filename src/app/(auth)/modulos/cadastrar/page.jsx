@@ -77,6 +77,7 @@ export default function ModulosCadastrar() {
         console.error("Erro ao criar módulo:", response.message);
       } else {
         console.log("Módulo criado com sucesso:", response);
+        form.reset(); // Reset form inputs to default values
       }
     } catch (error) {
       console.error("Erro ao enviar dados:", error);
@@ -188,7 +189,7 @@ export default function ModulosCadastrar() {
                     <FormItem>
                       <Select onValueChange={(value) => setValue("turma_id", value)}>
                         <FormLabel className="text-base">Relacionar ano</FormLabel>
-                        <SelectTrigger className="w-[130px] mr-64 text-lg mb-2">
+                        <SelectTrigger className="w-[140px] mr-64 text-lg mb-2">
                           <SelectValue placeholder="Série" />
                         </SelectTrigger>
                         <SelectContent>
@@ -196,6 +197,7 @@ export default function ModulosCadastrar() {
                             <SelectItem value="1">1º Ano</SelectItem>
                             <SelectItem value="2">2º Ano</SelectItem>
                             <SelectItem value="3">3º Ano</SelectItem>
+                            <SelectItem value="4">Graduação</SelectItem>
                           </SelectGroup>
                         </SelectContent>
                         <FormMessage />

@@ -8,7 +8,7 @@ export const moduloSchema = z.object({
   }),
   descricao: z.string().min(1, {
     message: "A Descrição é obrigatória.",
-  }).max(100, {
+  }).max(125, {
     message: "Descrição muito grande.",
   }),
   imagem: z

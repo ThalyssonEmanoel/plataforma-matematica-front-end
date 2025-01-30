@@ -19,6 +19,7 @@ import { aulaSchemaAtualizarCriar } from "../schemas/moduloSchemas";
 import ModalBase from "./modalBase";
 import FormArquivosAtz from "./FormArquivosAtz";
 import { useQueryClient } from "@tanstack/react-query";
+import { Textarea } from "./ui/textarea";
 
 
 export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen }) {
@@ -119,7 +120,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                   <FormItem>
                     <FormLabel className="text-base">Descrição</FormLabel>
                     <FormControl>
-                      <Input
+                      <Textarea
                         data-test="inputDescricao"
                         type="text"
                         className="w-80 h-20"

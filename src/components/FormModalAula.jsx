@@ -19,6 +19,7 @@ import { aulaSchemaAtualizarCriar } from "../schemas/moduloSchemas";
 import FormPostArquivos from "./FormPostArquivos";
 import ModalBase from "./modalBase";
 import { useQueryClient } from "@tanstack/react-query";
+import { Textarea } from "./ui/textarea";
 
 
 export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
@@ -113,9 +114,8 @@ export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
                     <FormItem>
                       <FormLabel className="text-base">Descrição</FormLabel>
                       <FormControl>
-                        <Input
-                        data-test="inputDescricao"
-                          type="text"
+                        <Textarea
+                          data-test="inputDescricao"
                           className="w-80 h-20"
                           placeholder="Insira uma breve descrição aqui."
                           {...field}

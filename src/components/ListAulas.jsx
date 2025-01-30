@@ -12,10 +12,14 @@ import ConfirmModal from "@/components/ConfirmModal";
 import FormModalAulaAtz from "./FormModalAulaAtz";
 import { fetchApi } from "@/utils/fetchApi";
 import { useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast"
+
+
 
 export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPages }) {
 
     const queryClient = useQueryClient()
+    const { toast } = useToast()
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isAula, setIsAula] = useState({});
@@ -48,17 +52,28 @@ export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPag
                     {},
                     process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
                 );
-                console.log(response)
 
                 if (!response.error) {
                     queryClient.invalidateQueries(["getAulaGerenciar"])
-                    alert("Aula excluída com sucesso!");
+                    toast({
+                        title: "Aula apagada com sucesso.",
+                        description: "",
+                        className: "bg-green-500 text-white text-xl",
+                      })
                 } else {
-                    alert("Erro ao excluir a aula..");
+                    toast({
+                        title: "Erro ou tentar apagar a aula.",
+                        description: "",
+                        className: "bg-red-500 text-white text-xl",
+                      })
                 }
             } catch (error) {
                 console.error("Erro ao excluir a aula:", error);
-                alert("Erro ao excluir a aula.");
+                toast({
+                    title: "Erro ou tentar apagar a aula.",
+                    description: "",
+                    className: "bg-red-500 text-white text-xl",
+                  })
             }
         }
         setShowModal(false);

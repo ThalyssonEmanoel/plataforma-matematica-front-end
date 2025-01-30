@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 // import Button from "@/components/button";
 import { Button } from "@/components/ui/button"
 import {
@@ -18,14 +19,21 @@ import Header from "@/components/nav-menu"
 import { fetchApi } from "@/utils/fetchApi";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { moduloSchema } from "../../../../schemas/moduloSchemas.js";
-import CustomCard from "@/components/card.jsx";
+// import CustomCard from "@/components/card.jsx";
 import React from "react";
+import CardModulo from "@/components/CardModulo.jsx";
 
 export default function ModulosCadastrar() {
+  const [dadosModulos, setDadosModulos] = useState(null)
   const { isLoading, error, data } = useQuery({
     queryKey: ['repoData'],
     queryFn: async () => {
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'modulos', 'POST')
+      const response = await fetchApi(
+        process.env.NEXT_PUBLIC_API_URL + 'modulo',
+        "POST",
+        { },
+        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+      )
 
       if (response.isError) {
         throw response;
@@ -38,20 +46,42 @@ export default function ModulosCadastrar() {
   const form = useForm({
     resolver: zodResolver(moduloSchema),
     defaultValues: {
-      moduleName: "",
-      moduleDescription: "",
-      imageCard: null,
-      turma: "",
+      titulo: "",
+      descricao: "",
+      imagem: null,
+      turma_id: "",
     },
   });
 
   const { watch, setValue } = form;
-  const moduleName = watch("moduleName");
-  const moduleDescription = watch("moduleDescription");
-  const imageCard = watch("imageCard");
+  const moduleName = watch("titulo");
+  const moduleDescription = watch("descricao");
+  const imageCard = watch("imagem");
 
-  function onSubmit(data) {
-    console.log("Informações:", data);
+  async function onSubmit(data) {
+    const formData = new FormData();
+    formData.append("titulo", data.titulo);
+    formData.append("descricao", data.descricao);
+    formData.append("imagem", data.imagem);
+    formData.append("turma_id", data.turma_id);
+
+    try {
+      const response = await fetchApi(
+        process.env.NEXT_PUBLIC_API_URL + 'modulo',
+        "POST",
+        formData,
+        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+      );
+
+      if (response.isError) {
+        console.error("Erro ao criar módulo:", response.message);
+      } else {
+        console.log("Módulo criado com sucesso:", response);
+        form.reset(); // Reset form inputs to default values
+      }
+    } catch (error) {
+      console.error("Erro ao enviar dados:", error);
+    }
   }
 
   if (isLoading) {
@@ -83,12 +113,14 @@ export default function ModulosCadastrar() {
       />
       <div className="flex flex-row flex-grow">
         <div className="flex w-1/2 items-center justify-center flex-col">
-          <h1 className="mr-72 mb-2 ">Exemplo pronto:</h1>
-          <CustomCard
-            titulo={moduleName || "Título do Módulo"}
-            description={moduleDescription || "Descrição do módulo."}
-            img={imageCard ? URL.createObjectURL(imageCard) : "/random_people.jpg"}
-          />
+          <div >
+            <h1 className="mb-2">Exemplo pronto:</h1>
+            <CardModulo
+              titulo={moduleName || "Título do Módulo"}
+              descricao={moduleDescription || "Descrição do módulo."}
+              image={imageCard ? URL.createObjectURL(imageCard) : "/random_people.jpg"}
+            />
+          </div>
         </div>
         <div className="flex w-1/2 bg-neutral-800 text-white items-center justify-center border-t-4 border-zinc-400">
           <div className="w-1/2 flex flex-col items-center">
@@ -97,7 +129,7 @@ export default function ModulosCadastrar() {
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 flex flex-col items-center">
                 <FormField
                   control={form.control}
-                  name="moduleName"
+                  name="titulo"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-lg">Título</FormLabel>
@@ -115,7 +147,7 @@ export default function ModulosCadastrar() {
                 />
                 <FormField
                   control={form.control}
-                  name="moduleDescription"
+                  name="descricao"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-lg">Descrição</FormLabel>
@@ -133,7 +165,7 @@ export default function ModulosCadastrar() {
                 />
                 <FormField
                   control={form.control}
-                  name="imageCard"
+                  name="imagem"
                   render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center pb-5 pl-2">
@@ -152,12 +184,12 @@ export default function ModulosCadastrar() {
                 />
                 <FormField
                   control={form.control}
-                  name="turma"
+                  name="turma_id"
                   render={({ field }) => (
                     <FormItem>
-                      <Select onValueChange={(value) => setValue("turma", value)}>
+                      <Select onValueChange={(value) => setValue("turma_id", value)}>
                         <FormLabel className="text-base">Relacionar ano</FormLabel>
-                        <SelectTrigger className="w-[130px] mr-64 text-lg mb-2">
+                        <SelectTrigger className="w-[140px] mr-64 text-lg mb-2">
                           <SelectValue placeholder="Série" />
                         </SelectTrigger>
                         <SelectContent>
@@ -165,6 +197,7 @@ export default function ModulosCadastrar() {
                             <SelectItem value="1">1º Ano</SelectItem>
                             <SelectItem value="2">2º Ano</SelectItem>
                             <SelectItem value="3">3º Ano</SelectItem>
+                            <SelectItem value="4">Graduação</SelectItem>
                           </SelectGroup>
                         </SelectContent>
                         <FormMessage />

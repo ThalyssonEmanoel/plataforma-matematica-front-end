@@ -7,9 +7,9 @@ const CardModulo = ({ titulo, descricao, image, id=null, dataTest=null }) => {
     return (
         <button data-test={dataTest} onClick={() => {router.push(`/aula?modulo_id=${id}`)}}>
 
-        <div className="bg-white shadow-md rounded-lg overflow-hidden max-w-sm">
+        <div className="bg-white shadow-md rounded-lg overflow-hidden">
             {/* Imagem */}
-            <div className="h-40 bg-gray-200">
+            <div className="h-60 bg-gray-200 ">
                 <img
                     src={image}
                     alt="Imagem do módulo"

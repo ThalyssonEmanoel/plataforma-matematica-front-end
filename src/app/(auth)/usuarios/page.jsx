@@ -2,50 +2,132 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi";
+import Header from "@/components/nav-menu";
+import { Input } from "@/components/ui/input";
+import { Form, FormField, FormItem, FormLabel, FormControl } from "@/components/ui/form";
+import { useForm } from "react-hook-form"; // Import useForm from react-hook-form
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
 
 export default function Example() {
-    const { isLoading, error, data } = useQuery({
-        queryKey: ['repoData'],
-        queryFn: async () => {
-            const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'usuario')
+  const { isLoading, error, data } = useQuery({
+    queryKey: ['repoData'],
+    queryFn: async () => {
+      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'usuario')
 
-            if (response.isError) {
-				throw response;
-			} else {
-				return response;
-			}
-        },
-    })
+      if (response.isError) {
+        throw response;
+      } else {
+        return response;
+      }
+    },
+  })
 
-    if (isLoading) return <span>Carregando...</span>
+  const form = useForm(); // Initialize useForm
 
-    if (error) return <span>Ocorreu um erro: {error.message}</span>
+  if (isLoading) return <span>Carregando...</span>
 
-    return (
-        <div className="flex flex-col gap-4">
-            <h1 className="text-2xl">Usuários</h1>
-            <span>Página de usuários</span>
-            <div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Usuários</th>
-                            <th>Matrícula</th>
-                            <th>Ativo</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {console.log(data)}
-                        {data && data.data.data?.map((usuario) => (
-                            <tr key={usuario.id}>
-                                <td>{usuario.nome}</td>
-                                <td>{usuario.matricula}</td>
-                                <td>{usuario.active ? 'true' : 'false'}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
+  if (error) return <span>Ocorreu um erro: {error.message}</span>
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Header
+        texto={{
+          nome1: "Módulos",
+          nome2: "Usuários"
+        }}
+        link={{
+          n1: "/modulos",
+          n2: "/usuarios"
+        }}
+        mainPage="nome2"
+      />
+      <div className="flex justify-center flex-col items-center">
+        <h1 className="text-5xl">Usuários</h1>
+        <Form {...form}> {/* Spread form props */}
+          <div className="flex gap-4"> {/* Add flex container */}
+            <FormField
+              name="nome"
+              control={form.control} // Pass control to FormField
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Nome</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="text"
+                      className="w-96  border border-black rounded-md"
+                      placeholder="Ex: Ana Souza"
+                      {...field}
+                    />
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+            <FormField
+              name="matricula"
+              control={form.control} // Pass control to FormField
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Matrícula</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="text"
+                      className="w-96  border border-black rounded-md"
+                      placeholder="Ex: 2023102270006"
+                      {...field}
+                    />
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="status"
+              render={({ field }) => (
+                <FormItem>
+                  <Select onValueChange={(value) => setValue("status", value)}>
+                    <FormLabel className="text-base">Status</FormLabel>
+                    <SelectTrigger className="w-[140px] h-[40px] text-lg mb-2 border border-black rounded-md">
+                      <SelectValue placeholder="Selecione" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        <SelectItem value="true">Ativo</SelectItem>
+                        <SelectItem value="false">Inativo</SelectItem>
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </FormItem>
+              )}
+            />
+            <Button 
+            type="submit" 
+            className="btn h-[40px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xlhover:text-white hover:bg-verde_escuro duration-300 w-[120px] text-black mt-6" 
+            >Buscar</Button>
+          </div> 
+        </Form>
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Matrícula</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {console.log(data)}
+              {data && data.data.data?.map((usuario) => (
+                <tr key={usuario.id}>
+                  <td>{usuario.nome}</td>
+                  <td>{usuario.matricula}</td>
+                  <td>{usuario.active ? 'true' : 'false'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-    )
+      </div>
+    </div>
+  )
 }

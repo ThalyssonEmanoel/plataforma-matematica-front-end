@@ -165,8 +165,6 @@ export default function FormArquivosAtz({ aula, fecharModal, modalArquivos }) {
 
               setFiles(uniqueFiles);
               field.onChange(uniqueFiles);
-
-              // Reseta o valor do input
               e.target.value = "";
             };
 

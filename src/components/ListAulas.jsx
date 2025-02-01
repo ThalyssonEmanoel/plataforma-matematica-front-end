@@ -103,14 +103,14 @@ export default function ListAulas({ modulo_id, dataAula, page, setPage, totalPag
                 {dataAula.data.aulas.map((aula) => (
                     <div key={aula.id} className="flex items-center justify-between p-3 border-b-2">
                         <div>
-                            <p data-test={"titulo-aula-" + aula.id} className="text-xl">{aula.titulo}</p>
+                            <p data-test={"titulo-aula-" + aula.id} className="text-base">{aula.titulo}</p>
                         </div>
                         <div className="flex gap-2">
                             <button data-test={"atualizar-aula-"+aula.id} onClick={() => handleOpenModal(aula)}>
-                                <Image src="/lapis.png" alt="editar aula" width={25} height={25} />
+                                <Image src="/lapis.png" alt="editar aula" width={20} height={20} />
                             </button>
                             <button data-test={"deletar-aula-"+aula.id} onClick={() => handleDeleteClick(aula)}>
-                                <Image src="/lixeira.png" alt="deletar aula" width={28} height={28} />
+                                <Image src="/lixeira.png" alt="deletar aula" width={22} height={22} />
                             </button>
                         </div>
                     </div>

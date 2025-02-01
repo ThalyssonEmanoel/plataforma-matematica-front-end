@@ -16,8 +16,9 @@ import {
 import { fetchApi } from "@/utils/fetchApi";
 import { InputArquivos } from "./ui/input-arquivos";
 import FormArquivosDelete from "./FormArquivosDelete";
+import Image from "next/image";
 
-export default function FormArquivosAtz({ aula, fecharModal }) {
+export default function FormArquivosAtz({ aula, fecharModal, modalArquivos }) {
   const [arquivosAula, setArquivosAula] = useState(null);
 
   const { isLoading, error, data } = useQuery({
@@ -57,9 +58,9 @@ export default function FormArquivosAtz({ aula, fecharModal }) {
       formData.append("gabarito", file);
     });
     formData.append("aula_id", aula?.id)
-    if(data.gabarito.length != 0  | data.conteudo.length != 0){
+    if (data.gabarito.length != 0 | data.conteudo.length != 0) {
       setArquivosAula(formData);
-    }else{
+    } else {
       fecharModal();
     }
   };
@@ -112,7 +113,7 @@ export default function FormArquivosAtz({ aula, fecharModal }) {
                   </div>
                   <FormArquivosDelete aula_id={aula?.id} tipoArquivo="conteudo"></FormArquivosDelete>
 
-                  { files.length == 0 ? <span className="pr-3 pl-3 pt-4">Selecione novos conteúdos...</span> : null}
+                  {files.length == 0 ? <span className="pr-3 pl-3 pt-4">Selecione novos conteúdos...</span> : null}
 
                   <div className="mt-2 text-sm space-y-2">
                     {files.map((file) => (
@@ -136,7 +137,7 @@ export default function FormArquivosAtz({ aula, fecharModal }) {
                         </span>
                       </div>
                     ))}
-                    
+
                   </div>
                 </div>
                 <FormMessage />
@@ -190,7 +191,7 @@ export default function FormArquivosAtz({ aula, fecharModal }) {
                   </div>
                   <FormArquivosDelete aula_id={aula?.id} tipoArquivo="gabarito"></FormArquivosDelete>
 
-                  { files.length == 0 ? <span className="pr-3 pl-3 pt-4">Selecione novos gabaritos...</span> : <span className="pr-3 pl-3 pt-4">Novos gabaritos: {files.length}</span>}
+                  {files.length == 0 ? <span className="pr-3 pl-3 pt-4">Selecione novos gabaritos...</span> : <span className="pr-3 pl-3 pt-4">Novos gabaritos: {files.length}</span>}
 
                   <div className="mt-2 text-sm space-y-2">
                     {files.map((file) => (
@@ -214,8 +215,8 @@ export default function FormArquivosAtz({ aula, fecharModal }) {
                         </span>
                       </div>
                     ))}
-                    
-                  
+
+
                   </div>
                 </div>
                 <FormMessage />
@@ -225,6 +226,12 @@ export default function FormArquivosAtz({ aula, fecharModal }) {
         />
 
         <Submit texto="Enviar" largura="12rem" />
+
+        <button onClick={modalArquivos} className="w-3/5 p-4 flex items-center justify-center border-t-2 border-gray-400">
+          <Image src="/de-volta.png" alt="editar aula" className="" width={20} height={20} />
+          <p className="p-1 hover:underline text-[15px]">Voltar</p>
+        </button>
+
       </form>
     </Form>
   );

@@ -20,6 +20,7 @@ import ModalBase from "./modalBase";
 import FormArquivosAtz from "./FormArquivosAtz";
 import { useQueryClient } from "@tanstack/react-query";
 import { Textarea } from "./ui/textarea";
+import Image from "next/image";
 
 
 export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen }) {
@@ -64,8 +65,13 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
   };
 
   const modalArquivos = () => {
-    setAulaAtualizada(aula)
+    setAulaAtualizada(true)
   };
+
+  const fecharmodalArquivos = () => {
+    setAulaAtualizada(false)
+  };
+
 
   if (aulaAtualizada) {
     return (
@@ -74,8 +80,9 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
           isOpen={isOpen}
           onClose={fecharModal}
           title="Atualizar aula"
+
         >
-          <FormArquivosAtz aula={aula} fecharModal={fecharModal} ></FormArquivosAtz>
+          <FormArquivosAtz aula={aula} fecharModal={fecharModal} modalArquivos={fecharmodalArquivos}></FormArquivosAtz>
         </ModalBase>
       </>
     )
@@ -87,8 +94,6 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
           isOpen={isOpen}
           onClose={fecharModal}
           title="Atualizar aula"
-          newModal={modalArquivos}
-          titulobutton={"Atualizar Arquivos"}
         >
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 flex flex-col items-center text-white">
@@ -108,7 +113,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                         {...field}
                       />
                     </FormControl>
-                    <FormMessage data-test="errorTitulo"/>
+                    <FormMessage data-test="errorTitulo" />
                   </FormItem>
                 )}
               />
@@ -118,7 +123,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                 name="descricao"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-base">Descrição</FormLabel>
+                    <FormLabel className="text-sm">Descrição</FormLabel>
                     <FormControl>
                       <Textarea
                         data-test="inputDescricao"
@@ -128,7 +133,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                         {...field}
                       />
                     </FormControl>
-                    <FormMessage data-test="errorDescricao"/>
+                    <FormMessage data-test="errorDescricao" />
                   </FormItem>
                 )}
               />
@@ -138,7 +143,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                 name="video"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm">Link da vídeoAula</FormLabel>
+                    <FormLabel className="text-sm ">Link da vídeoAula</FormLabel>
                     <FormControl>
                       <Input
                         data-test="inputUrl"
@@ -149,12 +154,17 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
                         {...field}
                       />
                     </FormControl>
-                    <FormMessage data-test="errorUrl"/>
+                    <FormMessage data-test="errorUrl" />
                   </FormItem>
                 )}
               />
 
-              <Submit dataTest="buttonAtzAula" className="" texto="Atualizar Aula" largura="12rem" />
+              <Submit dataTest="buttonAtzAula" className="pb-4" texto="Atualizar Aula" largura="12rem" />
+
+              <button onClick={modalArquivos} className="p-4 flex items-center border-t-2 border-gray-400">
+                <p className="p-2 hover:underline text-[15px]">Atualizar arquivos</p>
+                  <Image src="/editar-arquivo.png" alt="editar aula" className="" width={30} height={30} />
+              </button>
             </form>
           </Form>
         </ModalBase>

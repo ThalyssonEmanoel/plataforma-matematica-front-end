@@ -43,12 +43,12 @@ export default function Example() {
         mainPage="nome2"
       />
       <div className="flex justify-center flex-col items-center">
-        <h1 className="text-5xl">Usuários</h1>
-        <Form {...form}> {/* Spread form props */}
-          <div className="flex gap-4"> {/* Add flex container */}
+        <h1 className="text-5xl pb-12">Usuários</h1>
+        <Form {...form}> 
+          <div className="flex gap-[35px] border-b-2"> 
             <FormField
               name="nome"
-              control={form.control} // Pass control to FormField
+              control={form.control} 
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Nome</FormLabel>
@@ -65,7 +65,7 @@ export default function Example() {
             />
             <FormField
               name="matricula"
-              control={form.control} // Pass control to FormField
+              control={form.control} 
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Matrícula</FormLabel>
@@ -102,8 +102,12 @@ export default function Example() {
             />
             <Button 
             type="submit" 
-            className="btn h-[40px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xlhover:text-white hover:bg-verde_escuro duration-300 w-[120px] text-black mt-6" 
+            className="btn h-[40px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[120px] text-black mt-6" 
             >Buscar</Button>
+            <Button 
+            type="submit" 
+            className="btn h-[40px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 ml-[220px]" 
+            >Cadastrar Usuario</Button>
           </div> 
         </Form>
         <div>

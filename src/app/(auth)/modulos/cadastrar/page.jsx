@@ -207,7 +207,7 @@ export default function ModulosCadastrar() {
                 />
                 <Button 
                 type="submit" 
-                className="btn h-10 border border-cinza_c2 bg-verde rounded text-sm shadow-xlhover:text-white hover:bg-verde_escuro duration-300 w-60 text-black" 
+                className="btn h-10 border border-cinza_c2 bg-verde rounded text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-60 text-black" 
                 >Criar</Button>
                 {/* <Button texto="Criar" tipo="submit" largura="15rem" /> */}
               </form>

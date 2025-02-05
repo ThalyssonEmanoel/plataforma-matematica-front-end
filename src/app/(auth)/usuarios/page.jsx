@@ -5,9 +5,27 @@ import { fetchApi } from "@/utils/fetchApi";
 import Header from "@/components/nav-menu";
 import { Input } from "@/components/ui/input";
 import { Form, FormField, FormItem, FormLabel, FormControl } from "@/components/ui/form";
-import { useForm } from "react-hook-form"; // Import useForm from react-hook-form
+import { useForm } from "react-hook-form";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
+import { useState } from "react";
 
 export default function Example() {
   const { isLoading, error, data } = useQuery({
@@ -23,9 +41,28 @@ export default function Example() {
     },
   })
 
-  const form = useForm(); // Initialize useForm
+  const form = useForm(); 
+  const [currentPage, setCurrentPage] = useState(1);
+  const usersPerPage = 10;
 
-  if (isLoading) return <span>Carregando...</span>
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
+
+  const paginatedData = data?.data?.slice(
+    (currentPage - 1) * usersPerPage,
+    currentPage * usersPerPage
+  );
+
+  const totalPages = Math.ceil((data?.data?.length || 0) / usersPerPage);
+
+  if (isLoading) {
+    return (
+      <main className="flex items-center justify-center h-screen">
+        <div className="border-t-4 border-verde border-solid w-16 h-16 rounded-full animate-spin"></div>
+      </main>
+    );
+  }
 
   if (error) return <span>Ocorreu um erro: {error.message}</span>
 
@@ -42,7 +79,7 @@ export default function Example() {
         }}
         mainPage="nome2"
       />
-      <div className="flex justify-center flex-col items-center">
+      <div className="flex justify-center flex-col items-center pt-40">
         <h1 className="text-5xl pb-12">Usuários</h1>
         <Form {...form}> 
           <div className="flex gap-[35px] border-b-2"> 
@@ -55,7 +92,7 @@ export default function Example() {
                   <FormControl>
                     <Input
                       type="text"
-                      className="w-96  border border-black rounded-md"
+                      className="w-96 h-[50px] border border-black rounded-md"
                       placeholder="Ex: Ana Souza"
                       {...field}
                     />
@@ -72,7 +109,7 @@ export default function Example() {
                   <FormControl>
                     <Input
                       type="text"
-                      className="w-96  border border-black rounded-md"
+                      className="w-96 h-[50px] border border-black rounded-md"
                       placeholder="Ex: 2023102270006"
                       {...field}
                     />
@@ -86,14 +123,14 @@ export default function Example() {
               render={({ field }) => (
                 <FormItem>
                   <Select onValueChange={(value) => setValue("status", value)}>
-                    <FormLabel className="text-base">Status</FormLabel>
-                    <SelectTrigger className="w-[140px] h-[40px] text-lg mb-2 border border-black rounded-md">
+                    <FormLabel className="">Status</FormLabel>
+                    <SelectTrigger className="w-[140px] h-[50px] text-lg mb-2 border border-black rounded-md">
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectGroup>
-                        <SelectItem value="true">Ativo</SelectItem>
-                        <SelectItem value="false">Inativo</SelectItem>
+                        <SelectItem value="true" className="w-[140px] h-[50px]" >Ativo</SelectItem>
+                        <SelectItem value="false" className="w-[140px] h-[50px]" >Inativo</SelectItem>
                       </SelectGroup>
                     </SelectContent>
                   </Select>
@@ -102,34 +139,63 @@ export default function Example() {
             />
             <Button 
             type="submit" 
-            className="btn h-[40px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[120px] text-black mt-6" 
+            className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[120px] text-black mt-6" 
             >Buscar</Button>
             <Button 
             type="submit" 
-            className="btn h-[40px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 ml-[220px]" 
+            className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 ml-[220px]" 
             >Cadastrar Usuario</Button>
           </div> 
         </Form>
-        <div>
-          <table>
-            <thead>
-              <tr>
-                <th>Nome</th>
-                <th>Matrícula</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {console.log(data)}
-              {data && data.data.data?.map((usuario) => (
-                <tr key={usuario.id}>
-                  <td>{usuario.nome}</td>
-                  <td>{usuario.matricula}</td>
-                  <td>{usuario.active ? 'true' : 'false'}</td>
-                </tr>
+        <div className="w-[1550px] mt-12">
+          <Table className="text-xl">
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-[800px]">Nome</TableHead>
+                <TableHead className="w-[800px]">Matrícula</TableHead>
+                <TableHead className="ml-[6000px]">Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+            {console.log("Usuários",data)}
+            {paginatedData && paginatedData.map((usuario) => (
+              <TableRow key={usuario.id}>
+                <TableCell className="font-medium">{usuario.nome}</TableCell>
+                <TableCell>{usuario.matricula}</TableCell>
+                <TableCell>{usuario.active ? 'true' : 'false'}</TableCell>
+              </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
+          <div className="pt-6">
+          <Pagination >
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious
+                  href="#"
+                  onClick={() => handlePageChange(Math.max(currentPage - 1, 1))}
+                />
+              </PaginationItem>
+              {Array.from({ length: totalPages }, (_, index) => (
+                <PaginationItem key={index}>
+                  <PaginationLink
+                    href="#"
+                    isActive={currentPage === index + 1}
+                    onClick={() => handlePageChange(index + 1)}
+                  >
+                    {index + 1}
+                  </PaginationLink>
+                </PaginationItem>
+              ))}
+              <PaginationItem>
+                <PaginationNext
+                  href="#"
+                  onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))}
+                />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+          </div>
         </div>
       </div>
     </div>

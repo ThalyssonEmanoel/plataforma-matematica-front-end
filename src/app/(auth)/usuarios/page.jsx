@@ -19,7 +19,6 @@ import {
 import {
   Pagination,
   PaginationContent,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationNext,
@@ -41,20 +40,37 @@ export default function Example() {
     },
   })
 
-  const form = useForm(); 
+  const form = useForm({
+    defaultValues: {
+      nome: "", 
+      matricula: "",
+      status: "",
+    },
+  }); 
+
   const [currentPage, setCurrentPage] = useState(1);
+  const [searchNome, setSearchNome] = useState("");
+  const [searchMat, setSearchMat] = useState("");
+  const [searchStatus, setSearchStatus] = useState("");
+
   const usersPerPage = 10;
 
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
   };
 
-  const paginatedData = data?.data?.slice(
+  const filteredData = data?.data?.filter(usuario =>
+    usuario.nome.toLowerCase().includes(searchNome.toLowerCase()) &&
+    usuario.matricula.toLowerCase().includes(searchMat.toLowerCase()) &&
+    (searchStatus === "" || usuario.active.toString() === searchStatus)
+  );
+
+  const paginatedData = filteredData?.slice(
     (currentPage - 1) * usersPerPage,
     currentPage * usersPerPage
   );
 
-  const totalPages = Math.ceil((data?.data?.length || 0) / usersPerPage);
+  const totalPages = Math.ceil((filteredData?.length || 0) / usersPerPage);
 
   if (isLoading) {
     return (
@@ -95,6 +111,12 @@ export default function Example() {
                       className="w-96 h-[50px] border border-black rounded-md"
                       placeholder="Ex: Ana Souza"
                       {...field}
+                      onChange={(e) => {
+                        field.onChange(e); 
+                        setSearchNome(e.target.value); 
+                        setCurrentPage(1); 
+                      }}
+                      value={field.value || ""} 
                     />
                   </FormControl>
                 </FormItem>
@@ -112,6 +134,12 @@ export default function Example() {
                       className="w-96 h-[50px] border border-black rounded-md"
                       placeholder="Ex: 2023102270006"
                       {...field}
+                      onChange={(e) => {
+                        field.onChange(e); 
+                        setSearchMat(e.target.value); 
+                        setCurrentPage(1); 
+                      }}
+                      value={field.value || ""} 
                     />
                   </FormControl>
                 </FormItem>
@@ -122,8 +150,15 @@ export default function Example() {
               name="status"
               render={({ field }) => (
                 <FormItem>
-                  <Select onValueChange={(value) => setValue("status", value)}>
-                    <FormLabel className="">Status</FormLabel>
+                  <FormLabel className="">Status</FormLabel>
+                  <Select 
+                    onValueChange={(value) => {
+                      field.onChange(value);
+                      setSearchStatus(value);
+                      setCurrentPage(1);
+                    }}
+                    value={field.value || ""}
+                  >
                     <SelectTrigger className="w-[140px] h-[50px] text-lg mb-2 border border-black rounded-md">
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
@@ -138,13 +173,17 @@ export default function Example() {
               )}
             />
             <Button 
-            type="submit" 
-            className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[120px] text-black mt-6" 
-            >Buscar</Button>
+              type="submit" 
+              className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[120px] text-black mt-6" 
+            >
+              Buscar
+            </Button>
             <Button 
-            type="submit" 
-            className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 ml-[220px]" 
-            >Cadastrar Usuario</Button>
+              type="submit" 
+              className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 ml-[220px]" 
+            >
+              Cadastrar Usuario
+            </Button>
           </div> 
         </Form>
         <div className="w-[1550px] mt-12">
@@ -157,47 +196,46 @@ export default function Example() {
               </TableRow>
             </TableHeader>
             <TableBody>
-            {console.log("Usuários",data)}
-            {paginatedData && paginatedData.map((usuario) => (
-              <TableRow key={usuario.id}>
-                <TableCell className="font-medium">{usuario.nome}</TableCell>
-                <TableCell>{usuario.matricula}</TableCell>
-                <TableCell>{usuario.active ? 'true' : 'false'}</TableCell>
-              </TableRow>
+              {paginatedData && paginatedData.map((usuario) => (
+                <TableRow key={usuario.id}>
+                  <TableCell className="font-medium">{usuario.nome}</TableCell>
+                  <TableCell>{usuario.matricula}</TableCell>
+                  <TableCell>{usuario.active ? 'Ativo' : 'Inativo'}</TableCell>
+                </TableRow>
               ))}
             </TableBody>
           </Table>
           <div className="pt-6">
-          <Pagination >
-            <PaginationContent>
-              <PaginationItem>
-                <PaginationPrevious
-                  href="#"
-                  onClick={() => handlePageChange(Math.max(currentPage - 1, 1))}
-                />
-              </PaginationItem>
-              {Array.from({ length: totalPages }, (_, index) => (
-                <PaginationItem key={index}>
-                  <PaginationLink
+            <Pagination >
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious
                     href="#"
-                    isActive={currentPage === index + 1}
-                    onClick={() => handlePageChange(index + 1)}
-                  >
-                    {index + 1}
-                  </PaginationLink>
+                    onClick={() => handlePageChange(Math.max(currentPage - 1, 1))}
+                  />
                 </PaginationItem>
-              ))}
-              <PaginationItem>
-                <PaginationNext
-                  href="#"
-                  onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))}
-                />
-              </PaginationItem>
-            </PaginationContent>
-          </Pagination>
+                {Array.from({ length: totalPages }, (_, index) => (
+                  <PaginationItem key={index}>
+                    <PaginationLink
+                      href="#"
+                      isActive={currentPage === index + 1}
+                      onClick={() => handlePageChange(index + 1)}
+                    >
+                      {index + 1}
+                    </PaginationLink>
+                  </PaginationItem>
+                ))}
+                <PaginationItem>
+                  <PaginationNext
+                    href="#"
+                    onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))}
+                  />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }

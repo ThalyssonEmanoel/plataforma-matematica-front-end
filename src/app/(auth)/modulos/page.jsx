@@ -54,7 +54,7 @@ export default function Modulos() {
                     </div>
 
                     <div className="flex gap-4">
-                        <Submit texto={"Criar modulo"} largura="7rem" onClick={() => {router.push("/modulos/cadastrar")}}></Submit>
+                        <Submit texto={"Criar modulo"} largura="7rem" onClick={() => {router.push("/modulos/cadastrar")}} dataTest="criarModulo" ></Submit>
                         <Submit texto={"Gerenciar modulo"} largura="9rem"></Submit>
                     </div>
                     

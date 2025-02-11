@@ -3,7 +3,7 @@ describe('Testando os caminhos felizes.', () => {
 
         cy.intercept('POST', 'http://localhost:3051/login').as('postRequest');
 
-        cy.visit('http://localhost:3001/login')//Acessando a página de login com o localhost e a porta 3001, mas o normal é que seja feito na porta 3000
+        cy.visit('http://localhost:3000/login')//Acessando a página de login com o localhost e a porta 3000, mas o normal é que seja feito na porta 3000
 
         cy.getByData('inputMatricula').type('123456')
         cy.getByData('inputSenha').type('senhatest')
@@ -21,7 +21,7 @@ describe('Testando os caminhos felizes.', () => {
     });
 
     it('Verificando existência dos componentes da tela de cadastrar módulos.', () => {
-        cy.visit('http://localhost:3001/modulos/cadastrar');
+        cy.visit('http://localhost:3000/modulos/cadastrar');
 
         cy.get('[data-test="spin-green-loding"]').should('exist');
 

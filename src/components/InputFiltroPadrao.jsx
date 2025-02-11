@@ -18,6 +18,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import { useState } from "react"
 
 const frameworks = [
   {
@@ -42,9 +43,9 @@ const frameworks = [
   }
 ]
 
-export function ComboboxDemo({ onSelect }) {
-  const [open, setOpen] = React.useState(false)
-  const [value, setValue] = React.useState("")
+export function ComboboxDemo({ onSelect, valueSelect}) {
+  const [open, setOpen] = useState(false)
+  const [value, setValue] = useState("")
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -56,8 +57,8 @@ export function ComboboxDemo({ onSelect }) {
           aria-expanded={open}
           className="w-[200px] justify-between h-10 border border-gray-300 "
         >
-          {value
-            ? frameworks.find((framework) => framework.value === value)?.label
+          {valueSelect
+            ? frameworks.find((framework) => framework.id === valueSelect).value
             : "Filtrar por ano"}
           <ChevronsUpDown className="opacity-50" />
         </Button>
@@ -69,19 +70,19 @@ export function ComboboxDemo({ onSelect }) {
             <CommandEmpty>No framework found.</CommandEmpty>
             <CommandGroup>
               {frameworks.map((framework) => (
-                <div  key={framework.value}>
+                <div key={framework.value}>
 
                   <CommandItem
                     data-test={framework.value}
                     key={framework.value}
                     value={framework.value}
                     onSelect={(currentValue) => {
-                      const selectedValue = currentValue === value ? "" : currentValue
-                      setValue(selectedValue)
+                      const selectedValue = currentValue == value ? "" : currentValue
                       setOpen(false)
+                      setValue(selectedValue)
 
                       const selectedFramework = frameworks.find(
-                        (framework) => framework.value === selectedValue
+                        (framework) => framework.value == selectedValue
                       )
 
                       if (onSelect && selectedFramework) {

@@ -39,7 +39,7 @@ const getInitials = (nome) => {
   return `${primeiraLetra}${segundaLetra}`;
 };
 
-const Header = ({ texto, link, mainPage }) => {
+const Header = ({ texto, link, mainPage}) => {
   const { data } = useUserData();
   const nome = data?.data?.nome;
   const matricula = data?.data?.matricula;
@@ -48,7 +48,7 @@ const Header = ({ texto, link, mainPage }) => {
   return (
     <main className='bg-neutral-800 p-5 flex flex-row justify-between items-center'>
       <div className="text-white no-underline mr-16 ml-32 font-varela text-xl">
-        <ul className="flex items-center">
+        <ul className="flex items-center" data-test="nav-menu">
           <li className="mr-16">
             <a href="/modulos">
               <Image src="/icon-4m.png" alt="icon for 4m" width={75} height={75} />

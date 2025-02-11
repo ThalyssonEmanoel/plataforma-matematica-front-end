@@ -17,8 +17,36 @@ describe('Testando os caminhos felizes.', () => {
 
         cy.url().should('include', '/modulos')
 
-        //inciando chegada ao módulo
         cy.getByData('criarModulo').should('exist').click();
-    })
-})
+    });
+
+    it('Verificando existência dos componentes da tela de cadastrar módulos.', () => {
+        cy.visit('http://localhost:3001/modulos/cadastrar');
+
+        cy.get('[data-test="spin-green-loding"]').should('exist');
+
+        cy.get('[data-test="nav-menu"]').within(() => {
+            cy.get('li').first().find('img')
+            cy.get('li').last().find('a').should('contain', 'Criando Módulo')
+            .and('have.class', 'border-b-4')
+            .and('have.class', 'border-verde');
+        });
+
+        cy.get('[data-test="input-titulo"]').should('exist');
+        cy.get('[data-test="input-descricao"]').should('exist');
+        cy.get('[data-test="input-imagem"]').should('exist');
+        cy.get('[data-test="select-turma-id"]').should('exist').click();
+        cy.get('[data-test="select-item-1"]').should('exist');
+        cy.get('[data-test="select-item-2"]').should('exist');
+        cy.get('[data-test="select-item-3"]').should('exist'); 
+        cy.get('[data-test="select-item-4"]').should('exist');
+        cy.get('[data-test="btn-criar-modulo"]').should('exist');
+
+        cy.get('[data-test="card-criar-modulo"]').within(() => {
+            cy.get('h3').should('contain', 'Título do Módulo');
+            cy.get('p').should('contain', 'Descrição do módulo.');
+            cy.get('img').should('have.attr', 'src').should('include', '/random_people.jpg');
+        });
+    });
+});
 

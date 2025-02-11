@@ -31,7 +31,7 @@ export default function ModulosCadastrar() {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + 'modulo',
         "POST",
-        { },
+        {},
         process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
       )
 
@@ -87,7 +87,7 @@ export default function ModulosCadastrar() {
   if (isLoading) {
     return (
       <main className="flex items-center justify-center h-screen">
-        <div className="border-t-4 border-verde border-solid w-16 h-16 rounded-full animate-spin"></div>
+        <div className="border-t-4 border-verde border-solid w-16 h-16 rounded-full animate-spin" data-test="spin-green-loding"></div>
       </main>
     );
   }
@@ -119,12 +119,13 @@ export default function ModulosCadastrar() {
               titulo={moduleName || "Título do Módulo"}
               descricao={moduleDescription || "Descrição do módulo."}
               image={imageCard ? URL.createObjectURL(imageCard) : "/random_people.jpg"}
+              dataTest="card-criar-modulo"
             />
           </div>
         </div>
         <div className="flex w-1/2 bg-neutral-800 text-white items-center justify-center border-t-4 border-zinc-400">
           <div className="w-1/2 flex flex-col items-center">
-            <h1 className="font-varela text-4xl text-center mb-10">Criar módulo</h1>
+            <h1 className="font-varela text-4xl text-center mb-10" data-test="titulo-criar-modulo">Criar módulo</h1>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 flex flex-col items-center">
                 <FormField
@@ -139,6 +140,7 @@ export default function ModulosCadastrar() {
                           className="w-96"
                           placeholder="Ex: Equações fatoriais"
                           {...field}
+                          data-test="input-titulo"
                         />
                       </FormControl>
                       <FormMessage />
@@ -157,6 +159,7 @@ export default function ModulosCadastrar() {
                           className="w-96 h-20"
                           placeholder="Insira uma breve descrição aqui."
                           {...field}
+                          data-test="input-descricao"
                         />
                       </FormControl>
                       <FormMessage />
@@ -169,14 +172,15 @@ export default function ModulosCadastrar() {
                   render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center pb-5 pl-2">
-                      <FormControl>
-                        <Input
-                          id="picture"
-                          type="file"
-                          onChange={(e) => field.onChange(e.target.files[0])}
-                        />
-                      </FormControl>
-                      <FormLabel className="ml-4 mt-10 text-lg">Aperte o botão e insira uma imagem</FormLabel>
+                        <FormControl>
+                          <Input
+                            id="picture"
+                            type="file"
+                            onChange={(e) => field.onChange(e.target.files[0])}
+                            data-test="input-imagem"
+                          />
+                        </FormControl>
+                        <FormLabel className="ml-4 mt-10 text-lg">Aperte o botão e insira uma imagem</FormLabel>
                       </div>
                       <FormMessage className="pl-4 mt-5" />
                     </FormItem>
@@ -189,15 +193,15 @@ export default function ModulosCadastrar() {
                     <FormItem>
                       <Select onValueChange={(value) => setValue("turma_id", value)}>
                         <FormLabel className="text-base">Relacionar ano</FormLabel>
-                        <SelectTrigger className="w-[140px] mr-64 text-lg mb-2">
+                        <SelectTrigger className="w-[140px] mr-64 text-lg mb-2" data-test="select-turma-id">
                           <SelectValue placeholder="Série" />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectGroup>
-                            <SelectItem value="1">1º Ano</SelectItem>
-                            <SelectItem value="2">2º Ano</SelectItem>
-                            <SelectItem value="3">3º Ano</SelectItem>
-                            <SelectItem value="4">Graduação</SelectItem>
+                            <SelectItem value="1" data-test="select-item-1">1º Ano</SelectItem>
+                            <SelectItem value="2" data-test="select-item-2">2º Ano</SelectItem>
+                            <SelectItem value="3" data-test="select-item-3">3º Ano</SelectItem>
+                            <SelectItem value="4" data-test="select-item-4">Graduação</SelectItem>
                           </SelectGroup>
                         </SelectContent>
                         <FormMessage />
@@ -205,9 +209,10 @@ export default function ModulosCadastrar() {
                     </FormItem>
                   )}
                 />
-                <Button 
-                type="submit" 
-                className="btn h-10 border border-cinza_c2 bg-verde rounded text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-60 text-black" 
+                <Button
+                  type="submit"
+                  className="btn h-10 border border-cinza_c2 bg-verde rounded text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-60 text-black"
+                  data-test="btn-criar-modulo"
                 >Criar</Button>
                 {/* <Button texto="Criar" tipo="submit" largura="15rem" /> */}
               </form>

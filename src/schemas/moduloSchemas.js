@@ -14,10 +14,18 @@ export const moduloSchema = z.object({
   imagem: z
     .any()
     .refine((file) => file instanceof File, {
-      message: "A imagem deve ser um arquivo válido.",
+      message: "Selecione uma imagem.",
     })
     .refine((file) => file && file.size <= 5 * 1024 * 1024, {
       message: "A imagem deve ter no máximo 5MB.",
+    })
+    .refine((file) => {
+      if (!file) return false;
+      const allowedExtensions = ["jpeg", "jpg", "png", "JPEG", "JPG", "PNG"];
+      const fileExtension = file.name.split('.').pop();
+      return allowedExtensions.includes(fileExtension);
+    }, {
+      message: "Insira um arquivo válido.",
     }),
     turma_id: z.string({message: "Você precisa selecionar uma turma."})
       .nonempty({

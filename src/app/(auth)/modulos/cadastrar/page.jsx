@@ -17,7 +17,7 @@ import {
 import { Input } from "@/components/ui/input"
 import Header from "@/components/nav-menu"
 import { fetchApi } from "@/utils/fetchApi";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { moduloSchema } from "../../../../schemas/moduloSchemas.js";
 // import CustomCard from "@/components/card.jsx";
 import React from "react";
@@ -143,7 +143,7 @@ export default function ModulosCadastrar() {
                           data-test="input-titulo"
                         />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage data-test="msg-erro-titulo-cadastrar-modulo" />
                     </FormItem>
                   )}
                 />
@@ -162,7 +162,7 @@ export default function ModulosCadastrar() {
                           data-test="input-descricao"
                         />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage data-test="msg-erro-descricao-cadastrar-modulo" />
                     </FormItem>
                   )}
                 />
@@ -182,7 +182,7 @@ export default function ModulosCadastrar() {
                         </FormControl>
                         <FormLabel className="ml-4 mt-10 text-lg">Aperte o botão e insira uma imagem</FormLabel>
                       </div>
-                      <FormMessage className="pl-4 mt-5" />
+                      <FormMessage className="pl-4 mt-5" data-test="msg-erro-imagem-cadastrar-modulo" />
                     </FormItem>
                   )}
                 />
@@ -193,7 +193,7 @@ export default function ModulosCadastrar() {
                     <FormItem>
                       <Select onValueChange={(value) => setValue("turma_id", value)}>
                         <FormLabel className="text-base">Relacionar ano</FormLabel>
-                        <SelectTrigger className="w-[140px] mr-64 text-lg mb-2" data-test="select-turma-id">
+                        <SelectTrigger className="w-[140px] mr-60 text-lg mb-2" data-test="select-turma-id">
                           <SelectValue placeholder="Série" />
                         </SelectTrigger>
                         <SelectContent>
@@ -204,7 +204,7 @@ export default function ModulosCadastrar() {
                             <SelectItem value="4" data-test="select-item-4">Graduação</SelectItem>
                           </SelectGroup>
                         </SelectContent>
-                        <FormMessage />
+                        <FormMessage data-test="msg-erro-turma-cadastrar-modulo" />
                       </Select>
                     </FormItem>
                   )}

@@ -3,7 +3,7 @@ describe('Testando o caminho felize.', () => {
 
         cy.intercept('POST', 'http://localhost:3051/login').as('postRequest');
 
-        cy.visit('http://localhost:3001/login')//Acessando a página de login com o localhost e a porta 3001, mas o normal é que seja feito na porta 3000
+        cy.visit('http://localhost:3000/login')//Acessando a página de login com o localhost e a porta 3000, mas o normal é que seja feito na porta 3000
 
         cy.getByData('inputMatricula').type('123456')
         cy.getByData('inputSenha').type('senhatest')
@@ -21,7 +21,7 @@ describe('Testando o caminho felize.', () => {
     });
 
     it('Verificando existência dos componentes da tela de cadastrar módulos.', () => {
-        cy.visit('http://localhost:3001/modulos/cadastrar');
+        cy.visit('http://localhost:3000/modulos/cadastrar');
 
         cy.get('[data-test="input-titulo"]').should('exist').type('Fazendo o teste do cypress');
         cy.get('[data-test="card-criar-modulo"]').within(() => {
@@ -48,7 +48,7 @@ describe('Testando o caminho felize.', () => {
 
 describe('Testando o caminho infeliz.', () => {
     it('Deve retornar um erro ao tentar cadastrar um módulo sem preencher os campos.', () => {
-        cy.visit('http://localhost:3001/modulos/cadastrar');
+        cy.visit('http://localhost:3000/modulos/cadastrar');
 
         cy.get('[data-test="btn-criar-modulo"]').should('exist').click();
 
@@ -59,7 +59,7 @@ describe('Testando o caminho infeliz.', () => {
     });
 
     it('Deve retornar um erro ao tentar cadastrar um módulo sem preencher o título.', () => {
-        cy.visit('http://localhost:3001/modulos/cadastrar');
+        cy.visit('http://localhost:3000/modulos/cadastrar');
 
         cy.get('[data-test="input-descricao"]').should('exist').type('Sombras dançam em labirintos etéreos...');
         cy.get('[data-test="card-criar-modulo"]').within(() => {
@@ -77,7 +77,7 @@ describe('Testando o caminho infeliz.', () => {
     });
 
     it('Deve retornar um erro ao tentar cadastrar um módulo sem preencher a descrição.', () => {
-        cy.visit('http://localhost:3001/modulos/cadastrar');
+        cy.visit('http://localhost:3000/modulos/cadastrar');
 
         cy.get('[data-test="input-titulo"]').should('exist').type('Fazendo o teste do cypress');
         cy.get('[data-test="card-criar-modulo"]').within(() => {
@@ -95,7 +95,7 @@ describe('Testando o caminho infeliz.', () => {
     });
 
     it('Deve retornar um erro ao tentar cadastrar um módulo sem preencher a imagem.', () => {
-        cy.visit('http://localhost:3001/modulos/cadastrar');
+        cy.visit('http://localhost:3000/modulos/cadastrar');
 
         cy.get('[data-test="input-titulo"]').should('exist').type('Fazendo o teste do cypress');
         cy.get('[data-test="card-criar-modulo"]').within(() => {
@@ -113,7 +113,7 @@ describe('Testando o caminho infeliz.', () => {
     });
 
     it('Deve retornar um erro ao tentar cadastrar um módulo sem preencher a turma.', () => {
-        cy.visit('http://localhost:3001/modulos/cadastrar');
+        cy.visit('http://localhost:3000/modulos/cadastrar');
 
         cy.get('[data-test="input-titulo"]').should('exist').type('Fazendo o teste do cypress');
         cy.get('[data-test="card-criar-modulo"]').within(() => {

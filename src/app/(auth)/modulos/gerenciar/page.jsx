@@ -62,7 +62,7 @@ export default function Modulos() {
         <div className="w-full max-w-7xl pb-[100px]">
           <div className="flex gap-4 items-center mb-6 justify-between">
             <div className="flex items-center gap-4 w-1/2">
-              <ComboboxDemo onSelect={(id) => setfiltroAno(id)} />
+              <ComboboxDemo valueSelect={filtroAno} onSelect={(id) => setfiltroAno(id)} />
               <ComboboxDemoModulos frameworks={data ? getFrameworks() : []} onSelect={(id) => getModulo(id)} />
             </div>
           </div>

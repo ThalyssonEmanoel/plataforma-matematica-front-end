@@ -95,8 +95,8 @@ export default function Example() {
         }}
         mainPage="nome2"
       />
-      <div className="flex justify-center flex-col items-center pt-40">
-        <h1 className="text-5xl pb-12">Usuários</h1>
+      <div className="flex justify-center flex-col items-center pt-10">
+        <h1 className="text-5xl pb-10">Usuários</h1>
         <Form {...form}> 
           <div className="flex gap-[35px] border-b-2"> 
             <FormField
@@ -180,7 +180,8 @@ export default function Example() {
             </Button>
             <Button 
               type="submit" 
-              className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 ml-[220px]" 
+              className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 ml-[220px] 
+              " 
             >
               Cadastrar Usuario
             </Button>
@@ -205,7 +206,7 @@ export default function Example() {
               ))}
             </TableBody>
           </Table>
-          <div className="pt-6">
+          <div className="pt-6 pb-16">
             <Pagination >
               <PaginationContent>
                 <PaginationItem>

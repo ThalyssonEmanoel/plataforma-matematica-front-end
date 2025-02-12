@@ -72,11 +72,6 @@ const Header = ({ texto, link, mainPage}) => {
               {texto.nome1}
             </a>
           </li>
-          <li className="mr-5">
-            <a href={link.n2} className={`${mainPage === 'nome2' ? 'border-b-4 border-verde pb-6' : 'text-white no-underline hover:border-b-4 border-gray-400 pb-6'}`}>
-              {texto.nome2}
-            </a>
-          </li>
         </ul>
       </div>
       <div className="mr-36 hover:bg-zinc-600 hover:rounded-full active:bg-verde_escuro rounded-full ">

@@ -58,10 +58,10 @@ export default function Modulos() {
 
                         <div className="flex gap-4">
                             <VerificarPermissao rota="modulo" verbo="post">
-                                <Submit texto={"Criar modulo"} largura="7rem" onClick={() => { router.push("/modulos/cadastrar") }}></Submit>
+                                <Submit texto={"Criar modulo"} dataTest={"criarModulo"} largura="7rem" onClick={() => { router.push("/modulos/cadastrar") }}></Submit>
                             </VerificarPermissao>
                             <VerificarPermissao rota="modulo" verbo="put">
-                                <Submit texto={"Gerenciar modulo"} largura="9rem"></Submit>
+                                <Submit texto={"Gerenciar modulo"} dataTest={"gerenciarModulo"} largura="9rem"></Submit>
                             </VerificarPermissao>
                         </div>
 
@@ -69,7 +69,7 @@ export default function Modulos() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-14">
                         {data?.data?.map((modulo) => (
-                            <CardModulo key={modulo.id} titulo={modulo.titulo} descricao={modulo.descricao} image={modulo.image} id={modulo.id} />
+                            <CardModulo key={modulo.id} titulo={modulo.titulo} descricao={modulo.descricao} image={modulo.image} id={modulo.id}/>
                         ))}
                     </div>
 

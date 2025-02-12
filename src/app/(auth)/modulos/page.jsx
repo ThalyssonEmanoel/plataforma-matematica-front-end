@@ -17,7 +17,9 @@ export default function Modulos() {
     const { isLoading, error, data } = useQuery({
         queryKey: ["getModulos"],
         queryFn: async () => {
-            const response = await fetchApi(route + "modulo");
+            const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + "modulo","GET",{},
+                process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+            );
 
             if (response.isError) {
                 throw response.error;

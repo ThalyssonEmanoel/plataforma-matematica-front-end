@@ -1,5 +1,6 @@
 const VerificarPermissao = ({ rota, verbo, children }) => {
     const permissoes = JSON.parse(process.env.NEXT_PUBLIC_PROFESSOR_PERMISSOES);
+    //NEXT_PUBLIC_ALUNO_PERMISSOES=
 
     //console.log(permissoes)
 

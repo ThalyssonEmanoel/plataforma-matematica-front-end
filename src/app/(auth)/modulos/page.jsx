@@ -30,15 +30,16 @@ export default function Modulos() {
 
     const router = useRouter();
 
+
     if (isLoading) return <span>Carregando...</span>;
     if (error) return <span>Ocorreu um erro: {error.message}</span>;
 
     return (
         <>
             <Header
-                texto={{ nome1: "Módulos", nome2: "Usuários" }}
-                link={{ n1: "/modulos", n2: "/usuarios" }}
-                mainPage="nome1"
+                texto={{}}
+                link={{}}
+                mainPage="modulos"
             />
             <main className="flex flex-col gap-6 p-4 items-center">
 

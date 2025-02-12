@@ -86,14 +86,10 @@ export default function Example() {
     <div className="flex flex-col gap-4">
       <Header
         texto={{
-          nome1: "Módulos",
-          nome2: "Usuários"
         }}
         link={{
-          n1: "/modulos",
-          n2: "/usuarios"
         }}
-        mainPage="nome2"
+        mainPage="usuarios"
       />
       <div className="flex justify-center flex-col items-center pt-10">
         <h1 className="text-5xl pb-10">Usuários</h1>

@@ -78,16 +78,12 @@ export default function Aula() {
       <>
         <Header
           texto={{
-            nome1: "Módulos",
-            nome2: "Usuários",
-            nome3: "Conteúdo"
+            nome1: "Conteúdo"
           }}
           link={{
-            n1: "/modulos",
-            n2: "/usuarios",
-            n3: "/aula?modulo_id=2"
+            n1: "/aula?modulo_id=2"
           }}
-          mainPage="nome3"
+          mainPage="nome1"
         ></Header>
         <InfoModal></InfoModal>
       </>
@@ -106,16 +102,12 @@ export default function Aula() {
     <>
       <Header
         texto={{
-          nome1: "Módulos",
-          nome2: "Usuários",
-          nome3: "Conteúdo"
+          nome1: "Conteúdo"
         }}
         link={{
-          n1: "/modulos",
-          n2: "/usuarios",
-          n3: "/aula?modulo_id=2"
+          n1: "/aula?modulo_id=2"
         }}
-        mainPage="nome3">
+        mainPage="nome1">
       </Header>
 
       <main className="flex w-full overflow-hidden">

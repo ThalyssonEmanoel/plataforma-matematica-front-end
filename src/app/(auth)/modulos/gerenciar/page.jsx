@@ -53,9 +53,9 @@ export default function Modulos() {
   return (
     <>
       <Header
-        texto={{ nome1: "Módulos", nome2: "Usuários", nome3: "Gerenciar modulo" }}
-        link={{ n1: "/modulos", n2: "/usuarios", n3: "/modulos/gerenciar" }}
-        mainPage="nome3"
+        texto={{ nome1: "Gerenciar modulo" }}
+        link={{ n1: "/modulos/gerenciar" }}
+        mainPage="nome1"
       />
       <main className="flex flex-col gap-6 p-4 items-center">
         <h1 className="text-4xl font-semibold pb-3 pt-3">Gerenciar modulo</h1>

@@ -38,6 +38,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { useState } from "react";
+import FormCriarUsuarios from "@/components/FormCriarUsuarios";
 
 export default function Example() {
   const { isLoading, error, data } = useQuery({
@@ -67,6 +68,7 @@ export default function Example() {
   const [searchNome, setSearchNome] = useState("");
   const [searchMat, setSearchMat] = useState("");
   const [searchStatus, setSearchStatus] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const usersPerPage = 10;
 
@@ -203,10 +205,10 @@ export default function Example() {
               Atualizar usuário
             </Button>
             <Button
-              type="submit"
+              type="button"
               className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl
-            hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 
-              "
+            hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6"
+              onClick={() => setIsModalOpen(true)}
             >
               Cadastrar Usuario
             </Button>
@@ -271,6 +273,7 @@ export default function Example() {
           </div>
         </div>
       </div>
+      <FormCriarUsuarios isOpen={isModalOpen} fecharModal={() => setIsModalOpen(false)} />
     </div>
   );
 }

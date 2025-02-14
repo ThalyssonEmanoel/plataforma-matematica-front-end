@@ -116,7 +116,7 @@ export default function Example() {
       <div className="flex justify-center flex-col items-center pt-10">
         <h1 className="text-5xl pb-10">Usuários</h1>
         <Form {...form}>
-          <div className="flex gap-[35px] border-b-2">
+          <div className="flex gap-[35px] border-b-2 w-[1550px]">
             <FormField
               name="nome"
               control={form.control}
@@ -198,16 +198,9 @@ export default function Example() {
               )}
             />
             <Button
-              type="submit"
-              className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl
-            hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 ml-[180px]"
-            >
-              Atualizar usuário
-            </Button>
-            <Button
               type="button"
               className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl
-            hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6"
+            hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 ml-[378px]"
               onClick={() => setIsModalOpen(true)}
             >
               Cadastrar Usuario
@@ -218,9 +211,9 @@ export default function Example() {
           <Table className="text-xl">
             <TableHeader>
               <TableRow>
-                <TableHead className="w-[800px]">Nome</TableHead>
-                <TableHead className="w-[800px]">Matrícula</TableHead>
-                <TableHead className="ml-[6000px]">Status</TableHead>
+                <TableHead className="w-[500px]">Nome</TableHead>
+                <TableHead>Matrícula</TableHead>
+                <TableHead>Status</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

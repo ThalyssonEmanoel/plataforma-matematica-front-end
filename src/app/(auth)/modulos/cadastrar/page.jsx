@@ -31,6 +31,7 @@ import CardModulo from "@/components/CardModulo.jsx";
 import { toast } from "@/hooks/use-toast.js";
 
 export default function ModulosCadastrar() {
+  // Fetch data using react-query
   const { isLoading, error, data } = useQuery({
     queryKey: ["repoData"],
     queryFn: async () => {
@@ -49,6 +50,7 @@ export default function ModulosCadastrar() {
     },
   });
 
+  // Initialize form with react-hook-form and zod validation schema
   const form = useForm({
     resolver: zodResolver(moduloSchema),
     defaultValues: {
@@ -64,6 +66,7 @@ export default function ModulosCadastrar() {
   const moduleDescription = watch("descricao");
   const imageCard = watch("imagem");
 
+  // Handle form submission
   async function onSubmit(data) {
     const formData = new FormData();
     formData.append("titulo", data.titulo);

@@ -1,10 +1,9 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { Check, ChevronsUpDown } from "lucide-react"
-
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import * as React from "react";
+import { Check, ChevronsUpDown } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -12,40 +11,46 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/ui/command"
+} from "@/components/ui/command";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
-import { useState } from "react"
+} from "@/components/ui/popover";
+import { useState, useEffect } from "react";
+import { fetchApi } from "@/utils/fetchApi"; // Importe a função fetchApi
 
-const frameworks = [
-  {
-    value: "1º Ano",
-    label: "1º Ano",
-    id: 1
-  },
-  {
-    value: "2º Ano",
-    label: "2º Ano",
-    id: 2
-  },
-  {
-    value: "3º Ano",
-    label: "3º Ano",
-    id: 3
-  },
-  {
-    value: "Graduação",
-    label: "Graduação",
-    id: 4
-  }
-]
+export function ComboboxDemo({ onSelect, valueSelect }) {
+  const [open, setOpen] = useState(false);
+  const [value, setValue] = useState("");
+  const [data, setData] = useState([]); // Estado para armazenar os dados da API
+  const [loading, setLoading] = useState(true); // Estado para controlar o carregamento
 
-export function ComboboxDemo({ onSelect, valueSelect}) {
-  const [open, setOpen] = useState(false)
-  const [value, setValue] = useState("")
+  // Função para buscar os dados da API
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetchApi(
+          process.env.NEXT_PUBLIC_API_URL + "turma",
+          "GET",
+          {},
+          process.env.NEXT_PUBLIC_PROFESSOR_TOKEN // Passando o token de autenticação
+        );
+
+        if (!response.isError && response.data) {
+          setData(response.data); // Atualiza o estado com os dados da API
+        } else {
+          console.error("Erro ao buscar dados:", response.error);
+        }
+      } catch (error) {
+        console.error("Erro na requisição:", error);
+      } finally {
+        setLoading(false); // Finaliza o carregamento
+      }
+    };
+
+    fetchData();
+  }, []);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -55,55 +60,59 @@ export function ComboboxDemo({ onSelect, valueSelect}) {
           role="combobox"
           data-test="filtrarAno"
           aria-expanded={open}
-          className="w-[200px] justify-between h-10 border border-gray-300 "
+          className="w-[200px] justify-between h-10 border border-gray-300"
         >
           {valueSelect
-            ? frameworks.find((framework) => framework.id === valueSelect).value
+            ? data.find((item) => item.nome === valueSelect)?.nome // Exibe o nome selecionado
             : "Filtrar por ano"}
           <ChevronsUpDown className="opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">
         <Command>
-          <CommandInput placeholder="Search framework..." />
+          <CommandInput placeholder="Buscar..." />
           <CommandList>
-            <CommandEmpty>No framework found.</CommandEmpty>
-            <CommandGroup>
-              {frameworks.map((framework) => (
-                <div key={framework.value}>
+            {loading ? (
+              <CommandEmpty>Carregando...</CommandEmpty>
+            ) : data.length === 0 ? (
+              <CommandEmpty>Nenhum dado encontrado.</CommandEmpty>
+            ) : (
+              <CommandGroup>
+                {data.map((item) => (
+                  <div key={item.id}>
+                    <CommandItem
+                      data-test={item.nome} // Usa o nome como valor para o teste
+                      key={item.id}
+                      value={item.nome} // Usa o nome como valor
+                      onSelect={(currentValue) => {
+                        const selectedValue = currentValue === value ? "" : currentValue;
+                        setOpen(false);
+                        setValue(selectedValue);
 
-                  <CommandItem
-                    data-test={framework.value}
-                    key={framework.value}
-                    value={framework.value}
-                    onSelect={(currentValue) => {
-                      const selectedValue = currentValue == value ? "" : currentValue
-                      setOpen(false)
-                      setValue(selectedValue)
+                        const selectedItem = data.find(
+                          (item) => item.nome === selectedValue // Encontra o item selecionado pelo nome
+                        );
 
-                      const selectedFramework = frameworks.find(
-                        (framework) => framework.value == selectedValue
-                      )
-
-                      if (onSelect && selectedFramework) {
-                        onSelect(selectedFramework.id) // Passa o `id` correspondente
-                      }
-                    }}
-                  >
-                    {framework.label}
-                    <Check
-                      className={cn(
-                        "ml-auto",
-                        value === framework.value ? "opacity-100" : "opacity-0"
-                      )}
-                    />
-                  </CommandItem>
-                </div>
-              ))}
-            </CommandGroup>
+                        if (onSelect && selectedItem) {
+                          onSelect(selectedItem.nome); // Passa o nome selecionado
+                        }
+                      }}
+                    >
+                      {item.nome} {/* Exibe o nome */}
+                      <Check
+                        className={cn(
+                          "ml-auto",
+                          value === item.nome ? "opacity-100" : "opacity-0" // Marca o item selecionado
+                        )}
+                      />
+                    </CommandItem>
+                  </div>
+                ))}
+              </CommandGroup>
+            )}
           </CommandList>
         </Command>
       </PopoverContent>
     </Popover>
-  )
+  );
 }

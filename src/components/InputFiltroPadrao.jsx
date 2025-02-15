@@ -38,7 +38,8 @@ export function ComboboxDemo({ onSelect, valueSelect }) {
         );
 
         if (!response.isError && response.data) {
-          setData(response.data); // Atualiza o estado com os dados da API
+          // Adiciona as opções "Projetos" e "Todos" aos dados da API
+          setData([...response.data, { id: "projetos", nome: "Projetos" }, { id: "todos", nome: "Todos" }]);
         } else {
           console.error("Erro ao buscar dados:", response.error);
         }
@@ -63,7 +64,7 @@ export function ComboboxDemo({ onSelect, valueSelect }) {
           className="w-[200px] justify-between h-10 border border-gray-300"
         >
           {valueSelect
-            ? data.find((item) => item.nome === valueSelect)?.nome // Exibe o nome selecionado
+            ? data.find((item) => item.id === valueSelect)?.nome // Exibe o nome do item selecionado
             : "Filtrar por ano"}
           <ChevronsUpDown className="opacity-50" />
         </Button>
@@ -84,17 +85,12 @@ export function ComboboxDemo({ onSelect, valueSelect }) {
                       data-test={item.nome} // Usa o nome como valor para o teste
                       key={item.id}
                       value={item.nome} // Usa o nome como valor
-                      onSelect={(currentValue) => {
-                        const selectedValue = currentValue === value ? "" : currentValue;
+                      onSelect={() => {
                         setOpen(false);
-                        setValue(selectedValue);
+                        setValue(item.id); // Define o ID como valor selecionado
 
-                        const selectedItem = data.find(
-                          (item) => item.nome === selectedValue // Encontra o item selecionado pelo nome
-                        );
-
-                        if (onSelect && selectedItem) {
-                          onSelect(selectedItem.nome); // Passa o nome selecionado
+                        if (onSelect) {
+                          onSelect(item.id); // Passa o ID selecionado
                         }
                       }}
                     >
@@ -102,7 +98,7 @@ export function ComboboxDemo({ onSelect, valueSelect }) {
                       <Check
                         className={cn(
                           "ml-auto",
-                          value === item.nome ? "opacity-100" : "opacity-0" // Marca o item selecionado
+                          value === item.id ? "opacity-100" : "opacity-0" // Marca o item selecionado pelo ID
                         )}
                       />
                     </CommandItem>

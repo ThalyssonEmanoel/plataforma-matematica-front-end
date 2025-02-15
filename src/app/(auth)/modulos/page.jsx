@@ -9,15 +9,15 @@ import Submit from "@/components/Submit";
 import { useRouter } from "next/navigation";
 import Footer from "@/components/Footer";
 import VerificarPermissao from "@/components/VerificarPermissao";
-import { useState } from "react"; // Importe o useState
+import { useState } from "react";
 
 // Colocar esse env la no fetchApi
 let route = process.env.NEXT_PUBLIC_API_URL;
 
 export default function Modulos() {
-    const [selectedTurma, setSelectedTurma] = useState(""); // Estado para armazenar a turma selecionada
+    const [selectedFiltro, setSelectedFiltro] = useState(""); // Estado para armazenar o filtro selecionado
     const { isLoading, error, data } = useQuery({
-        queryKey: ["getModulos", selectedTurma], // Adicione selectedTurma como dependência da query
+        queryKey: ["getModulos", selectedFiltro], // Adicione selectedFiltro como dependência da query
         queryFn: async () => {
             const response = await fetchApi(
                 process.env.NEXT_PUBLIC_API_URL + "modulo",
@@ -29,10 +29,15 @@ export default function Modulos() {
             if (response.isError) {
                 throw response.error;
             } else {
-                // Filtra os módulos com base na turma selecionada
-                const filteredData = selectedTurma
-                    ? response.data.filter((modulo) => modulo.turma === selectedTurma)
-                    : response.data;
+                // Filtra os módulos com base no filtro selecionado
+                let filteredData = response.data;
+                if (selectedFiltro === "projetos") {
+                    filteredData = response.data.filter((modulo) => modulo.tipo === "projeto");
+                } else if (selectedFiltro === "todos") {
+                    filteredData = response.data; // Mostra todos os módulos
+                } else if (selectedFiltro) {
+                    filteredData = response.data.filter((modulo) => modulo.turma_id === selectedFiltro);
+                }
                 return { ...response, data: filteredData };
             }
         },
@@ -61,10 +66,10 @@ export default function Modulos() {
                     <div className="flex gap-4 items-center mb-6 justify-between">
                         <div className="flex items-center gap-4">
                             <ComboboxDemo
-                                onSelect={(selectedNome) => {
-                                    setSelectedTurma(selectedNome); // Atualiza a turma selecionada
+                                onSelect={(selectedId) => {
+                                    setSelectedFiltro(selectedId); // Atualiza o filtro selecionado
                                 }}
-                                valueSelect={selectedTurma} // Passa o valor selecionado
+                                valueSelect={selectedFiltro} // Passa o valor selecionado
                             />
                             <InputBusca />
                             <Submit texto={"Buscar"} largura="12rem"></Submit>
@@ -97,6 +102,7 @@ export default function Modulos() {
                                 descricao={modulo.descricao}
                                 image={modulo.image}
                                 id={modulo.id}
+                                dataTest={`modulo-${modulo.id}`} // Adiciona um data-test para cada card
                             />
                         ))}
                     </div>

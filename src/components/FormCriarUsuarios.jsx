@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import Submit from "./Submit";
 import {
   Form,
@@ -17,46 +17,52 @@ import { Input } from "@/components/ui/input";
 import { fetchApi } from "@/utils/fetchApi";
 import { usuarioCreateSchema } from "../schemas/usuarioSchema";
 import ModalBase from "./modalBase";
-import { useQueryClient } from "@tanstack/react-query";
 import { Select, SelectTrigger, SelectContent, SelectGroup, SelectItem, SelectValue } from "@/components/ui/select";
+import { toast } from "@/hooks/use-toast";
 
-export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
-  const queryClient = useQueryClient();
-  const [dadosForm, setDadosForm] = useState(null);
-
-  const { } = useQuery({
-    queryKey: ["userPost", dadosForm],
-    queryFn: async () => {
-      const response = await fetchApi(
-        process.env.NEXT_PUBLIC_API_URL + "usuario",
-        "POST",
-        dadosForm,
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
-      );
-      if (response.error) {
-        throw response;
-      } else {
-        queryClient.invalidateQueries(["getAulaGerenciar"]);
-        return response;
-      }
-    },
-    enabled: !!dadosForm,
-  });
+export default function FormModalAula({ fecharModal, isOpen }) {
 
   const form = useForm({
     resolver: zodResolver(usuarioCreateSchema),
     defaultValues: {
-      mome: "",
+      nome: "",
       matricula: "",
       senha: "",
       grupo_id: "",
-      active:false
+      active: false
     },
   });
 
-  const onSubmit = (dataForm) => {
-    dataForm["modulo_id"] = modulo_id;
-    setDadosForm(dataForm);
+  const mutation = useMutation({
+    mutationFn: async (data) => {
+      const response = await fetchApi(
+        process.env.NEXT_PUBLIC_API_URL + "usuario",
+        "POST",
+        { ...data, grupo_id: parseInt(data.grupo_id) },
+        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+      );
+      if (response.isError) {
+        console.error("Erro ao criar usuário:", response.message);
+        toast({
+          title: "Erro ao criar usuário.",
+          description: response.message,
+          className: "bg-red-500 text-white text-xl",
+        });
+      } else {
+        console.log("Usuário criado com sucesso:", response);
+        toast({
+          title: "Usuário criado com sucesso.",
+          description: "",
+          className: "bg-green-500 text-white text-xl",
+        });
+        form.reset();
+        return response;
+      }
+    },
+  });
+
+  const onSubmit = (data) => {
+    mutation.mutate(data);
   };
 
   return (
@@ -68,7 +74,7 @@ export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
         >
           <FormField
             control={form.control}
-            name="Nome"
+            name="nome"
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-sm">Nome</FormLabel>

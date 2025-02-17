@@ -1,25 +1,22 @@
 import { z } from "zod";
 
 export const usuarioCreateSchema = z.object({
-  Nome: z.string().min(1, {
+  nome: z.string().min(1, {
     message: "Nome é obrigatório.",
-  }).max(100, {
-    message: "Nome muito grande.",
   }),
   matricula: z.string().min(13, {
     message: "A matrícula deve ter no minímo 13 dígitos.",
-  }).max(18, {
-    message: "matricula muito grande.",
   }),
-  grupo: z
-    .string({
-      required_error: "Você precisa selecionar um grupo."
-    }).nonempty({
-      message: "Você precisa selecionar uma turma.",
-    }),
+  active: z.boolean(),
   senha: z
+  .string()
+  .min(6, {
+    message: "Senha deve ter no minímo 6 dígitos.",
+  }),
+  grupo_id: z
     .string()
-    .min(6, {
-      message: "Senha deve ter no minímo 6 dígitos.",
+    .refine((val) => !isNaN(parseInt(val)), {
+      message: "Você precisa selecionar um grupo.",
     })
+    .transform((val) => parseInt(val)),
 });

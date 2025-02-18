@@ -7,7 +7,6 @@ import { fetchApi } from "@/utils/fetchApi";
 import Header from "@/components/nav-menu";
 import Submit from "@/components/Submit";
 import { useRouter } from "next/navigation";
-import Footer from "@/components/Footer";
 import VerificarPermissao from "@/components/VerificarPermissao";
 import { useState } from "react";
 
@@ -51,7 +50,7 @@ export default function Modulos() {
     if (error) return <span>Ocorreu um erro: {error.message}</span>;
 
     return (
-        <>
+        <div className='min-h-screen'>
             <Header
                 texto={{}}
                 link={{}}
@@ -109,7 +108,6 @@ export default function Modulos() {
                     </div>
                 </div>
             </main>
-            <Footer /> {/* Footer adicionado aqui */}
-        </>
+        </div>
     );
 }

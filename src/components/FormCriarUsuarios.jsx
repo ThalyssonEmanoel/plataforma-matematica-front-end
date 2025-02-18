@@ -19,6 +19,7 @@ import { usuarioCreateSchema } from "../schemas/usuarioSchema";
 import ModalBase from "./modalBase";
 import { Select, SelectTrigger, SelectContent, SelectGroup, SelectItem, SelectValue } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
+import Image from "next/image";
 
 export default function FormModalAula({ fecharModal, isOpen }) {
 
@@ -29,7 +30,7 @@ export default function FormModalAula({ fecharModal, isOpen }) {
       matricula: "",
       senha: "",
       grupo_id: "",
-      active: false
+      active: true
     },
   });
 
@@ -60,6 +61,52 @@ export default function FormModalAula({ fecharModal, isOpen }) {
       }
     },
   });
+
+  const handleCSVUpload = async (event) => {
+    const file = event.target.files[0];
+    if (file && file.type === "text/csv") {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      try {
+        const response = await fetchApi(
+          process.env.NEXT_PUBLIC_API_URL + "/usuario/csv",
+          "POST",
+          formData,
+          process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        );
+
+        if (response.isError) {
+          console.error("Erro ao criar usuários com CSV:", response.message);
+          toast({
+            title: "Erro ao criar usuários com CSV.",
+            description: response.message,
+            className: "bg-red-500 text-white text-xl",
+          });
+        } else {
+          console.log("Usuários criados com sucesso:", response);
+          toast({
+            title: "Usuários criados com sucesso.",
+            description: "",
+            className: "bg-green-500 text-white text-xl",
+          });
+        }
+      } catch (error) {
+        console.error("Erro ao enviar CSV:", error);
+        toast({
+          title: "Erro ao enviar CSV.",
+          description: error.message,
+          className: "bg-red-500 text-white text-xl",
+        });
+      }
+    } else {
+      toast({
+        title: "Formato de arquivo inválido.",
+        description: "Por favor, envie um arquivo CSV.",
+        className: "bg-red-500 text-white text-xl",
+      });
+    }
+  };
 
   const onSubmit = (data) => {
     mutation.mutate(data);
@@ -168,10 +215,15 @@ export default function FormModalAula({ fecharModal, isOpen }) {
 
           <Submit
             dataTest="CriarUsuario"
-            className=""
             texto="Criar Usuário"
             largura="12rem"
           />
+
+          <label className="pt-4 flex items-center border-t-2 border-gray-400 cursor-pointer">
+            <p className="p-2 hover:underline text-[15px]">Inserir alunos com CSV</p>
+            <Image src="/editar-arquivo.png" alt="adicionar alunos" width={30} height={30} />
+            <input type="file" accept=".csv" onChange={handleCSVUpload} className="hidden" />
+          </label>
         </form>
       </Form>
     </ModalBase>

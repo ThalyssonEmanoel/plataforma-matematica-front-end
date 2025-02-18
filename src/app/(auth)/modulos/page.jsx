@@ -89,6 +89,7 @@ export default function Modulos() {
                                     texto={"Gerenciar modulo"}
                                     dataTest={"gerenciarModulo"}
                                     largura="9rem"
+                                    onClick={() => { router.push("/modulos/gerenciar") }}
                                 />
                             </VerificarPermissao>
                         </div>

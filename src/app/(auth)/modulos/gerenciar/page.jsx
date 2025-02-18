@@ -52,6 +52,7 @@ export default function Modulos() {
 
   return (
     <>
+     <div className='min-h-screen'>
       <Header
         texto={{ nome1: "Gerenciar modulo" }}
         link={{ n1: "/modulos/gerenciar" }}
@@ -76,6 +77,7 @@ export default function Modulos() {
           />
         </div>
       </main>
+      </div>
     </>
   );
 }

@@ -38,6 +38,7 @@ export default function Modulos() {
                 } else if (selectedFiltro) {
                     filteredData = response.data.filter((modulo) => modulo.turma_id === selectedFiltro);
                 }
+                
                 return { ...response, data: filteredData };
             }
         },

@@ -39,7 +39,22 @@ export function ComboboxDemo({ onSelect, valueSelect }) {
 
         if (!response.isError && response.data) {
           // Adiciona as opções "Projetos" e "Todos" aos dados da API
-          setData([...response.data, { id: "projetos", nome: "Projetos" }, { id: "todos", nome: "Todos" }]);
+          const turmas = response.data;
+          const opcoesExtras = [
+            { id: "todos", nome: "Todos" },
+            { id: "projetos", nome: "Projetos" },
+          ];
+
+          // Combina os dados da API com as opções extras
+          const dadosCompletos = [...opcoesExtras, ...turmas];
+
+          // Ordena os dados na ordem desejada
+          const ordemDesejada = ["Todos", "1º Ano", "2º Ano", "3º Ano", "Graduação", "Projetos"];
+          const dadosOrdenados = dadosCompletos.sort((a, b) => {
+            return ordemDesejada.indexOf(a.nome) - ordemDesejada.indexOf(b.nome);
+          });
+
+          setData(dadosOrdenados);
         } else {
           console.error("Erro ao buscar dados:", response.error);
         }

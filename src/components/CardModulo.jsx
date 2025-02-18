@@ -8,11 +8,11 @@ const CardModulo = ({ titulo, descricao, image, id = null, dataTest = null }) =>
         <button
             data-test={dataTest}
             onClick={() => { router.push(`/aula?modulo_id=${id}`) }}
-            className="w-full"
+            className="w-[400px] h-[300px]"
         >
-            <div className="bg-white shadow-md rounded-lg overflow-hidden" style={{ minWidth: '400px', maxWidth: '400px', minHeight: '410px', maxHeight: '410px' }}>
+            <div className="bg-white shadow-md rounded-lg overflow-hidden w-full h-full flex flex-col">
                 {/* Imagem */}
-                <div className="h-60 bg-gray-200">
+                <div className="h-48 bg-gray-200 flex-shrink-0">
                     <img
                         src={image}
                         alt="Imagem do módulo"
@@ -21,15 +21,13 @@ const CardModulo = ({ titulo, descricao, image, id = null, dataTest = null }) =>
                 </div>
 
                 {/* Conteúdo */}
-                <div className="p-6 bg-[#383838] h-96 overflow-hidden">
-                    <div className="pt-2 flex items-center justify-center text-center flex-col">
-                        <h3 className="font-bold text-lg mb-2 text-white break-words" style={{ wordBreak: 'break-word', overflowWrap: 'break-word' }}>
-                            {titulo || ""}
-                        </h3>
-                        <p className="text-white text-sm break-words" style={{ wordBreak: 'break-word', overflowWrap: 'break-word', maxHeight: 'calc(100% - 2rem)', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                            {descricao || ""}
-                        </p>
-                    </div>
+                <div className="p-3 bg-[#383838] flex flex-col flex-grow">
+                    <h3 className="font-bold text-lg text-white text-left line-clamp-1">
+                        {titulo || ""}
+                    </h3>
+                    <p className="text-white text-sm mt-4 line-clamp-3 overflow-hidden text-ellipsis">
+                        {descricao || ""}
+                    </p>
                 </div>
             </div>
         </button>

@@ -14,8 +14,8 @@ export default function LayoutEventos({ children }) {
             {children}
             <Toaster />
           </>
-        <Footer /> {/* Footer adicionado aqui */}
 
+          <Footer /> {/* Footer adicionado aqui */}
         </body>
       </ReactQueryProvider>
     </html>

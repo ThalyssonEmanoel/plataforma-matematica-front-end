@@ -100,6 +100,7 @@ export default function Aula() {
 
   return (
     <>
+     <div className='min-h-screen'>
       <Header
         texto={{
           nome1: "Conteúdo"
@@ -141,6 +142,7 @@ export default function Aula() {
           feitas={data.data.feitas}>
         </ModalLateralAulas>
       </main>
+      </div>
     </>
   )
 }

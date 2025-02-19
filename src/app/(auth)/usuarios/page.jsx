@@ -1,6 +1,6 @@
 'use client'
 
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi";
 import Header from "@/components/nav-menu";
 import { Input } from "@/components/ui/input";
@@ -25,12 +25,18 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination"
 import { useState } from "react";
+import { Edit, Trash } from "lucide-react"; // Ícones de editar e excluir
+import ConfirmModal from "@/components/ConfirmModal"; // Modal de confirmação
+import { useToast } from "@/hooks/use-toast"; // Para exibir notificações
 
 export default function Example() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
   const { isLoading, error, data } = useQuery({
     queryKey: ['repoData'],
     queryFn: async () => {
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'usuario')
+      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + 'usuario');
 
       if (response.isError) {
         throw response;
@@ -38,7 +44,7 @@ export default function Example() {
         return response;
       }
     },
-  })
+  });
 
   const form = useForm({
     defaultValues: {
@@ -72,6 +78,60 @@ export default function Example() {
 
   const totalPages = Math.ceil((filteredData?.length || 0) / usersPerPage);
 
+  // Estado para o modal de confirmação de exclusão
+  const [showModal, setShowModal] = useState(false);
+  const [selectedUsuario, setSelectedUsuario] = useState(null);
+
+  // Função para abrir o modal de exclusão
+  const handleDeleteClick = (usuario) => {
+    setSelectedUsuario(usuario);
+    setShowModal(true);
+  };
+
+  // Função para confirmar a exclusão
+  const handleConfirmDelete = async () => {
+    if (selectedUsuario) {
+      try {
+        const response = await fetchApi(
+          `${process.env.NEXT_PUBLIC_API_URL}usuario/${selectedUsuario.id}`,
+          "DELETE",
+          {},
+          process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        );
+  
+        if (!response.error) {
+          queryClient.invalidateQueries(["repoData"]); // Atualiza a lista de usuários
+          toast({
+            title: "Usuário excluído com sucesso.",
+            description: "",
+            className: "bg-green-500 text-white text-xl",
+          });
+        } else {
+          toast({
+            title: "Erro ao tentar excluir o usuário.",
+            description: response.error.message || "Erro desconhecido.",
+            className: "bg-red-500 text-white text-xl",
+          });
+        }
+      } catch (error) {
+        console.error("Erro ao excluir o usuário:", error);
+        toast({
+          title: "Erro ao tentar excluir o usuário.",
+          description: error.message || "Erro desconhecido.",
+          className: "bg-red-500 text-white text-xl",
+        });
+      }
+    }
+    setShowModal(false);
+    setSelectedUsuario(null);
+  };
+
+  // Função para editar usuário (abrir modal ou redirecionar)
+  const handleEdit = (usuarioId) => {
+    console.log("Editar usuário com ID:", usuarioId);
+    // Adicione a lógica de edição aqui (abrir modal ou redirecionar para página de edição)
+  };
+
   if (isLoading) {
     return (
       <main className="flex items-center justify-center h-screen">
@@ -85,10 +145,8 @@ export default function Example() {
   return (
     <div className="flex flex-col gap-4">
       <Header
-        texto={{
-        }}
-        link={{
-        }}
+        texto={{}}
+        link={{}}
         mainPage="usuarios"
       />
       <div className="flex justify-center flex-col items-center pt-10">
@@ -176,32 +234,48 @@ export default function Example() {
             </Button>
             <Button 
               type="submit" 
-              className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 ml-[220px] 
-              " 
+              className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 ml-[220px]" 
             >
               Cadastrar Usuario
             </Button>
           </div> 
         </Form>
         <div className="w-[1550px] mt-12">
-          <Table className="text-xl">
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-[800px]">Nome</TableHead>
-                <TableHead className="w-[800px]">Matrícula</TableHead>
-                <TableHead className="ml-[6000px]">Status</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {paginatedData && paginatedData.map((usuario) => (
-                <TableRow key={usuario.id}>
-                  <TableCell className="font-medium">{usuario.nome}</TableCell>
-                  <TableCell>{usuario.matricula}</TableCell>
-                  <TableCell>{usuario.active ? 'Ativo' : 'Inativo'}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+        <Table className="text-xl">
+  <TableHeader>
+    <TableRow>
+      <TableHead className="w-[800px]">Nome</TableHead>
+      <TableHead className="w-[800px]">Matrícula</TableHead>
+      <TableHead className="w-[200px]">Status</TableHead>
+      <TableHead className="w-[100px]">Ações</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    {paginatedData && paginatedData.map((usuario) => (
+      <TableRow key={usuario.id}>
+        <TableCell className="font-medium">{usuario.nome}</TableCell>
+        <TableCell>{usuario.matricula}</TableCell>
+        <TableCell>{usuario.active ? 'Ativo' : 'Inativo'}</TableCell>
+        <TableCell className="flex gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => handleEdit(usuario.id)} // Função de editar
+          >
+            <Edit className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => handleDeleteClick(usuario)} // Função de excluir
+          >
+            <Trash className="h-4 w-4" />
+          </Button>
+        </TableCell>
+      </TableRow>
+    ))}
+  </TableBody>
+</Table>
           <div className="pt-6 pb-16">
             <Pagination >
               <PaginationContent>
@@ -233,6 +307,16 @@ export default function Example() {
           </div>
         </div>
       </div>
+
+      {/* Modal de confirmação de exclusão */}
+      {showModal && (
+        <ConfirmModal
+          title="Confirmar Exclusão"
+          message={`Tem certeza de que deseja excluir o usuário "${selectedUsuario?.nome}"?`}
+          onCancel={() => setShowModal(false)}
+          onConfirm={handleConfirmDelete}
+        />
+      )}
     </div>
   );
 }

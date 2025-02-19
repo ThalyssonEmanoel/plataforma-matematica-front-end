@@ -13,6 +13,7 @@ import ModalLateralAulas from "@/components/ModalLateralAulas";
 import InfoModal from "@/components/InfoModal";
 import ModalAulaCarregando from "@/components/ModalAulaCarregando";
 import DescricaoAula from "@/components/DescricaoAula";
+import Footer from "@/components/Footer";
 
 
 export default function Aula() {
@@ -143,6 +144,7 @@ export default function Aula() {
         </ModalLateralAulas>
       </main>
       </div>
+      <Footer /> {/* Footer adicionado aqui */}
     </>
   )
 }

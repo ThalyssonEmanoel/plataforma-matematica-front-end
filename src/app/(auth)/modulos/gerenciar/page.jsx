@@ -8,6 +8,7 @@ import { ComboboxDemoModulos } from "@/components/InputFiltroPadraoModulo";
 import { useState } from "react";
 import ModuloCard from "@/components/ModuloCard";
 import ListAulas from "@/components/ListAulas";
+import Footer from "@/components/Footer";
 
 export default function Modulos() {
 
@@ -78,6 +79,7 @@ export default function Modulos() {
         </div>
       </main>
       </div>
+      <Footer /> {/* Footer adicionado aqui */}
     </>
   );
 }

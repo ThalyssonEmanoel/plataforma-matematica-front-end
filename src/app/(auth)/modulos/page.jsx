@@ -135,18 +135,25 @@ export default function Modulos() {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-14">
-                        {modulosFiltrados?.map((modulo) => (
-                            <CardModulo
-                                key={modulo.id}
-                                titulo={modulo.titulo}
-                                descricao={modulo.descricao}
-                                image={modulo.image}
-                                id={modulo.id}
-                                dataTest={`modulo-${modulo.id}`} // Adiciona um data-test para cada card
-                            />
-                        ))}
-                    </div>
+                    {/* Exibe a mensagem "Ops, sem conteúdo por aqui" se não houver módulos filtrados */}
+                    {modulosFiltrados?.length === 0 ? (
+                        <div className="flex items-center justify-center h-64">
+                            <p className="text-2xl text-gray-500">Ops, sem conteúdo por aqui.</p>
+                        </div>
+                    ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-14">
+                            {modulosFiltrados?.map((modulo) => (
+                                <CardModulo
+                                    key={modulo.id}
+                                    titulo={modulo.titulo}
+                                    descricao={modulo.descricao}
+                                    image={modulo.image}
+                                    id={modulo.id}
+                                    dataTest={`modulo-${modulo.id}`} // Adiciona um data-test para cada card
+                                />
+                            ))}
+                        </div>
+                    )}
                 </div>
             </main>
             <Footer /> {/* Footer adicionado aqui */}

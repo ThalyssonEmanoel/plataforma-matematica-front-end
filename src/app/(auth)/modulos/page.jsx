@@ -18,6 +18,8 @@ let route = process.env.NEXT_PUBLIC_API_URL;
 
 export default function Modulos() {
     const [selectedFiltro, setSelectedFiltro] = useState(""); // Estado para armazenar o filtro selecionado
+    const [busca, setBusca] = useState(""); // Estado para armazenar o valor da busca
+
     const { isLoading, error, data } = useQuery({
         queryKey: ["getModulos", selectedFiltro], // Adicione selectedFiltro como dependência da query
         queryFn: async () => {
@@ -40,7 +42,7 @@ export default function Modulos() {
                 } else if (selectedFiltro) {
                     filteredData = response.data.filter((modulo) => modulo.turma_id === selectedFiltro);
                 }
-                
+
                 return { ...response, data: filteredData };
             }
         },
@@ -74,6 +76,17 @@ export default function Modulos() {
         );
     }
 
+    // Filtra os módulos com base no valor da busca e no filtro selecionado
+    const modulosFiltrados = data?.data?.filter((modulo) => {
+        // Aplica o filtro de busca (por título)
+        const correspondeBusca = modulo.titulo.toLowerCase().includes(busca.toLowerCase());
+        // Aplica o filtro selecionado (por tipo/turma)
+        const correspondeFiltro = selectedFiltro === "todos" || 
+                                 (selectedFiltro === "projetos" && modulo.tipo === "projeto") || 
+                                 (selectedFiltro && modulo.turma_id === selectedFiltro);
+        return correspondeBusca && correspondeFiltro;
+    });
+
     return (
         <div className='min-h-screen flex flex-col'>
             <Header
@@ -95,7 +108,10 @@ export default function Modulos() {
                                 }}
                                 valueSelect={selectedFiltro} // Passa o valor selecionado
                             />
-                            <InputBusca />
+                            <InputBusca
+                                value={busca} // Passa o valor da busca
+                                onChange={(e) => setBusca(e.target.value)} // Atualiza o valor da busca
+                            />
                             <Submit texto={"Buscar"} largura="12rem"></Submit>
                         </div>
 
@@ -120,7 +136,7 @@ export default function Modulos() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-14">
-                        {data?.data?.map((modulo) => (
+                        {modulosFiltrados?.map((modulo) => (
                             <CardModulo
                                 key={modulo.id}
                                 titulo={modulo.titulo}

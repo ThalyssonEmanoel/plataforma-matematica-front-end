@@ -14,7 +14,6 @@ export default function LayoutEventos({ children }) {
             {children}
             <Toaster />
           </>
-
         </body>
       </ReactQueryProvider>
     </html>

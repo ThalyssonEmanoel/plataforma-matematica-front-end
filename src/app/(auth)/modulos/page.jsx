@@ -51,14 +51,13 @@ export default function Modulos() {
     if (error) return <span>Ocorreu um erro: {error.message}</span>;
 
     return (
-        <div className='min-h-screen'>
+        <div className='min-h-screen flex flex-col'>
             <Header
                 texto={{}}
                 link={{}}
                 mainPage="modulos"
             />
-            <main className="flex flex-col gap-6 p-4 items-center">
-
+            <main className="flex-grow flex flex-col gap-6 p-4 items-center">
                 <h1 className="text-4xl font-semibold pb-3 pt-3">Módulos</h1>
 
                 {/* Header */}

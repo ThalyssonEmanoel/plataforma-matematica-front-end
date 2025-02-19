@@ -41,9 +41,8 @@ export default function Example() {
       if (response.isError) {
         throw response;
       } else {
-        // Filtra apenas usuários ativos
-        const usuariosAtivos = response.data.filter(usuario => usuario.active);
-        return { ...response, data: usuariosAtivos };
+        // Retorna todos os usuários (ativos e inativos)
+        return { ...response, data: response.data };
       }
     },
   });

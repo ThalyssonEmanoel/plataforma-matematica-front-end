@@ -7,21 +7,39 @@ import { fetchApi } from "@/utils/fetchApi";
 import Header from "@/components/nav-menu";
 import Submit from "@/components/Submit";
 import { useRouter } from "next/navigation";
+import VerificarPermissao from "@/components/VerificarPermissao";
+import { useState } from "react";
 import Footer from "@/components/Footer";
 
 // Colocar esse env la no fetchApi
 let route = process.env.NEXT_PUBLIC_API_URL;
 
 export default function Modulos() {
+    const [selectedFiltro, setSelectedFiltro] = useState(""); // Estado para armazenar o filtro selecionado
     const { isLoading, error, data } = useQuery({
-        queryKey: ["getModulos"],
+        queryKey: ["getModulos", selectedFiltro], // Adicione selectedFiltro como dependência da query
         queryFn: async () => {
-            const response = await fetchApi(route + "modulo");
+            const response = await fetchApi(
+                process.env.NEXT_PUBLIC_API_URL + "modulo",
+                "GET",
+                {},
+                process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+            );
 
             if (response.isError) {
                 throw response.error;
             } else {
-                return response;
+                // Filtra os módulos com base no filtro selecionado
+                let filteredData = response.data;
+                if (selectedFiltro === "projetos") {
+                    filteredData = response.data.filter((modulo) => modulo.tipo === "projeto");
+                } else if (selectedFiltro === "todos") {
+                    filteredData = response.data; // Mostra todos os módulos
+                } else if (selectedFiltro) {
+                    filteredData = response.data.filter((modulo) => modulo.turma_id === selectedFiltro);
+                }
+                
+                return { ...response, data: filteredData };
             }
         },
         enabled: route ? true : false,
@@ -33,42 +51,67 @@ export default function Modulos() {
     if (error) return <span>Ocorreu um erro: {error.message}</span>;
 
     return (
-        <>
+        <div className='min-h-screen'>
             <Header
-                texto={{ nome1: "Módulos", nome2: "Usuários" }}
-                link={{ n1: "/modulos", n2: "/usuarios" }}
-                mainPage="nome1"
+                texto={{}}
+                link={{}}
+                mainPage="modulos"
             />
-        <main className="flex flex-col gap-6 p-4 items-center">
+            <main className="flex flex-col gap-6 p-4 items-center">
 
-            <h1 className="text-4xl font-semibold pb-3 pt-3">Módulos</h1>
-            {/* Header */}
-            <div className="w-full max-w-7xl">
-                {/* Input de busca e filtro */}
-                <div className="flex gap-4 items-center mb-6 justify-between">
-                    <div className="flex items-center gap-4">
-                    <ComboboxDemo/>
-                    <InputBusca />
-                    <Submit texto={"Buscar"} largura="12rem"></Submit>
+                <h1 className="text-4xl font-semibold pb-3 pt-3">Módulos</h1>
 
+                {/* Header */}
+                <div className="w-full max-w-7xl">
+                    {/* Input de busca e filtro */}
+                    <div className="flex gap-4 items-center mb-6 justify-between">
+                        <div className="flex items-center gap-4">
+                            <ComboboxDemo
+                                onSelect={(selectedId) => {
+                                    setSelectedFiltro(selectedId); // Atualiza o filtro selecionado
+                                }}
+                                valueSelect={selectedFiltro} // Passa o valor selecionado
+                            />
+                            <InputBusca />
+                            <Submit texto={"Buscar"} largura="12rem"></Submit>
+                        </div>
+
+                        <div className="flex gap-4">
+                            <VerificarPermissao rota="modulo" verbo="post">
+                                <Submit
+                                    texto={"Criar modulo"}
+                                    dataTest={"criarModulo"}
+                                    largura="7rem"
+                                    onClick={() => { router.push("/modulos/cadastrar") }}
+                                />
+                            </VerificarPermissao>
+                            <VerificarPermissao rota="modulo" verbo="put">
+                                <Submit
+                                    texto={"Gerenciar modulo"}
+                                    dataTest={"gerenciarModulo"}
+                                    largura="9rem"
+                                    onClick={() => { router.push("/modulos/gerenciar") }}
+                                />
+                            </VerificarPermissao>
+                        </div>
                     </div>
 
-                    <div className="flex gap-4">
-                        <Submit texto={"Criar modulo"} largura="7rem" onClick={() => {router.push("/modulos/cadastrar")}}></Submit>
-                        <Submit texto={"Gerenciar modulo"} largura="9rem"></Submit>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-14">
+                        {data?.data?.map((modulo) => (
+                            <CardModulo
+                                key={modulo.id}
+                                titulo={modulo.titulo}
+                                descricao={modulo.descricao}
+                                image={modulo.image}
+                                id={modulo.id}
+                                dataTest={`modulo-${modulo.id}`} // Adiciona um data-test para cada card
+                            />
+                        ))}
                     </div>
-                    
                 </div>
+            </main>
+            <Footer /> {/* Footer adicionado aqui */}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-14">
-                    {data?.data?.map((modulo) => (
-                        <CardModulo key={modulo.id} titulo={modulo.titulo} descricao={modulo.descricao} image={modulo.image} id={modulo.id}/>
-                    ))}
-                </div>
-
-            </div>
-        </main>
-        <Footer /> {/* Footer adicionado aqui */}
-        </>
+        </div>
     );
 }

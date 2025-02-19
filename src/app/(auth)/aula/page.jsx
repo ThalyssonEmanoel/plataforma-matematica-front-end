@@ -13,6 +13,7 @@ import ModalLateralAulas from "@/components/ModalLateralAulas";
 import InfoModal from "@/components/InfoModal";
 import ModalAulaCarregando from "@/components/ModalAulaCarregando";
 import DescricaoAula from "@/components/DescricaoAula";
+import Footer from "@/components/Footer";
 
 
 export default function Aula() {
@@ -100,6 +101,7 @@ export default function Aula() {
 
   return (
     <>
+     <div className='min-h-screen'>
       <Header
         texto={{
           nome1: "Conteúdo"
@@ -141,6 +143,8 @@ export default function Aula() {
           feitas={data.data.feitas}>
         </ModalLateralAulas>
       </main>
+      </div>
+      <Footer /> {/* Footer adicionado aqui */}
     </>
   )
 }

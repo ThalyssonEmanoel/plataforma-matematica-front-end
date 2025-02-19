@@ -8,6 +8,7 @@ import { ComboboxDemoModulos } from "@/components/InputFiltroPadraoModulo";
 import { useState } from "react";
 import ModuloCard from "@/components/ModuloCard";
 import ListAulas from "@/components/ListAulas";
+import Footer from "@/components/Footer";
 
 export default function Modulos() {
 
@@ -52,6 +53,7 @@ export default function Modulos() {
 
   return (
     <>
+     <div className='min-h-screen'>
       <Header
         texto={{ nome1: "Gerenciar modulo" }}
         link={{ n1: "/modulos/gerenciar" }}
@@ -76,6 +78,8 @@ export default function Modulos() {
           />
         </div>
       </main>
+      </div>
+      <Footer /> {/* Footer adicionado aqui */}
     </>
   );
 }

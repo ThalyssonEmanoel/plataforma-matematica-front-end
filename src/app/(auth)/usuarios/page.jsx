@@ -1,4 +1,3 @@
-
 'use client'
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -83,6 +82,10 @@ export default function Example() {
   const [showModal, setShowModal] = useState(false);
   const [selectedUsuario, setSelectedUsuario] = useState(null);
 
+  // Estado para o modal de edição
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [selectedEditUsuario, setSelectedEditUsuario] = useState(null);
+
   // Função para abrir o modal de exclusão
   const handleDeleteClick = (usuario) => {
     setSelectedUsuario(usuario);
@@ -99,7 +102,7 @@ export default function Example() {
           {},
           process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
         );
-  
+
         if (!response.error) {
           queryClient.invalidateQueries(["repoData"]); // Atualiza a lista de usuários
           toast({
@@ -127,10 +130,54 @@ export default function Example() {
     setSelectedUsuario(null);
   };
 
-  // Função para editar usuário (abrir modal ou redirecionar)
+  // Função para abrir o modal de edição
   const handleEdit = (usuarioId) => {
-    console.log("Editar usuário com ID:", usuarioId);
-    // Adicione a lógica de edição aqui (abrir modal ou redirecionar para página de edição)
+    const usuario = data?.data?.find((u) => u.id === usuarioId);
+    if (usuario) {
+      setSelectedEditUsuario(usuario);
+      setIsEditModalOpen(true);
+    }
+  };
+
+  // Função para fechar o modal de edição
+  const handleCloseEditModal = () => {
+    setIsEditModalOpen(false);
+    setSelectedEditUsuario(null);
+  };
+
+  // Função para salvar as alterações
+  const handleSaveEdit = async (updatedUsuario) => {
+    try {
+      const response = await fetchApi(
+        `${process.env.NEXT_PUBLIC_API_URL}usuario/${updatedUsuario.id}`,
+        "PUT",
+        updatedUsuario,
+        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+      );
+
+      if (!response.error) {
+        queryClient.invalidateQueries(["repoData"]); // Atualiza a lista de usuários
+        toast({
+          title: "Usuário atualizado com sucesso.",
+          description: "",
+          className: "bg-green-500 text-white text-xl",
+        });
+        handleCloseEditModal();
+      } else {
+        toast({
+          title: "Erro ao tentar atualizar o usuário.",
+          description: response.error.message || "Erro desconhecido.",
+          className: "bg-red-500 text-white text-xl",
+        });
+      }
+    } catch (error) {
+      console.error("Erro ao atualizar o usuário:", error);
+      toast({
+        title: "Erro ao tentar atualizar o usuário.",
+        description: error.message || "Erro desconhecido.",
+        className: "bg-red-500 text-white text-xl",
+      });
+    }
   };
 
   if (isLoading) {
@@ -242,41 +289,41 @@ export default function Example() {
           </div> 
         </Form>
         <div className="w-[1550px] mt-12">
-        <Table className="text-xl">
-  <TableHeader>
-    <TableRow>
-      <TableHead className="w-[800px]">Nome</TableHead>
-      <TableHead className="w-[800px]">Matrícula</TableHead>
-      <TableHead className="w-[200px]">Status</TableHead>
-      <TableHead className="w-[100px]">Ações</TableHead>
-    </TableRow>
-  </TableHeader>
-  <TableBody>
-    {paginatedData && paginatedData.map((usuario) => (
-      <TableRow key={usuario.id}>
-        <TableCell className="font-medium">{usuario.nome}</TableCell>
-        <TableCell>{usuario.matricula}</TableCell>
-        <TableCell>{usuario.active ? 'Ativo' : 'Inativo'}</TableCell>
-        <TableCell className="flex gap-2">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => handleEdit(usuario.id)} // Função de editar
-          >
-            <Edit className="h-4 w-4" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => handleDeleteClick(usuario)} // Função de excluir
-          >
-            <Trash className="h-4 w-4" />
-          </Button>
-        </TableCell>
-      </TableRow>
-    ))}
-  </TableBody>
-</Table>
+          <Table className="text-xl">
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-[800px]">Nome</TableHead>
+                <TableHead className="w-[800px]">Matrícula</TableHead>
+                <TableHead className="w-[200px]">Status</TableHead>
+                <TableHead className="w-[100px]">Ações</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {paginatedData && paginatedData.map((usuario) => (
+                <TableRow key={usuario.id}>
+                  <TableCell className="font-medium">{usuario.nome}</TableCell>
+                  <TableCell>{usuario.matricula}</TableCell>
+                  <TableCell>{usuario.active ? 'Ativo' : 'Inativo'}</TableCell>
+                  <TableCell className="flex gap-2">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleEdit(usuario.id)} // Função de editar
+                    >
+                      <Edit className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleDeleteClick(usuario)} // Função de excluir
+                    >
+                      <Trash className="h-4 w-4" />
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
           <div className="pt-6 pb-16">
             <Pagination >
               <PaginationContent>
@@ -317,6 +364,74 @@ export default function Example() {
           onCancel={() => setShowModal(false)}
           onConfirm={handleConfirmDelete}
         />
+      )}
+
+      {/* Modal de edição */}
+      {isEditModalOpen && selectedEditUsuario && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+          <div className="bg-white p-6 rounded-lg w-96">
+            <h2 className="text-xl font-semibold mb-4">Editar Usuário</h2>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSaveEdit(selectedEditUsuario);
+              }}
+            >
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium">Nome</label>
+                  <input
+                    type="text"
+                    value={selectedEditUsuario.nome}
+                    onChange={(e) =>
+                      setSelectedEditUsuario({
+                        ...selectedEditUsuario,
+                        nome: e.target.value,
+                      })
+                    }
+                    className="w-full p-2 border rounded"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium">Matrícula</label>
+                  <input
+                    type="text"
+                    value={selectedEditUsuario.matricula}
+                    onChange={(e) =>
+                      setSelectedEditUsuario({
+                        ...selectedEditUsuario,
+                        matricula: e.target.value,
+                      })
+                    }
+                    className="w-full p-2 border rounded"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium">Status</label>
+                  <select
+                    value={selectedEditUsuario.active ? "true" : "false"}
+                    onChange={(e) =>
+                      setSelectedEditUsuario({
+                        ...selectedEditUsuario,
+                        active: e.target.value === "true",
+                      })
+                    }
+                    className="w-full p-2 border rounded"
+                  >
+                    <option value="true">Ativo</option>
+                    <option value="false">Inativo</option>
+                  </select>
+                </div>
+              </div>
+              <div className="mt-6 flex justify-end gap-4">
+                <Button type="button" onClick={handleCloseEditModal}>
+                  Cancelar
+                </Button>
+                <Button type="submit">Salvar</Button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
     </div>
   );

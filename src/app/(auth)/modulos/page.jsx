@@ -10,6 +10,8 @@ import Submit from "@/components/Submit";
 import { useRouter } from "next/navigation";
 import VerificarPermissao from "@/components/VerificarPermissao";
 import { useState } from "react";
+import ModalAulaCarregando from "@/components/ModalAulaCarregando"; // Importe o componente de loading
+import ErrorModal from "@/components/ErrorModal"; // Importe o componente de erro, se necessário
 
 // Colocar esse env la no fetchApi
 let route = process.env.NEXT_PUBLIC_API_URL;
@@ -47,8 +49,30 @@ export default function Modulos() {
 
     const router = useRouter();
 
-    if (isLoading) return <span>Carregando...</span>;
-    if (error) return <span>Ocorreu um erro: {error.message}</span>;
+    // Verifica se há erro na resposta da API
+    if (data && data.error) {
+        return (
+            <ErrorModal
+                errorCode={data.code}
+                errorMessage={data.errors[0].message}
+            />
+        );
+    }
+
+    // Exibe o componente de loading enquanto os dados estão sendo carregados
+    if (isLoading) {
+        return <ModalAulaCarregando modal={false} />; // Passar `modal={false}` para não exibir o modal lateral
+    }
+
+    // Exibe uma mensagem de erro caso ocorra um erro na requisição
+    if (error) {
+        return (
+            <ErrorModal
+                errorCode="500"
+                errorMessage={error.message}
+            />
+        );
+    }
 
     return (
         <div className='min-h-screen flex flex-col'>

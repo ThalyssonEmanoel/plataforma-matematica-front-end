@@ -41,7 +41,9 @@ export default function Example() {
       if (response.isError) {
         throw response;
       } else {
-        return response;
+        // Filtra apenas usuários ativos
+        const usuariosAtivos = response.data.filter(usuario => usuario.active);
+        return { ...response, data: usuariosAtivos };
       }
     },
   });
@@ -92,35 +94,37 @@ export default function Example() {
     setShowModal(true);
   };
 
-  // Função para confirmar a exclusão
+  // Função para confirmar a exclusão (desativação)
   const handleConfirmDelete = async () => {
     if (selectedUsuario) {
       try {
+        console.log("ID do usuário a ser desativado:", selectedUsuario.id); // Log do ID
         const response = await fetchApi(
           `${process.env.NEXT_PUBLIC_API_URL}usuario/${selectedUsuario.id}`,
-          "DELETE",
-          {},
+          "PATCH", // Usar PATCH para desativar
+          { active: false }, // Define o usuário como inativo
           process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
         );
 
+        console.log("Resposta da API (desativação):", response); // Log da resposta
         if (!response.error) {
           queryClient.invalidateQueries(["repoData"]); // Atualiza a lista de usuários
           toast({
-            title: "Usuário excluído com sucesso.",
+            title: "Usuário desativado com sucesso.",
             description: "",
             className: "bg-green-500 text-white text-xl",
           });
         } else {
           toast({
-            title: "Erro ao tentar excluir o usuário.",
+            title: "Erro ao tentar desativar o usuário.",
             description: response.error.message || "Erro desconhecido.",
             className: "bg-red-500 text-white text-xl",
           });
         }
       } catch (error) {
-        console.error("Erro ao excluir o usuário:", error);
+        console.error("Erro ao desativar o usuário:", error);
         toast({
-          title: "Erro ao tentar excluir o usuário.",
+          title: "Erro ao tentar desativar o usuário.",
           description: error.message || "Erro desconhecido.",
           className: "bg-red-500 text-white text-xl",
         });
@@ -148,13 +152,15 @@ export default function Example() {
   // Função para salvar as alterações
   const handleSaveEdit = async (updatedUsuario) => {
     try {
+      console.log("Dados enviados para edição:", updatedUsuario); // Log dos dados
       const response = await fetchApi(
         `${process.env.NEXT_PUBLIC_API_URL}usuario/${updatedUsuario.id}`,
-        "PUT",
+        "PATCH", // Usar PATCH para editar
         updatedUsuario,
         process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
       );
 
+      console.log("Resposta da API (edição):", response); // Log da resposta
       if (!response.error) {
         queryClient.invalidateQueries(["repoData"]); // Atualiza a lista de usuários
         toast({
@@ -315,7 +321,7 @@ export default function Example() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      onClick={() => handleDeleteClick(usuario)} // Função de excluir
+                      onClick={() => handleDeleteClick(usuario)} // Função de excluir (desativar)
                     >
                       <Trash className="h-4 w-4" />
                     </Button>
@@ -360,7 +366,7 @@ export default function Example() {
       {showModal && (
         <ConfirmModal
           title="Confirmar Exclusão"
-          message={`Tem certeza de que deseja excluir o usuário "${selectedUsuario?.nome}"?`}
+          message={`Tem certeza de que deseja desativar o usuário "${selectedUsuario?.nome}"?`}
           onCancel={() => setShowModal(false)}
           onConfirm={handleConfirmDelete}
         />

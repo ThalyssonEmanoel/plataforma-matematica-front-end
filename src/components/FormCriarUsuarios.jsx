@@ -18,11 +18,10 @@ import { fetchApi } from "@/utils/fetchApi";
 import { usuarioCreateSchema } from "../schemas/usuarioSchema";
 import ModalBase from "./modalBase";
 import { Select, SelectTrigger, SelectContent, SelectGroup, SelectItem, SelectValue } from "@/components/ui/select";
-import { toast } from "@/hooks/use-toast";
 import Image from "next/image";
+import { showToast } from "@/utils/responseMenssage";
 
 export default function FormModalAula({ fecharModal, isOpen }) {
-
   const form = useForm({
     resolver: zodResolver(usuarioCreateSchema),
     defaultValues: {
@@ -42,20 +41,11 @@ export default function FormModalAula({ fecharModal, isOpen }) {
         { ...data, grupo_id: parseInt(data.grupo_id) },
         process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
       );
+
       if (response.isError) {
-        console.error("Erro ao criar usuário:", response.message);
-        toast({
-          title: "Erro ao criar usuário.",
-          description: response.message,
-          className: "bg-red-500 text-white text-xl",
-        });
+        showToast(400, "usuário", response.message);  
       } else {
-        console.log("Usuário criado com sucesso:", response);
-        toast({
-          title: "Usuário criado com sucesso.",
-          description: "",
-          className: "bg-green-500 text-white text-xl",
-        });
+        showToast(201, "Usuário");  
         form.reset();
         return response;
       }
@@ -66,45 +56,27 @@ export default function FormModalAula({ fecharModal, isOpen }) {
     const file = event.target.files[0];
     if (file && file.type === "text/csv") {
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file-csv", file);
 
       try {
         const response = await fetchApi(
-          process.env.NEXT_PUBLIC_API_URL + "/usuario/csv",
+          process.env.NEXT_PUBLIC_API_URL + "usuario/csv",
           "POST",
           formData,
           process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
         );
 
-        if (response.isError) {
-          console.error("Erro ao criar usuários com CSV:", response.message);
-          toast({
-            title: "Erro ao criar usuários com CSV.",
-            description: response.message,
-            className: "bg-red-500 text-white text-xl",
-          });
-        } else {
-          console.log("Usuários criados com sucesso:", response);
-          toast({
-            title: "Usuários criados com sucesso.",
-            description: "",
-            className: "bg-green-500 text-white text-xl",
-          });
+        if (response.code === 201 || response.code === 200) {
+          console.log("Usuários criados com sucesso:", response.code);
+          showToast(201, "Usuários");
         }
       } catch (error) {
-        console.error("Erro ao enviar CSV:", error);
-        toast({
-          title: "Erro ao enviar CSV.",
-          description: error.message,
-          className: "bg-red-500 text-white text-xl",
-        });
+        if(error.response.status === 500) {
+          showToast(500, "CSV", "Erro interno no servidor ao processar arquivo CSV.");
+        }
       }
     } else {
-      toast({
-        title: "Formato de arquivo inválido.",
-        description: "Por favor, envie um arquivo CSV.",
-        className: "bg-red-500 text-white text-xl",
-      });
+      showToast(400, "arquivo", "Por favor, envie um arquivo CSV válido.");
     }
   };
 

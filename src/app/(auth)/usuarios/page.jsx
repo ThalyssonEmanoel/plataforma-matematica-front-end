@@ -200,7 +200,14 @@ export default function Example() {
             <Button
               type="button"
               className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl
-            hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 ml-[378px]"
+            hover:text-white hover:bg-verde_escuro duration-300 w-[100px] text-black mt-6 ml-[8px]"
+            >
+              Buscar
+            </Button>
+            <Button
+              type="button"
+              className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl
+            hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-6 ml-[235px]"
               onClick={() => setIsModalOpen(true)}
             >
               Cadastrar Usuario
@@ -213,7 +220,7 @@ export default function Example() {
               <TableRow>
                 <TableHead className="w-[500px]">Nome</TableHead>
                 <TableHead>Matrícula</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead className="w-[500px]">Status</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

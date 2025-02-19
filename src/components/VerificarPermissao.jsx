@@ -6,7 +6,7 @@ const VerificarPermissao = ({ rota, verbo, children }) => {
 
     const permissao = permissoes.find((permissao) => permissao.rota === rota);
 
-    console.log(permissao)
+
 
     if (permissao && permissao[verbo]) {
         return <>{children}</>

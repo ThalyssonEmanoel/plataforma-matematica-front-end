@@ -28,6 +28,7 @@ import { useState } from "react";
 import { Edit, Trash } from "lucide-react"; // Ícones de editar e excluir
 import ConfirmModal from "@/components/ConfirmModal"; // Modal de confirmação
 import { useToast } from "@/hooks/use-toast"; // Para exibir notificações
+import ModalBase from "@/components/modalBase";
 
 export default function Example() {
   const queryClient = useQueryClient();
@@ -371,75 +372,74 @@ export default function Example() {
         />
       )}
 
-      {/* Modal de edição */}
-      {isEditModalOpen && selectedEditUsuario && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-          <div className="bg-white p-6 rounded-lg w-96">
-            <h2 className="text-xl font-semibold mb-4">Editar Usuário</h2>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                handleSaveEdit(selectedEditUsuario);
-              }}
-            >
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium">Nome</label>
-                  <input
-                    type="text"
-                    value={selectedEditUsuario.nome}
-                    onChange={(e) =>
-                      setSelectedEditUsuario({
-                        ...selectedEditUsuario,
-                        nome: e.target.value,
-                      })
-                    }
-                    className="w-full p-2 border rounded"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium">Matrícula</label>
-                  <input
-                    type="text"
-                    value={selectedEditUsuario.matricula}
-                    onChange={(e) =>
-                      setSelectedEditUsuario({
-                        ...selectedEditUsuario,
-                        matricula: e.target.value,
-                      })
-                    }
-                    className="w-full p-2 border rounded"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium">Status</label>
-                  <select
-                    value={selectedEditUsuario.active ? "true" : "false"}
-                    onChange={(e) =>
-                      setSelectedEditUsuario({
-                        ...selectedEditUsuario,
-                        active: e.target.value === "true",
-                      })
-                    }
-                    className="w-full p-2 border rounded"
-                  >
-                    <option value="true">Ativo</option>
-                    <option value="false">Inativo</option>
-                  </select>
-                </div>
-              </div>
-              <div className="mt-6 flex justify-end gap-4">
-                <Button type="button" onClick={handleCloseEditModal}>
-                  Cancelar
-                </Button>
-                <Button type="submit">Salvar</Button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      {/* Modal de edição usando ModalBase */}
+      <ModalBase
+  isOpen={isEditModalOpen}
+  onClose={handleCloseEditModal}
+  title="Editar Usuário"
+>
+  <form
+    onSubmit={(e) => {
+      e.preventDefault();
+      handleSaveEdit(selectedEditUsuario);
+    }}
+  >
+    <div className="space-y-4">
+      <div>
+        <label className="block text-sm font-medium text-white">Nome</label>
+        <input
+          type="text"
+          value={selectedEditUsuario?.nome || ""}
+          onChange={(e) =>
+            setSelectedEditUsuario({
+              ...selectedEditUsuario,
+              nome: e.target.value,
+            })
+          }
+          className="w-full p-2 border rounded bg-neutral-800 text-white"
+        />
+      </div>
+      <div>
+        <label className="block text-sm font-medium text-white">Matrícula</label>
+        <input
+          type="text"
+          value={selectedEditUsuario?.matricula || ""}
+          onChange={(e) =>
+            setSelectedEditUsuario({
+              ...selectedEditUsuario,
+              matricula: e.target.value,
+            })
+          }
+          className="w-full p-2 border rounded bg-neutral-800 text-white"
+        />
+      </div>
+      <div>
+        <label className="block text-sm font-medium text-white">Status</label>
+        <select
+          value={selectedEditUsuario?.active ? "true" : "false"}
+          onChange={(e) =>
+            setSelectedEditUsuario({
+              ...selectedEditUsuario,
+              active: e.target.value === "true",
+            })
+          }
+          className="w-full p-2 border rounded bg-neutral-800 text-white"
+        >
+          <option value="true">Ativo</option>
+          <option value="false">Inativo</option>
+        </select>
+      </div>
+    </div>
+    <div className="mt-6 flex justify-center">
+      <Button
+        type="submit"
+        className="btn h-[50px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black"
+      >
+        Salvar
+      </Button>
+    </div>
+  </form>
+</ModalBase>
     </div>
   );
-
-  
 }

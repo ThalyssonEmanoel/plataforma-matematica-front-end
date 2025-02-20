@@ -27,6 +27,7 @@ WORKDIR /app
 COPY --from=estagio_deps /app/node_modules ./node_modules
 COPY . .
 
+RUN npm install --production
 RUN npm run build
 
 # ===============================================================

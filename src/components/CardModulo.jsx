@@ -9,6 +9,7 @@ const CardModulo = ({ titulo, descricao, image, id = null, dataTest = null }) =>
             data-test={dataTest}
             onClick={() => { router.push(`/aula?modulo_id=${id}`) }}
             className="w-[400px] h-[300px]"
+            disabled={!id}
         >
             <div className="bg-white shadow-md rounded-lg overflow-hidden w-full h-full flex flex-col">
                 {/* Imagem */}

@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { fetchApi } from "@/utils/fetchApi";
-import { usuarioCreateSchema } from "../schemas/usuarioSchema.js";
+import { aulaSchemaAtualizarCriar } from "../schemas/moduloSchemas";
 import FormPostArquivos from "./FormPostArquivos";
 import ModalBase from "./modalBase";
 import { useQueryClient } from "@tanstack/react-query";
@@ -50,11 +50,11 @@ export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
   });
 
   const form = useForm({
-    resolver: zodResolver(usuarioCreateSchema),
+    resolver: zodResolver(aulaSchemaAtualizarCriar),
     defaultValues: {
-      Nome: "",
-      matricula: "",
-      grupo: "",
+      titulo: "",
+      descricao: "",
+      video: "",
     },
   });
 
@@ -88,13 +88,13 @@ export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 flex flex-col items-center text-white">
                 <FormField
                   control={form.control}
-                  name="Nome"
+                  name="titulo"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm">Nome</FormLabel>
+                      <FormLabel className="text-sm">Título</FormLabel>
                       <FormControl>
                         <Input
-                          data-test="inputNome"
+                          data-test="inputTitulo"
                           type="text"
                           className="w-80"
                           value={field.value}
@@ -102,26 +102,26 @@ export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
                           {...field}
                         />
                       </FormControl>
-                      <FormMessage data-test="errorNome"/>
+                      <FormMessage data-test="errorTitulo"/>
                     </FormItem>
                   )}
                 />
 
                 <FormField
                   control={form.control}
-                  name="matricula"
+                  name="descricao"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-base">Matrícula</FormLabel>
+                      <FormLabel className="text-base">Descrição</FormLabel>
                       <FormControl>
                         <Textarea
-                          data-test="inputMatricula"
+                          data-test="inputDescricao"
                           className="w-80 h-20"
                           placeholder="Insira uma breve descrição aqui."
                           {...field}
                         />
                       </FormControl>
-                      <FormMessage data-test="errorMatricula"/>
+                      <FormMessage data-test="errorDescricao"/>
                     </FormItem>
                   )}
                 />

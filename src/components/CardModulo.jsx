@@ -1,33 +1,36 @@
-'use client'
+'use client';
 import { useRouter } from "next/navigation";
-  
-const CardModulo = ({ titulo, descricao,image,id, dataTest=null }) => {
+
+const CardModulo = ({ titulo, descricao, image, id = null, dataTest = null }) => {
     const router = useRouter();
 
     return (
-        <button data-test={dataTest} onClick={() => {router.push(`/aula?modulo_id=${id}`)}}>
-
-        <div className="bg-white shadow-md rounded-lg overflow-hidden max-w-sm">
-            {/* Imagem */}
-            <div className="h-40 bg-gray-200">
-                <img
-                    src={image}
-                    alt="Imagem do módulo"
-                    className="w-full h-full object-cover"
+        <button
+            data-test={dataTest}
+            onClick={() => { router.push(`/aula?modulo_id=${id}`) }}
+            className="w-[400px] h-[300px]"
+        >
+            <div className="bg-white shadow-md rounded-lg overflow-hidden w-full h-full flex flex-col">
+                {/* Imagem */}
+                <div className="h-48 bg-gray-200 flex-shrink-0">
+                    <img
+                        src={image}
+                        alt="Imagem do módulo"
+                        className="w-full h-full object-cover"
                     />
-            </div>
+                </div>
 
-            {/* Conteúdo */}
-            <div className="p-4 bg-[#383838]">
-                <h3 className="font-bold text-lg mb-2 text-white">
-                    {titulo || ""}
-                </h3>
-                <p className="text-white text-sm">
-                    {descricao || ""}
-                </p>
+                {/* Conteúdo */}
+                <div className="p-3 bg-[#383838] flex flex-col flex-grow">
+                    <h3 className="font-bold text-lg text-white text-left line-clamp-1">
+                        {titulo || ""}
+                    </h3>
+                    <p className="text-white text-sm mt-4 line-clamp-3 overflow-hidden text-ellipsis">
+                        {descricao || ""}
+                    </p>
+                </div>
             </div>
-        </div>
-    </button>
+        </button>
     );
 };
 

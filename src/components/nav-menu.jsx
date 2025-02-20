@@ -13,6 +13,7 @@ import { ChevronDown } from 'lucide-react';
 import { useQuery } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi";
 import env from "dotenv"
+import VerificarPermissao from "./VerificarPermissao";
 
 env.config();
 
@@ -39,7 +40,7 @@ const getInitials = (nome) => {
   return `${primeiraLetra}${segundaLetra}`;
 };
 
-const Header = ({ texto, link, mainPage }) => {
+const Header = ({ texto, link, mainPage}) => {
   const { data } = useUserData();
   const nome = data?.data?.nome;
   const matricula = data?.data?.matricula;
@@ -48,25 +49,27 @@ const Header = ({ texto, link, mainPage }) => {
   return (
     <main className='bg-neutral-800 p-5 flex flex-row justify-between items-center'>
       <div className="text-white no-underline mr-16 ml-32 font-varela text-xl">
-        <ul className="flex items-center">
+        <ul className="flex items-center" data-test="nav-menu">
           <li className="mr-16">
-            <a href="/">
+            <a href="/modulos">
               <Image src="/icon-4m.png" alt="icon for 4m" width={75} height={75} />
             </a>
           </li>
           <li className="mr-5">
+            <a href="/modulos" className={`${mainPage === 'modulos' ? 'border-b-4 border-verde pb-6' : 'text-white no-underline hover:border-b-4 border-gray-400 pb-6'}`}>
+              Módulos
+            </a>
+          </li>
+          <VerificarPermissao rota="usuario" verbo="post">
+            <li className="mr-5">
+              <a href={"/usuarios"} className={`${mainPage === 'usuarios' ? 'border-b-4 border-verde pb-6' : 'text-white no-underline hover:border-b-4 border-gray-400 pb-6'}`}>
+                Usuários
+              </a>
+            </li>
+          </VerificarPermissao>
+          <li className="mr-5">
             <a href={link.n1} className={`${mainPage === 'nome1' ? 'border-b-4 border-verde pb-6' : 'text-white no-underline hover:border-b-4 border-gray-400 pb-6'}`}>
               {texto.nome1}
-            </a>
-          </li>
-          <li className="mr-5">
-            <a href={link.n2} className={`${mainPage === 'nome2' ? 'border-b-4 border-verde pb-6' : 'text-white no-underline hover:border-b-4 border-gray-400 pb-6'}`}>
-              {texto.nome2}
-            </a>
-          </li>
-          <li className="mr-5">
-            <a href={link.n3} className={`${mainPage === 'nome3' ? 'border-b-4 border-verde pb-6' : 'text-white no-underline hover:border-b-4 border-gray-400 pb-6'}`}>
-              {texto.nome3}
             </a>
           </li>
         </ul>

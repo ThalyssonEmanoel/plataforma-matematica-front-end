@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 
-export default function ModalBase({ children, isOpen, onClose, title, newModal = null, titulobutton = null }) {
+export default function ModalBase({ children, isOpen, onClose, title}) {
     if (!isOpen) return null;
 
     return (
@@ -13,12 +13,6 @@ export default function ModalBase({ children, isOpen, onClose, title, newModal =
                         className="text-gray-500 hover:text-gray-700"
                     >
                         <Image data-test="fecharModal" src="/x-branco.png" alt="editar aula" width={22} height={22} />
-                    </button>
-                    <button
-                        onClick={newModal}
-                        className="text-white hover:text-gray-300">
-
-                        {titulobutton}
                     </button>
                 </div>
 

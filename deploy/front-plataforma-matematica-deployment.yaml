@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plataforma-matematica-front
+spec:
+  selector:
+    matchLabels:
+      app: plataforma-matematica-front
+  template:
+    metadata:
+      labels:
+        app: plataforma-matematica-front
+    spec:
+      # O secret 'regcred' contém as credenciais para ser possível acessar
+      # imagens docker do registry privado do fslab (registry.fslab.dev)
+      imagePullSecrets:
+      - name: regcred
+      containers:
+      - name: plataforma-matematica-front
+        image: registry.fslab.dev/plataforma-matematica/front-end:latest
+        resources: {}
+        ports:
+        - containerPort: 3000
+        env:
+        - name: "DEBUGLOG"
+          value: "false"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: plataforma-matematica-front
+spec:
+  type: ClusterIP
+  selector:
+    app: plataforma-matematica-front
+  ports:
+  - port: 80
+    targetPort: 3000
+

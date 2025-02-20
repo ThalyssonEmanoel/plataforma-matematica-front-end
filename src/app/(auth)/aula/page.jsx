@@ -12,7 +12,8 @@ import Header from "@/components/nav-menu";
 import ModalLateralAulas from "@/components/ModalLateralAulas";
 import InfoModal from "@/components/InfoModal";
 import ModalAulaCarregando from "@/components/ModalAulaCarregando";
-import DescricaoAula from "@/components/descricaoAula";
+import DescricaoAula from "@/components/DescricaoAula";
+import Footer from "@/components/Footer";
 
 
 export default function Aula() {
@@ -83,16 +84,12 @@ export default function Aula() {
       <>
         <Header
           texto={{
-            nome1: "Módulos",
-            nome2: "Usuários",
-            nome3: "Conteúdo"
+            nome1: "Conteúdo"
           }}
           link={{
-            n1: "/modulos",
-            n2: "/usuarios",
-            n3: "/aula?modulo_id=2"
+            n1: "/aula?modulo_id=2"
           }}
-          mainPage="nome3"
+          mainPage="nome1"
         ></Header>
         <InfoModal></InfoModal>
       </>
@@ -109,18 +106,15 @@ export default function Aula() {
 
   return (
     <>
+     <div className='min-h-screen'>
       <Header
         texto={{
-          nome1: "Módulos",
-          nome2: "Usuários",
-          nome3: "Conteúdo"
+          nome1: "Conteúdo"
         }}
         link={{
-          n1: "/modulos",
-          n2: "/usuarios",
-          n3: "/aula?modulo_id=2"
+          n1: "/aula?modulo_id=2"
         }}
-        mainPage="nome3">
+        mainPage="nome1">
       </Header>
 
       <main className="flex w-full overflow-hidden">
@@ -154,6 +148,8 @@ export default function Aula() {
           feitas={data.data.feitas}>
         </ModalLateralAulas>
       </main>
+      </div>
+      <Footer /> {/* Footer adicionado aqui */}
     </>
   )
 }

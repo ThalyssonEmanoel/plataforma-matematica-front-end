@@ -16,6 +16,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { fetchApi } from "@/utils/fetchApi";
 import { moduloSchema } from "../schemas/moduloSchemas";
 import { useQueryClient } from "@tanstack/react-query";
+import { Textarea } from "./ui/textarea";
 
 export default function FormAtzModulo({ modulo, fecharModal }) {
   const queryClient = useQueryClient();
@@ -113,10 +114,10 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
             <FormItem>
               <FormLabel className="text-base">Descrição</FormLabel>
               <FormControl>
-                <Input
+                <Textarea
                   data-test="inputDescricao"
                   type="text"
-                  className="w-80 h-20"
+                  className="w-80 h-15"
                   placeholder="Insira uma breve descrição aqui."
                   {...field}
                 />

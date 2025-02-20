@@ -433,7 +433,7 @@ export default function Example() {
     <div className="mt-6 flex justify-center">
       <Button
         type="submit"
-        className="btn h-[40px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black"
+        className="btn h-[33px] border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black"
       >
         Salvar
       </Button>

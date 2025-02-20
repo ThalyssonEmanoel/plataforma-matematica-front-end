@@ -1,0 +1,54 @@
+variables:
+  NEXT_PUBLIC_API_URL_PROD: $NEXT_PUBLIC_API_URL_PROD
+  IMAGEM_DOCKER: registry.fslab.dev/plataforma-matematica/front-end:latest
+  KUBECTL_CONFIG: $KUBECTL_CONFIG
+
+stages:
+  - build
+  - deploy
+
+
+buildar-docker-front:
+  stage: build
+  image: docker:dind
+  only:
+    - master
+  script:
+    - cp .env.example .env
+    - echo "NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL_PROD}" >> .env
+    - docker build -f Dockerfile -t $IMAGEM_DOCKER .
+    - docker push $IMAGEM_DOCKER
+
+
+fazer-deploy:
+  stage: deploy
+  needs: ["buildar-docker-front"]
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: ['']
+  only:
+    - master
+  script:
+    - cat $KUBECTL_CONFIG > ~/.kube/config
+
+    - kubectl config get-contexts
+    - kubectl get node
+    - kubectl get pods
+
+    # Primeiro remove o deployment que estava em execução anteriormente.
+    - kubectl delete deployment plataforma-matematica-api || true
+
+    # Dependendo da situação seria interessante esperar um pouco antes de aplicar novamente
+    # para impedir que por um curto período de tempo existam as duas aplicações (antiga e nova) em execução
+    - sleep 10
+
+    # Aplica o deployment no cluster
+    - kubectl apply -f deploy/front-plataforma-matematica-deployment.yaml
+
+    # DEPOIS: VER UM JEITO DE ESPERAR SÓ O NECESSÁRIO E NÃO CHUTANDO ALTO ASSIM
+    - sleep 60
+    
+    # Log para ver se deu certo (E ver o erro caso não tenha dado)
+    - kubectl get pods
+    - kubectl describe deploy/plataforma-matematica-api
+    - kubectl logs deploy/plataforma-matematica-api

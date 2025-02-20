@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi";
 import { useSearchParams } from 'next/navigation'
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import React from "react";
 import ReactPlayer from "react-player/youtube";
 import ErrorModal from "@/components/ErrorModal";
@@ -20,9 +20,14 @@ export default function Aula() {
   const [modal, setModal] = useState(true)
   const [indexAula, setIndex] = useState(0)
   const [dadosAulas, setDadosAulas] = useState(null)
+  const [moduloId, setModuloId] = useState(null);
 
-  const searchParams = useSearchParams()
-  const modulo_id = searchParams.get('modulo_id')
+  // Verifique se o código está rodando no lado do cliente
+  useEffect(() => {
+    const searchParams = useSearchParams();
+    const modulo_id = searchParams.get('modulo_id');
+    setModuloId(modulo_id);
+  }, []);
 
   const { isLoading, error, data } = useQuery({
     queryKey: ['aulasConteudoGet'],

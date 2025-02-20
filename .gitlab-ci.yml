@@ -16,7 +16,7 @@ buildar-docker-front:
   script:
     - cp .env.example .env
     - echo "NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL_PROD}" >> .env
-    - docker build -t $IMAGEM_DOCKER .
+    - docker build -f Dockerfile -t $IMAGEM_DOCKER .
     - docker push $IMAGEM_DOCKER
 
 

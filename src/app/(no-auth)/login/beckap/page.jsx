@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image"
 import Submit from "@/components/Submit"
 import env from "dotenv"
-import './../../../global.css';
+import './../../../globals.css';
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"

@@ -111,7 +111,7 @@ export default function Example() {
           n1: "/modulos",
           n2: "/usuarios",
         }}
-        mainPage="nome2"
+        mainPage="usuarios"
       />
       <div className="flex justify-center flex-col items-center pt-10">
         <h1 className="text-5xl pb-10">Usuários</h1>

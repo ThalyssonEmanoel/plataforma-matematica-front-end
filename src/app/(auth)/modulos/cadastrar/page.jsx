@@ -127,16 +127,12 @@ export default function ModulosCadastrar() {
     <main className="flex flex-col font-varela h-screen">
       <Header
         texto={{
-          nome1: "Módulos",
-          nome2: "Usuários",
-          nome3: "Criando Módulo",
+          nome1: "Criando Módulo",
         }}
         link={{
-          n1: "/modulos",
-          n2: "/usuarios",
-          n3: "/modulos/cadastrar",
+          n1: "/modulos/cadastrar",
         }}
-        mainPage="nome3"
+        mainPage="nome1"
       />
       <div className="flex flex-row flex-grow">
         <div className="flex w-1/2 items-center justify-center flex-col">
@@ -282,5 +278,7 @@ export default function ModulosCadastrar() {
         </div>
       </div>
     </main>
+    
+    
   );
 }

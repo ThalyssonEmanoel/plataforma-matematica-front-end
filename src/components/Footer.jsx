@@ -1,8 +1,10 @@
 import React from "react";
 
-const Footer = () => {
+export default function Footer(){
   return (
-    <footer className="bg-gray-900 text-white py-4">
+    <div className="flex flex-col ">
+
+    <footer className="bg-gray-900 text-white ">
       <div className="container mx-auto flex justify-between items-center">
         {/* Logo à esquerda */}
         <div className="flex items-center space-x-2">
@@ -11,7 +13,7 @@ const Footer = () => {
             alt="Logo 4M"
             className="w-22 h-8
             "
-          />
+            />
         </div>
         {/* Texto central */}
         <span className="text-center text-gray-400 text-sm">
@@ -23,12 +25,12 @@ const Footer = () => {
             src="/ifrologob.png"
             alt="Instituto Federal Rondônia"
             className="h-12"
-          />
+            />
           <img
             src="/fsl.jpeg"
             alt="FSLab"
             className="h-8"
-          />
+            />
         </div>
       </div>
       <div className="container mx-auto mt-4 text-center text-gray-400 text-sm">
@@ -38,24 +40,12 @@ const Footer = () => {
           target="_blank" 
           rel="noopener noreferrer"
           className="text-blue-500 hover:text-green-500 ml-1"
-        >
+          >
           Saiba mais
         </a>
       </div>
     </footer>
+        </div>
+
   );
 };
-
-const App = () => {
-  return (
-    <div>
-      {/* Conteúdo principal */}
-      <main className="flex-grow">
-      </main>
-      {/* Footer */}
-      <Footer />
-    </div>
-  );
-};
-
-export default App;

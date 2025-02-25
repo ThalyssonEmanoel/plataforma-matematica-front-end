@@ -85,7 +85,7 @@ export default function FormModalAula({ fecharModal, isOpen }) {
   };
 
   return (
-    <ModalBase isOpen={isOpen} onClose={fecharModal} title="Inserir novo usuário">
+    <ModalBase isOpen={isOpen} onClose={fecharModal} title="Cadastrar novo usuário">
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
@@ -101,7 +101,7 @@ export default function FormModalAula({ fecharModal, isOpen }) {
                   <Input
                     data-test="inputNome"
                     type="text"
-                    className="w-80"
+                    className="w-80 placeholder:text-base"
                     value={field.value}
                     placeholder="Ex: Sidney Magal"
                     {...field}
@@ -122,7 +122,7 @@ export default function FormModalAula({ fecharModal, isOpen }) {
                   <Input
                     data-test="inputMatricula"
                     type="text"
-                    className="w-80"
+                    className="w-80 placeholder:text-base"
                     value={field.value}
                     placeholder="Ex: 1234567890123"
                     {...field}
@@ -145,7 +145,7 @@ export default function FormModalAula({ fecharModal, isOpen }) {
                   <Input
                     data-test="inputSenha"
                     type="text"
-                    className="w-80"
+                    className="w-80 placeholder:text-base"
                     value={field.value}
                     placeholder="Ex: ALUNO1"
                     {...field}
@@ -187,7 +187,7 @@ export default function FormModalAula({ fecharModal, isOpen }) {
 
           <Submit
             dataTest="CriarUsuario"
-            texto="Criar Usuário"
+            texto="Cadastrar"
             largura="12rem"
           />
 

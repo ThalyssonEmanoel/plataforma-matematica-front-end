@@ -23,8 +23,8 @@ export default function Aula() {
   const [moduloId, setModuloId] = useState(null);
 
   // Verifique se o código está rodando no lado do cliente
+  const searchParams = useSearchParams();
   useEffect(() => {
-    const searchParams = useSearchParams();
     const modulo_id = searchParams.get('modulo_id');
     setModuloId(modulo_id);
   }, []);
@@ -33,16 +33,16 @@ export default function Aula() {
     queryKey: ['aulasConteudoGet'],
     queryFn: async () => {
       const response = await fetchApi(
-        process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&aluno_id=3&modulo_id=' + modulo_id,
+        process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&aluno_id=3&modulo_id=' + moduloId,
         "GET",
         { aulo_id: 3 },
         process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
       );
       setDadosAulas(response.data.aulas)
-      console.log(response)
       return response;
       
     },
+    enabled: !!moduloId
   })
 
   const { isLoading: isLoadingArquivos, error: errorArquivos, data: dataArquivos } = useQuery({

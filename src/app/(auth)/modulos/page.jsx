@@ -17,12 +17,13 @@ import ErrorModal from "@/components/ErrorModal"; // Importe o componente de err
 let route = process.env.NEXT_PUBLIC_API_URL;
 
 export default function Modulos() {
-    const [selectedFiltro, setSelectedFiltro] = useState(""); // Estado para armazenar o filtro selecionado
+    const [selectedFiltro, setSelectedFiltro] = useState("todos"); // Estado para armazenar o filtro selecionado
     const [busca, setBusca] = useState(""); // Estado para armazenar o valor da busca
 
     const { isLoading, error, data } = useQuery({
         queryKey: ["getModulos", selectedFiltro], // Adicione selectedFiltro como dependência da query
         queryFn: async () => {
+            console.log(selectedFiltro)
             const response = await fetchApi(
                 process.env.NEXT_PUBLIC_API_URL + "modulo",
                 "GET",
@@ -118,7 +119,7 @@ export default function Modulos() {
                         <div className="flex gap-4">
                             <VerificarPermissao rota="modulo" verbo="post">
                                 <Submit
-                                    texto={"Criar modulo"}
+                                    texto={"Criar módulo"}
                                     dataTest={"criarModulo"}
                                     largura="7rem"
                                     onClick={() => { router.push("/modulos/cadastrar") }}
@@ -126,7 +127,7 @@ export default function Modulos() {
                             </VerificarPermissao>
                             <VerificarPermissao rota="modulo" verbo="put">
                                 <Submit
-                                    texto={"Gerenciar modulo"}
+                                    texto={"Gerenciar módulo"}
                                     dataTest={"gerenciarModulo"}
                                     largura="9rem"
                                     onClick={() => { router.push("/modulos/gerenciar") }}

@@ -60,7 +60,7 @@ export default function Modulos() {
         mainPage="nome1"
       />
       <main className="flex flex-col gap-6 p-4 items-center">
-        <h1 className="text-4xl font-semibold pb-3 pt-3">Gerenciar modulo</h1>
+        <h1 className="text-4xl font-semibold pb-3 pt-3">Gerenciar Módulo</h1>
         <div className="w-full max-w-7xl pb-[100px]">
           <div className="flex gap-4 items-center mb-6 justify-between">
             <div className="flex items-center gap-4 w-1/2">

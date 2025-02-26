@@ -204,7 +204,7 @@ export default function Example() {
               hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black mt-5 "
                   onClick={() => setIsModalOpen(true)}
                 >
-                  Cadastrar Usuario
+                  Cadastrar Usuário
                 </Button>
               </div>
             </Form>

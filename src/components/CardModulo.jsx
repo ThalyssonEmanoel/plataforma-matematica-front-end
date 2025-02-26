@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from "next/navigation";
+import VerificarPermissao from './VerificarPermissao';
 
 const CardModulo = ({ titulo, descricao, image, id = null, dataTest = null }) => {
     const [imgSrc, setImgSrc] = useState(image);
@@ -10,10 +11,13 @@ const CardModulo = ({ titulo, descricao, image, id = null, dataTest = null }) =>
         setImgSrc('/image1.png'); // Imagem de fallback caso haja erro no carregamento
     };
 
+    const handRedirectGerenciamento = () => {
+        router.push(`/modulos/gerenciar?moduloId=${id}`);
+    };    
+
     return (
         <div className="w-[400px] h-[300px]" disabled={!id}>
             <div className="bg-white shadow-md rounded-lg overflow-hidden w-full flex flex-col text-start h-full relative">
-                {/* Imagem com botão de lápis */}
                 <div className="h-52 bg-gray-200 flex-shrink-0 relative">
                     <img
                         src={imgSrc}
@@ -21,13 +25,14 @@ const CardModulo = ({ titulo, descricao, image, id = null, dataTest = null }) =>
                         className="w-full h-full object-cover"
                         onError={handleImageError}
                     />
-                    {/* Botão do lápis */}
-                    <button className="absolute top-2 right-2 bg-verde p-2 rounded-md shadow-md z-10">
-                        <img src="/lapis.png" alt="Editar" className="w-6 h-6" />
-                    </button>
+                    <VerificarPermissao rota="modulo" verbo="post">
+                        <button className="absolute top-2 right-2 bg-verde p-2 rounded-md shadow-md z-10"
+                                onClick={handRedirectGerenciamento}>
+                            <img src="/lapis.png" alt="Editar" className="w-6 h-6"  />
+                        </button>
+                    </VerificarPermissao>
                 </div>
 
-                {/* Conteúdo */}
                 <button className="p-3 bg-[#383838] flex flex-col flex-grow"
                                             data-test={dataTest}
                                             onClick={() => { router.push(`/aula?modulo_id=${id}`) }}

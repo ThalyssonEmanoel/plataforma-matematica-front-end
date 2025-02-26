@@ -9,11 +9,15 @@ import { useState } from "react";
 import ModuloCard from "@/components/ModuloCard";
 import ListAulas from "@/components/ListAulas";
 import Footer from "@/components/Footer";
+import {useSearchParams} from "next/navigation"
 
 export default function Modulos() {
 
+  const searchParams = useSearchParams();
+  const moduloId = searchParams.get('moduloId') || null;
+
   const [filtroAno, setfiltroAno] = useState(null);
-  const [modulo, setmodulo] = useState(null);
+  const [modulo, setmodulo] = useState(moduloId);
   const [page, setPage] = useState(1);
   const perPage = 10;
 
@@ -21,6 +25,7 @@ export default function Modulos() {
     queryKey: ["getModulosGerenciar", filtroAno],
     queryFn: async () => {
       const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + "modulo?turma_id=" + filtroAno);
+      console.log(filtroAno)
       return response;
     },
     enabled: !!filtroAno,
@@ -30,7 +35,6 @@ export default function Modulos() {
     queryKey: ["getAulaGerenciar", modulo, page],
     queryFn: async () => {
       const response = await fetchApi(`${process.env.NEXT_PUBLIC_API_URL}aula?modulo_id=${modulo}&page=${page}&perPage=${perPage}`);
-      console.log(response?.data.pagination?.totalPages)
       return response;
     },
     enabled: !!modulo,

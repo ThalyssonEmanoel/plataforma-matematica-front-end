@@ -112,7 +112,6 @@ export default function Modulos() {
                                 value={busca} // Passa o valor da busca
                                 onChange={(e) => setBusca(e.target.value)} // Atualiza o valor da busca
                             />
-                            <Submit texto={"Buscar"} largura="12rem"></Submit>
                         </div>
 
                         <div className="flex gap-4">

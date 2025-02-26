@@ -5,8 +5,8 @@ describe('Testando os caminhos não felizes.', () => {
         cy.getByData('infoModal').should('be.visible')
         cy.getByData('infoModal-paragrafo').should('exist').and('have.text', 'Ainda não há aulas postadas neste módulo. Por favor, volte mais tarde ou explore outros módulos disponíveis.')
 
-        cy.getByData('infoModal-button').click()
-        //valida o redirecionamento
+        cy.wait(1200)
+        cy.get('[data-test="infoModal-button"]').click()
         cy.url().should('include', '/modulos')
     })
 })

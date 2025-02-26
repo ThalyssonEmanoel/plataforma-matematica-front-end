@@ -11,7 +11,7 @@ export default function Footer(){
           <img
             src="/4me.png"
             alt="Logo 4M"
-            className="w-22 h-8
+            className="w-22 h-10
             "
             />
         </div>
@@ -20,16 +20,16 @@ export default function Footer(){
           Aprimore suas habilidades e supere desafios matemáticos com confiança
         </span>
         {/* Logos à direita */}
-        <div className="flex items-center space-x-4">
-          <img
-            src="/ifrologob.png"
-            alt="Instituto Federal Rondônia"
-            className="h-12"
-            />
+        <div className="flex items-center space-x-4 pt-4">
           <img
             src="/fsl.jpeg"
             alt="FSLab"
-            className="h-8"
+            className="h-12"
+            />
+          <img
+            src="/ifrologob.png"
+            alt="Instituto Federal Rondônia"
+            className="h-20"
             />
         </div>
       </div>

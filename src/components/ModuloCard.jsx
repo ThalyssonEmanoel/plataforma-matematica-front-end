@@ -45,7 +45,7 @@ export default function ModuloCard({ modulo_id }) {
   return (
     <div>
       <div className="border-t-2 p-3">
-        <div className="w-full flex items-center justify-end ">
+        <div className="w-full flex items-center justify-end text-white">
           <Button
             texto="Atualizar Modulo"
             largura="8rem"
@@ -61,7 +61,7 @@ export default function ModuloCard({ modulo_id }) {
         </div>
         <div className="w-full flex items-center justify-center">
           {/* CardModulo com texto centralizado */}
-          <div className="bg-white rounded-lg shadow-md overflow-hidden transition-transform transform hover:scale-105 w-full max-w-md">
+          <div className="bg-preto rounded-lg shadow-md overflow-hidden transition-transform transform hover:scale-105 w-full max-w-md">
             {/* Imagem do módulo */}
             <img
               src={data.image}
@@ -70,12 +70,12 @@ export default function ModuloCard({ modulo_id }) {
             />
 
             {/* Conteúdo do card */}
-            <div className="p-4 flex flex-col items-center justify-center text-center">
+            <div className="p-4 flex flex-col  text-start">
               {/* Título do módulo */}
-              <h2 className="text-xl font-semibold mb-2">{data.titulo}</h2>
+              <h2 className="text-xl font-semibold mb-2 text-white">{data.titulo}</h2>
 
               {/* Descrição do módulo */}
-              <p className="text-gray-600">{data.descricao}</p>
+              <p className="text-white">{data.descricao}</p>
             </div>
           </div>
         </div>

@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi";
 import { useSearchParams } from 'next/navigation'
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import React from "react";
 import ReactPlayer from "react-player/youtube";
 import ErrorModal from "@/components/ErrorModal";
@@ -20,24 +20,29 @@ export default function Aula() {
   const [modal, setModal] = useState(true)
   const [indexAula, setIndex] = useState(0)
   const [dadosAulas, setDadosAulas] = useState(null)
+  const [moduloId, setModuloId] = useState(null);
 
-  const searchParams = useSearchParams()
-  const modulo_id = searchParams.get('modulo_id')
+  // Verifique se o código está rodando no lado do cliente
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const modulo_id = searchParams.get('modulo_id');
+    setModuloId(modulo_id);
+  }, []);
 
   const { isLoading, error, data } = useQuery({
     queryKey: ['aulasConteudoGet'],
     queryFn: async () => {
       const response = await fetchApi(
-        process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&aluno_id=3&modulo_id=' + modulo_id,
+        process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&aluno_id=3&modulo_id=' + moduloId,
         "GET",
         { aulo_id: 3 },
         process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
       );
       setDadosAulas(response.data.aulas)
-      console.log(response)
       return response;
       
     },
+    enabled: !!moduloId
   })
 
   const { isLoading: isLoadingArquivos, error: errorArquivos, data: dataArquivos } = useQuery({

@@ -10,6 +10,7 @@
 - `git stash pop`; Aplica as mudanças salvas no stash e remove-as do stash;
 - `git reset --hard HEAD`; Desfaz todas as mudanças não comitadas;
 - `git reflog`; Mostra um histórico de todos os comandos git executados;
+//git rm --cached cypress/screenshots -r para apagar o cache do cypress
 
 ## Docker
 

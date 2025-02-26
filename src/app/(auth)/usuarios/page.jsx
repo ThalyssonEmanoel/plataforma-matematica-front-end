@@ -266,7 +266,7 @@ export default function Example() {
                     <TableHead className="max-w-[500px]">Nome</TableHead>
                     <TableHead>Matrícula</TableHead>
                     <TableHead className="max-w-[500px]">Status</TableHead>
-                    <TableHead className="max-w-[100px]">Ações</TableHead>
+                    <TableHead className="max-w-[100px]">Editar</TableHead> {/* Alterado de "Ações" para "Editar" */}
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -286,7 +286,7 @@ export default function Example() {
                               variant="ghost"
                               size="icon"
                               onClick={() => handleEdit(usuario.id)}
-                              className="hover:bg-gray-200 transition-colors duration-200 relative"
+                              className="hover:bg-gray-100 transition-colors duration-200 relative" // Efeito de fundo ao passar o mouse
                               onMouseEnter={(e) => {
                                 const tooltip = e.currentTarget.querySelector(".tooltip");
                                 tooltip.classList.remove("hidden");

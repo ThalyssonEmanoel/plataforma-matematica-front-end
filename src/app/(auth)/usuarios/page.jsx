@@ -117,7 +117,7 @@ export default function Example() {
 
   if (isLoading) {
     return (
-      <main className="flex items-center justify-center h-screen">
+      <main className="flex items-center justify-center h-screen" data-test="loadingdCircle">
         <div className="border-t-4 border-verde border-solid w-16 h-16 rounded-full animate-spin"></div>
       </main>
     );

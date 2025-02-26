@@ -1,5 +1,11 @@
 # Dicas
 
+## Geral 
+
+- `alt+shift+f` -> Formatação do código no windows;
+- `ctrl+shift+i` -> Formatação do código no Linux;
+- `COMMAND + SHIFT + P` -> Formatação do código no MAC;
+
 ## Comandos do Git
 
 - `git add . && git commit -m "Insira uma mensagem" && git push origin 0-insira-sua-branch` Adiciona, comita e envia alterações para a branch especificada;
@@ -10,7 +16,7 @@
 - `git stash pop`; Aplica as mudanças salvas no stash e remove-as do stash;
 - `git reset --hard HEAD`; Desfaz todas as mudanças não comitadas;
 - `git reflog`; Mostra um histórico de todos os comandos git executados;
-//git rm --cached cypress/screenshots -r para apagar o cache do cypress
+- `git rm --cached cypress/screenshots -r para apagar o cache do cypress`
 
 ## Docker
 

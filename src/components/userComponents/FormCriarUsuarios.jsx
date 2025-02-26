@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
-import Submit from "./Submit";
+import Submit from "../Submit";
 import {
   Form,
   FormControl,
@@ -15,14 +15,14 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { fetchApi } from "@/utils/fetchApi";
-import { usuarioCreateSchema } from "../schemas/usuarioSchema";
-import ModalBase from "./modalBase";
+import { usuarioCreateSchema } from "../../schemas/usuarioSchema";
+import ModalBase from "../modalBase";
 import { Select, SelectTrigger, SelectContent, SelectGroup, SelectItem, SelectValue } from "@/components/ui/select";
 import Image from "next/image";
 import { showToast } from "@/utils/responseMenssage";
-import { FormPostArquivos } from "./ui/formPostCSV";
+import { FormPostCSV } from "./formPostCSV";
 
-export default function FormModalAula({ fecharModal, isOpen }) {
+export default function FormModalUsuario({ fecharModal, isOpen }) {
   const form = useForm({
     resolver: zodResolver(usuarioCreateSchema),
     defaultValues: {
@@ -48,42 +48,13 @@ export default function FormModalAula({ fecharModal, isOpen }) {
       } else {
         showToast(201, "Usuário");
         form.reset();
+        fecharModal(); 
         return response;
       }
     },
   });
 
   const [isCSVModalOpen, setCSVModalOpen] = useState(false);
-
-  const handleCSVUpload = async (event) => {
-    const file = event.target.files[0];
-    if (file && file.type === "text/csv") {
-      const formData = new FormData();
-      formData.append("file-csv", file);
-
-      try {
-        const response = await fetchApi(
-          process.env.NEXT_PUBLIC_API_URL + "usuario/csv",
-          "POST",
-          formData,
-          process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
-        );
-
-        if (response.code === 201 || response.code === 200) {
-          console.log("Usuários criados com sucesso:", response.code);
-          showToast(201, "Usuários");
-        } else if (response.code === 404) {
-          showToast(400, "CSV", "Por favor, envie um arquivo CSV válido.");
-        } else if (response.code === 500) {
-          showToast(500, "CSV", "Erro interno no servidor ao processar arquivo CSV.");
-        }
-      } catch (error) {
-        showToast(500, "CSV", "Erro ao processar o arquivo CSV.");
-      }
-    } else {
-      showToast(400, "arquivo", "Por favor, envie um arquivo CSV válido.");
-    }
-  };
 
   const onSubmit = (data) => {
     mutation.mutate(data);
@@ -96,13 +67,14 @@ export default function FormModalAula({ fecharModal, isOpen }) {
           <form
             onSubmit={form.handleSubmit(onSubmit)}
             className="space-y-6 flex flex-col items-center text-white"
+            data-test="formCriarUsuario"
           >
             <FormField
               control={form.control}
               name="nome"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-sm">Nome</FormLabel>
+                  <FormLabel className="text-sm" data-test="labelNome">Nome</FormLabel>
                   <FormControl>
                     <Input
                       data-test="inputNome"
@@ -113,7 +85,7 @@ export default function FormModalAula({ fecharModal, isOpen }) {
                       {...field}
                     />
                   </FormControl>
-                  <FormMessage data-test="errorNome" />
+                  <FormMessage data-test="erroNome" />
                 </FormItem>
               )}
             />
@@ -192,7 +164,7 @@ export default function FormModalAula({ fecharModal, isOpen }) {
             />
 
             <Submit
-              dataTest="CriarUsuario"
+              dataTest="botaoCadastrarUsuario"
               texto="Cadastrar"
               largura="12rem"
             />
@@ -200,15 +172,16 @@ export default function FormModalAula({ fecharModal, isOpen }) {
             <label
               className="pt-4 flex items-center border-t-2 border-gray-400 cursor-pointer"
               onClick={() => setCSVModalOpen(true)}
+              data-test="labelCadastrarCSV"
             >
-              <p className="p-2 hover:underline text-[15px]">Inserir alunos com CSV</p>
+              <p className="p-2 hover:underline text-[15px]">Cadastrar alunos com CSV</p>
               <Image src="/editar-arquivo.png" alt="adicionar alunos" width={30} height={30} />
             </label>
           </form>
         </Form>
       </ModalBase>
       <ModalBase isOpen={isCSVModalOpen} onClose={() => setCSVModalOpen(false)} title="Inserir CSV">
-        <FormPostArquivos  fecharModal={() => setCSVModalOpen(false)} />
+        <FormPostCSV fecharModal={() => setCSVModalOpen(false)} />
       </ModalBase>
     </>
   );

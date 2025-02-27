@@ -215,6 +215,7 @@ export default function FormPostArquivos({ aula, fecharModal }) {
         />
 
         <Submit texto="Enviar" largura="12rem" />
+        <p className="p-2 hover:underline text-[15px] border-t-2 border-gray-400">Etapa 2 de 2</p>
       </form>
     </Form>
   );

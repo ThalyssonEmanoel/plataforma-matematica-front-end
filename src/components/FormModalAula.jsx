@@ -20,6 +20,7 @@ import FormPostArquivos from "./FormPostArquivos";
 import ModalBase from "./modalBase";
 import { useQueryClient } from "@tanstack/react-query";
 import { Textarea } from "./ui/textarea";
+import Image from "next/image";
 
 
 export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
@@ -148,6 +149,7 @@ export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
                 />
 
                 <Submit dataTest="CriarAula" className="" texto="Criar Aula" largura="12rem" />
+                <p className="p-2 hover:underline text-[15px] border-t-2 border-gray-400">Etapa 1 de 2</p>
               </form>
             </Form>
           </ModalBase>

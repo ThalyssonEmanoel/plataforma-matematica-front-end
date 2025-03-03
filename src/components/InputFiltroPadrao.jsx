@@ -30,6 +30,7 @@ export function ComboboxDemo({ onSelect, valueSelect }) {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        console.log(valueSelect)
         const response = await fetchApi(
           process.env.NEXT_PUBLIC_API_URL + "turma",
           "GET",

@@ -2,7 +2,7 @@
 
 import Button from "@/components/button";
 import CardModulo from "@/components/CardModulo";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ModalBase from "./modalBase";
 import FormAtzModulo from "./FormAtzModulo";
 import FormModalAula from "./FormModalAula";
@@ -27,6 +27,20 @@ export default function ModuloCard({ modulo_id }) {
     enabled: !!modulo_id,
   });
 
+  const [imgSrc, setImgSrc] = useState('/image1.png');
+
+  // Quando os dados são carregados ou atualizados, define a imagem
+  useEffect(() => {
+    if (data && data.image) {
+      setImgSrc(data.image);
+    }
+  }, [data]);
+
+  const handleImageError = () => {
+    setImgSrc('/image1.png');
+  };
+
+
   const handleOpenModalAula = () => {
     setIsModalAula(true);
   };
@@ -47,7 +61,7 @@ export default function ModuloCard({ modulo_id }) {
       <div className="border-t-2 p-3">
         <div className="w-full flex items-center justify-end text-white">
           <Button
-            texto="Atualizar Modulo"
+            texto="Editar Módulo"
             largura="8rem"
             key={data.id}
             dataTest="buttonAtzModulo"
@@ -64,9 +78,10 @@ export default function ModuloCard({ modulo_id }) {
           <div className="bg-preto rounded-lg shadow-md overflow-hidden transition-transform transform hover:scale-105 w-full max-w-md">
             {/* Imagem do módulo */}
             <img
-              src={data.image}
+              src={imgSrc}
               alt={data.titulo}
               className="w-full h-48 object-cover"
+              onError={handleImageError}
             />
 
             {/* Conteúdo do card */}
@@ -92,7 +107,7 @@ export default function ModuloCard({ modulo_id }) {
           />
         </div>
         <div className="w-full pb-4">
-          <h2 className="text-center text-2xl">Aulas do Modulo</h2>
+          <h2 className="text-center text-2xl">Aulas do Módulo</h2>
         </div>
       </div>
 

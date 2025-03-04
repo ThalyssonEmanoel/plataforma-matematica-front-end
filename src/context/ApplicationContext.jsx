@@ -4,20 +4,18 @@ import { createContext, useState } from "react"
 
 export const ApplicationContext = createContext({})
 
-export function ApplicationProvider({ token, permissoes ,children }){
+export function ApplicationProvider({ token, permissoes, children }) {
+    const [tokenState, setTokenState] = useState(token);
+    const [permissoesState, setPermissoesState] = useState(permissoes);
 
-    const [tokenState, setTokenState] = useState(token)
-    const [permissoes, setPermissoes] = useState(permissoes)
-
-    return(
+    return (
         <ApplicationContext
             value={{
                 token: tokenState,
-                permissoes: permissoes
+                permissoes: permissoesState
             }}
         >
-            { children }
+            {children}
         </ApplicationContext>
-    )
-
+    );
 }

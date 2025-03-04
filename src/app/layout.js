@@ -2,6 +2,7 @@
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
 import "./../global.css";
 import { Toaster } from "@/components/ui/toaster";
+import SessionAuthProvider from "@/providers/sessionProvider";
 
 export default function LayoutEventos({ children }) {
   return (

@@ -29,22 +29,56 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
           console.log("Resposta da API:", data);
 
-          if (!data.error && data.data && data.data.payload) {
-            await createCookie("access_token", data.data.token, data.data.payload.exp);
-            await createCookie("PermissoesUser", JSON.stringify(`[{"ver":"true"}]`), data.data.payload.exp);
+          if (!data.error && data.data && data.data.usuario) {
+            // console.log("Usuario:", data.data);
+            const { access_token, refresh_token, usuario, permissoes } = data.data;
+            // console.log("PermissoesUser:", JSON.stringify(permissoes));
+            await createCookie("access_token", access_token);
+            await createCookie("refresh_token", refresh_token);
+            await createCookie("PermissoesUser", JSON.stringify(permissoes));
 
+            // Retorna o objeto de usuário no formato esperado pelo NextAuth.js
             return {
-              ...data.data.payload,
+              id: usuario.id.toString(), 
+              nome: usuario.nome,
+              matricula: usuario.matricula,
+              grupo_id: usuario.grupo_id,
+              active: usuario.active,
+              access_token,
             };
           } else {
             console.error("Erro na autenticação:", data.error);
-            return null;
+            return null; 
           }
         } catch (error) {
           console.error("Erro ao processar a autenticação:", error);
-          return null;
+          return null; 
         }
       },
     }),
   ],
+  callbacks: {
+    async jwt({ token, user }) {
+      // Adiciona os dados do usuário ao token JWT
+      if (user) {
+        token.id = user.id;
+        token.nome = user.nome;
+        token.matricula = user.matricula;
+        token.grupo_id = user.grupo_id;
+        token.active = user.active;
+        token.access_token = user.access_token;
+      }
+      return token;
+    },
+    async session({ session, token }) {
+      // Adiciona os dados do token à sessão do usuário
+      session.user.id = token.id;
+      session.user.nome = token.nome;
+      session.user.matricula = token.matricula;
+      session.user.grupo_id = token.grupo_id;
+      session.user.active = token.active;
+      session.access_token = token.access_token;
+      return session;
+    },
+  },
 });

@@ -4,17 +4,17 @@ import { ApplicationProvider } from "@/context/ApplicationContext";
 import { getCookie } from "@/actions/handleCookie";
 
 export default async function AuthLayout({ children }) {
-    const session = await auth();
+  const session = await auth();
 
-    const token = await getCookie("access_token");
-    const permissoes = await getCookie("permissoes");
+  const token = await getCookie("access_token");
+  const permissoes = await getCookie("permissoes");
 
-    if (!session) {
-        redirect("/login");
-    }
-    return (
-        <ApplicationProvider token={token} permissoes={permissoes}>
-            <>{children}</>
-        </ApplicationProvider>
-    );
+  if (!session) {
+    redirect("/login");
+  }
+  return (
+    <ApplicationProvider token={token} permissoes={permissoes}>
+      <>{children}</>
+    </ApplicationProvider>
+  );
 }

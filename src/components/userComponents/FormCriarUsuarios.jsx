@@ -121,7 +121,7 @@ export default function FormModalAula({ fecharModal, isOpen }) {
                   <FormControl>
                     <Input
                       data-test="inputSenha"
-                      type="text"
+                      type="password"
                       className="w-80 placeholder:text-base"
                       value={field.value}
                       placeholder="Ex: ALUNO1"

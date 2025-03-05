@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi";
 import Header from "@/components/nav-menu";
 import { useForm } from "react-hook-form";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import FormCriarUsuarios from "@/components/userComponents/FormCriarUsuarios";
 import Footer from "@/components/Footer";
@@ -12,16 +12,30 @@ import { FilterForm } from "@/components/userComponents/FilterForm";
 import { UserTable } from "@/components/userComponents/UserTable";
 import { PaginationComponent } from "@/components/userComponents/PaginationComponent";
 import { EditUserModal } from "@/components/userComponents/EditUserModal";
+import { getCookie } from "@/actions/handleCookie";
 
 export default function Example() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const [tokenAcess, setTokenAcess] = useState(null); // Estado para armazenar o token
+
+  useEffect(() => {
+    async function fetchToken() {
+      const token = await getCookie("access_token");
+      setTokenAcess(token);
+    }
+    fetchToken();
+  }, []);
 
   const { isLoading, error, data } = useQuery({
-    queryKey: ["repoData"],
+    queryKey: ["repoData", tokenAcess],
     queryFn: async () => {
+      if (!tokenAcess) return;
       const response = await fetchApi(
-        process.env.NEXT_PUBLIC_API_URL + "usuario"
+        process.env.NEXT_PUBLIC_API_URL + "usuario",
+        "GET",
+        {},
+        tokenAcess
       );
 
       if (response.isError) {
@@ -30,6 +44,7 @@ export default function Example() {
         return response;
       }
     },
+    enabled: !!tokenAcess,
   });
 
   const form = useForm({
@@ -87,7 +102,7 @@ export default function Example() {
         `${process.env.NEXT_PUBLIC_API_URL}usuario/${updatedUsuario.id}`,
         "PATCH",
         updatedUsuario,
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        tokenAcess
       );
 
       if (!response.error) {

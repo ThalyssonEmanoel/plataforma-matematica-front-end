@@ -1,6 +1,7 @@
 import { createCookie } from "@/actions/handleCookie.js";
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
+import { fetchApi } from "./src/utils/fetchApi"; // Import fetchApi
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
@@ -14,32 +15,24 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
         try {
           let route = process.env.NEXT_PUBLIC_API_URL;
-          let response = await fetch(route + "login", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              matricula: credentials.matricula,
-              senha: credentials.senha,
-            }),
+          let data = await fetchApi(route + "login", "POST", {
+            matricula: credentials.matricula,
+            senha: credentials.senha,
           });
-
-          let data = await response.json();
 
           console.log("Resposta da API:", data);
 
           if (!data.error && data.data && data.data.usuario) {
-            // console.log("Usuario:", data.data);
             const { access_token, refresh_token, usuario, permissoes } = data.data;
-            // console.log("PermissoesUser:", JSON.stringify(permissoes));
             await createCookie("access_token", access_token);
             await createCookie("refresh_token", refresh_token);
             await createCookie("PermissoesUser", JSON.stringify(permissoes));
+            await createCookie("nome", usuario.nome); 
+            console.log("Nome do usuário:", usuario.nome);
+            await createCookie("matricula", usuario.matricula); 
 
-            // Retorna o objeto de usuário no formato esperado pelo NextAuth.js
             return {
-              id: usuario.id.toString(), 
+              id: usuario.id.toString(),
               nome: usuario.nome,
               matricula: usuario.matricula,
               grupo_id: usuario.grupo_id,
@@ -48,18 +41,17 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             };
           } else {
             console.error("Erro na autenticação:", data.error);
-            return null; 
+            return null;
           }
         } catch (error) {
           console.error("Erro ao processar a autenticação:", error);
-          return null; 
+          return null;
         }
       },
     }),
   ],
   callbacks: {
     async jwt({ token, user }) {
-      // Adiciona os dados do usuário ao token JWT
       if (user) {
         token.id = user.id;
         token.nome = user.nome;
@@ -71,7 +63,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       return token;
     },
     async session({ session, token }) {
-      // Adiciona os dados do token à sessão do usuário
       session.user.id = token.id;
       session.user.nome = token.nome;
       session.user.matricula = token.matricula;

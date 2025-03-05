@@ -11,23 +11,19 @@ import '../global.css';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { ChevronDown } from 'lucide-react';
 import { useQuery } from "@tanstack/react-query";
-import { fetchApi } from "@/utils/fetchApi";
-import env from "dotenv"
+import { getCookie } from "@/actions/handleCookie"; // Import getCookie
 import VerificarPermissao from "./VerificarPermissao";
-
-env.config();
 
 export const useUserData = () => {
   return useQuery({
     queryKey: ['navData'],
     queryFn: async () => {
-      const response = await fetchApi('http://localhost:3051/usuario/1');
-      if (response.isError) {
-        console.log(response);
-
-        throw response.error;
+      const nome = await getCookie('nome');
+      const matricula = await getCookie('matricula');
+      if (!nome || !matricula) {
+        throw new Error('User data not found in cookies');
       }
-      return response;
+      return { nome, matricula };
     },
   });
 };
@@ -42,8 +38,8 @@ const getInitials = (nome) => {
 
 const Header = ({ texto, link, mainPage }) => {
   const { data } = useUserData();
-  const nome = data?.data?.nome;
-  const matricula = data?.data?.matricula;
+  const nome = data?.nome;
+  const matricula = data?.matricula;
   const iniciais = getInitials(nome);
 
   return (

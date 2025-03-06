@@ -1,14 +1,21 @@
 describe('Testando os caminhos não felizes.', () => {
-    it('Acessando a tela de conteúdo sem o id de modulo.', () => {
-        cy.visit('http://localhost:3000/aula')
+
+    beforeEach('Realizando login com um usuário valido.', () => {
+
+        cy.visit('http://localhost:3000/login')
+
+        cy.getByData('inputMatricula').type('123456')
+        cy.getByData('inputSenha').type('senhatest')
+        cy.getByData('form-submit').click()
 
 
-        cy.fixture('aulaError.json').then((mockData) => {
-            cy.intercept('GET', 'http://localhost:3051/aula?perPage=1000&aluno_id=3&modulo_id=undefined', {
-              statusCode: 200,
-              body: mockData,
-            }).as('getData');
-        });
+        // Verificando se o usuário acessou a tela de modulos.
+        cy.url().should('include', '/modulos')
+
+    })
+
+    it('Acessando a tela de conteúdo com o id de modulo sendo uma string.', () => {
+        cy.visit('http://localhost:3000/aula?modulo_id=sdtr')
         
         cy.getByData('error-modal').should('be.visible')
         cy.getByData('error-codigo').should('exist').and('have.text', 'Código do erro: 400')

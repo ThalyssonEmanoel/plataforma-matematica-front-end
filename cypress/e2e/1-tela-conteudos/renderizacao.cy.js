@@ -1,4 +1,19 @@
 describe('Testando os caminhos felizes.', () => {
+
+    beforeEach('Realizando login com um usuário valido.', () => {
+
+        cy.visit('http://localhost:3000/login')
+
+        cy.getByData('inputMatricula').type('123456')
+        cy.getByData('inputSenha').type('senhatest')
+        cy.getByData('form-submit').click()
+
+
+        // Verificando se o usuário acessou a tela de modulos.
+        cy.url().should('include', '/modulos')
+
+    })
+
     it('Testando a renderização da tela', () => {
         cy.visit('http://localhost:3000/aula?modulo_id=2')
 

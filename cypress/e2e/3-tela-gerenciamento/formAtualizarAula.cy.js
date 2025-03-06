@@ -1,5 +1,19 @@
 describe('Testando a atualização de aula.', () => {
 
+    beforeEach('Realizando login com um usuário valido.', () => {
+
+        cy.visit('http://localhost:3000/login')
+
+        cy.getByData('inputMatricula').type('123456')
+        cy.getByData('inputSenha').type('senhatest')
+        cy.getByData('form-submit').click()
+
+
+        // Verificando se o usuário acessou a tela de modulos.
+        cy.url().should('include', '/modulos')
+
+    })
+
     it('Acessando o módulo e atualizando a aula 25 duas vezes. caminho feliz.', () => {
         cy.visit('http://localhost:3000/modulos/gerenciar')
 
@@ -63,6 +77,20 @@ describe('Testando a atualização de aula.', () => {
 })
 
 describe('Testando a atualização de aula. (CAMINHO TRISTE)', () => {
+
+    beforeEach('Realizando login com um usuário valido.', () => {
+
+        cy.visit('http://localhost:3000/login')
+
+        cy.getByData('inputMatricula').type('123456')
+        cy.getByData('inputSenha').type('senhatest')
+        cy.getByData('form-submit').click()
+
+
+        // Verificando se o usuário acessou a tela de modulos.
+        cy.url().should('include', '/modulos')
+
+    })
 
     it('tentando atualizar uma aula sem passar os paramentros.', () => {
         cy.visit('http://localhost:3000/modulos/gerenciar')

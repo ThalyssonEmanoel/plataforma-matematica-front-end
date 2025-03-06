@@ -26,17 +26,11 @@ export async function fetchApi(url, method, body = null, token = null) {
         options.headers["Content-Type"] = "application/json"; // JSON
       }
     }
-
-    console.log(" options");
-    console.log(options);
-    
     const response = await fetch(url, options);
     const data = await response.json();
-    console.log(data)
 
     return data;
   } catch (error) {
-    console.error("Erro na API:", error);
     return { isError: true, message: error.message };
   }
 }

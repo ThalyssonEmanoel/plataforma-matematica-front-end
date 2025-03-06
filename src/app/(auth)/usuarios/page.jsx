@@ -21,6 +21,7 @@ export default function Example() {
     queryKey: ["repoData"],
     queryFn: async () => {
       const response = await fetchApi(
+        process.env.NEXT_PUBLIC_API_URL + "usuario"
       );
 
       if (response.isError) {
@@ -30,6 +31,7 @@ export default function Example() {
       }
     },
   });
+
 
   const form = useForm({
     defaultValues: {
@@ -85,7 +87,7 @@ export default function Example() {
       const response = await fetchApi(
         `${process.env.NEXT_PUBLIC_API_URL}usuario/${updatedUsuario.id}`,
         "PATCH",
-        updatedUsuario
+        updatedUsuario,
       );
 
       if (!response.error) {

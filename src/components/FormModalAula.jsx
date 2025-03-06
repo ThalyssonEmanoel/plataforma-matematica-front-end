@@ -36,8 +36,7 @@ export default function FormModalAula({ modulo_id, fecharModal, isOpen }) {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "aula/",
         "POST",
-        dadosForm,
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        dadosForm
       );
       if (response.error) {
         throw response;

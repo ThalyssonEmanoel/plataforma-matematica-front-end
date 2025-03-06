@@ -9,34 +9,25 @@ import Header from "@/components/nav-menu";
 import Submit from "@/components/Submit";
 import { useRouter } from "next/navigation";
 import VerificarPermissao from "@/components/VerificarPermissao";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import ModalAulaCarregando from "@/components/ModalAulaCarregando"; // Importe o componente de loading
 import ErrorModal from "@/components/ErrorModal"; // Importe o componente de erro, se necessário
-import { getCookie } from "@/actions/handleCookie";
+
+// Colocar esse env la no fetchApi
+let route = process.env.NEXT_PUBLIC_API_URL;
 
 export default function Modulos() {
   const [selectedFiltro, setSelectedFiltro] = useState("todos"); // Estado para armazenar o filtro selecionado
   const [busca, setBusca] = useState(""); // Estado para armazenar o valor da busca
-  const [tokenAcess, setTokenAcess] = useState(null); // Estado para armazenar o token
-
-  useEffect(() => {
-    async function fetchToken() {
-      const token = await getCookie("access_token");
-      setTokenAcess(token);
-    }
-    fetchToken();
-  }, []);
 
   const { isLoading, error, data } = useQuery({
-    queryKey: ["getModulos", selectedFiltro, tokenAcess], // Adicione tokenAcess como dependência da query
+    queryKey: ["getModulos", selectedFiltro], // Adicione selectedFiltro como dependência da query
     queryFn: async () => {
-      if (!tokenAcess) return; // Aguarda até que o token esteja disponível
       console.log(selectedFiltro)
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "modulo",
         "GET",
-        {},
-        tokenAcess
+        {}
       );
 
       if (response.isError) {
@@ -55,7 +46,7 @@ export default function Modulos() {
         return { ...response, data: filteredData };
       }
     },
-    enabled: !!tokenAcess, // Habilita a query apenas se o token e a rota estiverem disponíveis
+    enabled: route ? true : false,
   });
 
   const router = useRouter();

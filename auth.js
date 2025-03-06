@@ -1,7 +1,7 @@
 import { createCookie } from "@/actions/handleCookie.js";
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { fetchApi } from "./src/utils/fetchApi"; // Import fetchApi
+import { fetchApiLogin } from "./src/utils/fetchApiLogin"; // Import fetchApi
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
@@ -15,7 +15,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
         try {
           let route = process.env.NEXT_PUBLIC_API_URL;
-          let data = await fetchApi(route + "login", "POST", {
+          let data = await fetchApiLogin(route + "login", "POST", {
             matricula: credentials.matricula,
             senha: credentials.senha,
           });

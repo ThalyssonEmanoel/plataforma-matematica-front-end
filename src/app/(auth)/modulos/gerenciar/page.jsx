@@ -5,50 +5,39 @@ import { fetchApi } from "@/utils/fetchApi";
 import Header from "@/components/nav-menu";
 import { ComboboxDemo } from "@/components/InputFiltroPadrao";
 import { ComboboxDemoModulos } from "@/components/InputFiltroPadraoModulo";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import ModuloCard from "@/components/ModuloCard";
 import ListAulas from "@/components/ListAulas";
 import Footer from "@/components/Footer";
-import { useSearchParams } from "next/navigation";
-import { getCookie } from "@/actions/handleCookie";
+import { useSearchParams } from "next/navigation"
 
 export default function Modulos() {
+
   const searchParams = useSearchParams();
   const moduloId = searchParams.get('moduloId') || null;
 
   const [filtroAno, setfiltroAno] = useState(null);
   const [modulo, setmodulo] = useState(moduloId);
   const [page, setPage] = useState(1);
-  const [tokenAcess, setTokenAcess] = useState(null); // Estado para armazenar o token
   const perPage = 10;
 
-  useEffect(() => {
-    async function fetchToken() {
-      const token = await getCookie("access_token");
-      setTokenAcess(token);
-    }
-    fetchToken();
-  }, []);
-
   const { isLoading, error, data } = useQuery({
-    queryKey: ["getModulosGerenciar", filtroAno, tokenAcess],
+    queryKey: ["getModulosGerenciar", filtroAno],
     queryFn: async () => {
-      if (!tokenAcess) return;
-      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + "modulo?turma_id=" + filtroAno, "GET", {}, tokenAcess);
-      console.log(filtroAno);
+      const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + "modulo?turma_id=" + filtroAno);
+      console.log(filtroAno)
       return response;
     },
-    enabled: !!filtroAno && !!tokenAcess,
+    enabled: !!filtroAno,
   });
 
   const { isLoading: isLoadingAula, error: errorAula, data: dataAula } = useQuery({
-    queryKey: ["getAulaGerenciar", modulo, page, tokenAcess],
+    queryKey: ["getAulaGerenciar", modulo, page],
     queryFn: async () => {
-      if (!tokenAcess) return;
-      const response = await fetchApi(`${process.env.NEXT_PUBLIC_API_URL}aula?modulo_id=${modulo}&page=${page}&perPage=${perPage}`, "GET", {}, tokenAcess);
+      const response = await fetchApi(`${process.env.NEXT_PUBLIC_API_URL}aula?modulo_id=${modulo}&page=${page}&perPage=${perPage}`);
       return response;
     },
-    enabled: !!modulo && !!tokenAcess,
+    enabled: !!modulo,
   });
 
   function getFrameworks() {

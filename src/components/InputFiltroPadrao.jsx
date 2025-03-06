@@ -18,8 +18,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useState, useEffect } from "react";
-import { fetchApi } from "@/utils/fetchApi";
-import { getCookie } from "@/actions/handleCookie"; // Importe a função getCookie
+import { fetchApi } from "@/utils/fetchApi"; // Importe a função fetchApi
 
 export function ComboboxDemo({ onSelect, valueSelect }) {
   const [open, setOpen] = useState(false);
@@ -31,13 +30,11 @@ export function ComboboxDemo({ onSelect, valueSelect }) {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        console.log(valueSelect);
-        const tokenAcess = await getCookie("access_token"); // Obtenha o token de acesso dos cookies
+        console.log(valueSelect)
         const response = await fetchApi(
           process.env.NEXT_PUBLIC_API_URL + "turma",
           "GET",
-          {},
-          tokenAcess // Passando o token de autenticação
+          {}
         );
 
         if (!response.isError && response.data) {

@@ -14,14 +14,13 @@ import InfoModal from "@/components/InfoModal";
 import ModalAulaCarregando from "@/components/ModalAulaCarregando";
 import DescricaoAula from "@/components/DescricaoAula";
 import Footer from "@/components/Footer";
-import { getCookie } from "@/actions/handleCookie";
+
 
 export default function Aula() {
   const [modal, setModal] = useState(true)
   const [indexAula, setIndex] = useState(0)
   const [dadosAulas, setDadosAulas] = useState(null)
   const [moduloId, setModuloId] = useState(null);
-  const [tokenAcess, setTokenAcess] = useState(null); // Estado para armazenar o token
 
   // Verifique se o código está rodando no lado do cliente
   const searchParams = useSearchParams();
@@ -30,43 +29,34 @@ export default function Aula() {
     setModuloId(modulo_id);
   }, []);
 
-  useEffect(() => {
-    async function fetchToken() {
-      const token = await getCookie("access_token");
-      setTokenAcess(token);
-    }
-    fetchToken();
-  }, []);
-
   const { isLoading, error, data } = useQuery({
-    queryKey: ['aulasConteudoGet', moduloId, tokenAcess],
+    queryKey: ['aulasConteudoGet'],
     queryFn: async () => {
-      if (!tokenAcess) return;
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&aluno_id=3&modulo_id=' + moduloId,
         "GET",
-        { aulo_id: 3 },
-        tokenAcess
+        { aulo_id: 3 }
       );
       setDadosAulas(response.data.aulas)
       return response;
+      
     },
-    enabled: !!moduloId && !!tokenAcess
+    enabled: !!moduloId
   })
 
   const { isLoading: isLoadingArquivos, error: errorArquivos, data: dataArquivos } = useQuery({
-    queryKey: ['arquivosData', indexAula, tokenAcess],
+
+    queryKey: ['arquivosData', indexAula],
     queryFn: async () => {
-      if (!tokenAcess) return;
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + dadosAulas[indexAula].id,
         "GET",
-        {},
-        tokenAcess
+        {}
       );
       return response;
+
     },
-    enabled: !isLoading && !!tokenAcess
+    enabled: !isLoading
   })
 
   if (data && data.error) {
@@ -110,50 +100,52 @@ export default function Aula() {
     )
   }
 
+
+
   return (
     <>
-      <div className='min-h-screen'>
-        <Header
-          texto={{
-            nome1: "Conteúdo"
-          }}
-          link={{
-            n1: "/aula?modulo_id=2"
-          }}
-          mainPage="nome1">
-        </Header>
+     <div className='min-h-screen'>
+      <Header
+        texto={{
+          nome1: "Conteúdo"
+        }}
+        link={{
+          n1: "/aula?modulo_id=2"
+        }}
+        mainPage="nome1">
+      </Header>
 
-        <main className="flex w-full overflow-hidden">
-          <div className={`mb-20 ${modal ? "w-3/4 overflow-hidden" : "w-full"}`}>
+      <main className="flex w-full overflow-hidden">
+        <div className={`mb-20 ${modal ? "w-3/4 overflow-hidden" : "w-full"}`}>
 
-            <div className="flex flex-col gap-4">
-              <ReactPlayer
-                url={(dadosAulas[indexAula].video).split('&list=')[0]}
-                controls
-                width="100%"
-                height="700px"
-                data-test="aula-videoPlayer"
-              />
-            </div>
-
-            <DescricaoAula
-              dadosAulas={dadosAulas}
-              data={data}
-              dataArquivos={dataArquivos}
-              modal={modal}
-              indexAula={indexAula}>
-            </DescricaoAula>
+          <div className="flex flex-col gap-4">
+            <ReactPlayer
+              url={(dadosAulas[indexAula].video).split('&list=')[0]}
+              controls
+              width="100%"
+              height="700px"
+              data-test="aula-videoPlayer"
+            />
           </div>
 
-          <ModalLateralAulas
-            setModal={setModal}
+          <DescricaoAula
             dadosAulas={dadosAulas}
-            setIndex={setIndex}
+            data={data}
+            dataArquivos={dataArquivos}
             modal={modal}
-            indexAula={indexAula}
-            feitas={data.data.feitas}>
-          </ModalLateralAulas>
-        </main>
+            indexAula={indexAula}>
+          </DescricaoAula>
+        </div>
+
+        <ModalLateralAulas
+          setModal={setModal}
+          dadosAulas={dadosAulas}
+          setIndex={setIndex}
+          modal={modal}
+          indexAula={indexAula}
+          feitas={data.data.feitas}>
+        </ModalLateralAulas>
+      </main>
       </div>
       <Footer /> {/* Footer adicionado aqui */}
     </>

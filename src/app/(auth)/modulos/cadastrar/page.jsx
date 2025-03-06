@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
+// import Button from "@/components/button";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -24,31 +25,19 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { moduloSchema } from "../../../../schemas/moduloSchemas.js";
-import React, { useEffect, useState } from "react";
+// import CustomCard from "@/components/card.jsx";
+import React from "react";
 import CardModulo from "@/components/CardModulo.jsx";
 import { toast } from "@/hooks/use-toast.js";
-import { getCookie } from "@/actions/handleCookie";
 
 export default function ModulosCadastrar() {
-  const [tokenAcess, setTokenAcess] = useState(null); // Estado para armazenar o token
-
-  useEffect(() => {
-    async function fetchToken() {
-      const token = await getCookie("access_token");
-      setTokenAcess(token);
-    }
-    fetchToken();
-  }, []);
-
   const { isLoading, error, data } = useQuery({
-    queryKey: ["repoData", tokenAcess],
+    queryKey: ["repoData"],
     queryFn: async () => {
-      if (!tokenAcess) return;
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "modulo",
         "POST",
-        {},
-        tokenAcess
+        {}
       );
 
       if (response.isError) {
@@ -57,7 +46,6 @@ export default function ModulosCadastrar() {
         return response;
       }
     },
-    enabled: !!tokenAcess,
   });
 
   const form = useForm({
@@ -86,8 +74,7 @@ export default function ModulosCadastrar() {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "modulo",
         "POST",
-        formData,
-        tokenAcess
+        formData
       );
 
       if (response.isError) {
@@ -279,11 +266,14 @@ export default function ModulosCadastrar() {
                 >
                   Criar
                 </Button>
+                {/* <Button texto="Criar" tipo="submit" largura="15rem" /> */}
               </form>
             </Form>
           </div>
         </div>
       </div>
     </main>
+
+
   );
 }

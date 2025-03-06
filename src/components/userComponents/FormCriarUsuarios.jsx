@@ -39,8 +39,7 @@ export default function FormModalAula({ fecharModal, isOpen }) {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "usuario",
         "POST",
-        { ...data, grupo_id: parseInt(data.grupo_id) },
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        { ...data, grupo_id: parseInt(data.grupo_id) }
       );
 
       if (response.isError) {

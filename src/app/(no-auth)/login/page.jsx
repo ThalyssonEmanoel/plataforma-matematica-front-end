@@ -26,7 +26,7 @@ export default function Login() {
   const [errorLogin, setErrorLogin] = useState(false)
 
   const onSubmit = async (dataForm) => {
-    console.log("DataForm::", dataForm); 
+    console.log("DataForm:", dataForm); 
     
     const response = await signIn("credentials", {
       matricula: dataForm.matricula,

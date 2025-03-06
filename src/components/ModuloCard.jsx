@@ -19,9 +19,10 @@ export default function ModuloCard({ modulo_id }) {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "modulo/" + modulo_id,
         "GET",
-        {},
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        {}
       );
+      console.log("response");
+      console.log(response);
       return response.data;
     },
     enabled: !!modulo_id,

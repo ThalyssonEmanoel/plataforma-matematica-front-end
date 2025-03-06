@@ -25,8 +25,7 @@ export default function FormPostArquivos({ aula, fecharModal }) {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "arquivos",
         "POST",
-        arquivosAula,
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        arquivosAula
       );
       if (response.isError) {
         throw response;

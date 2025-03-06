@@ -36,7 +36,7 @@ fazer-deploy:
     - kubectl get pods
 
     # Primeiro remove o deployment que estava em execução anteriormente.
-    - kubectl delete deployment plataforma-matematica-api || true
+    - kubectl delete deployment plataforma-matematica-front || true
 
     # Dependendo da situação seria interessante esperar um pouco antes de aplicar novamente
     # para impedir que por um curto período de tempo existam as duas aplicações (antiga e nova) em execução
@@ -50,5 +50,5 @@ fazer-deploy:
     
     # Log para ver se deu certo (E ver o erro caso não tenha dado)
     - kubectl get pods
-    - kubectl describe deploy/plataforma-matematica-api
-    - kubectl logs deploy/plataforma-matematica-api
+    - kubectl describe deploy/plataforma-matematica-front
+    - kubectl logs deploy/plataforma-matematica-front

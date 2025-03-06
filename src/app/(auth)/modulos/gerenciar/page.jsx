@@ -9,7 +9,7 @@ import { useState } from "react";
 import ModuloCard from "@/components/ModuloCard";
 import ListAulas from "@/components/ListAulas";
 import Footer from "@/components/Footer";
-import {useSearchParams} from "next/navigation"
+import { useSearchParams } from "next/navigation"
 
 export default function Modulos() {
 
@@ -57,31 +57,31 @@ export default function Modulos() {
 
   return (
     <>
-     <div className='min-h-screen'>
-      <Header
-        texto={{ nome1: "Gerenciar modulo" }}
-        link={{ n1: "/modulos/gerenciar" }}
-        mainPage="nome1"
-      />
-      <main className="flex flex-col gap-6 p-4 items-center">
-        <h1 className="text-4xl font-semibold pb-3 pt-3">Gerenciar Módulo</h1>
-        <div className="w-full max-w-7xl pb-[100px]">
-          <div className="flex gap-4 items-center mb-6 justify-between">
-            <div className="flex items-center gap-4 w-1/2">
-              <ComboboxDemo valueSelect={filtroAno} onSelect={(id) => setfiltroAno(id)} />
-              <ComboboxDemoModulos frameworks={data ? getFrameworks() : []} onSelect={(id) => getModulo(id)} />
+      <div className='min-h-screen'>
+        <Header
+          texto={{ nome1: "Gerenciar modulo" }}
+          link={{ n1: "/modulos/gerenciar" }}
+          mainPage="nome1"
+        />
+        <main className="flex flex-col gap-6 p-4 items-center">
+          <h1 className="text-4xl font-semibold pb-3 pt-3">Gerenciar Módulo</h1>
+          <div className="w-full max-w-7xl pb-[100px]">
+            <div className="flex gap-4 items-center mb-6 justify-between">
+              <div className="flex items-center gap-4 w-1/2">
+                <ComboboxDemo valueSelect={filtroAno} onSelect={(id) => setfiltroAno(id)} />
+                <ComboboxDemoModulos frameworks={data ? getFrameworks() : []} onSelect={(id) => getModulo(id)} />
+              </div>
             </div>
+            <ModuloCard modulo_id={modulo} />
+            <ListAulas
+              modulo_id={modulo?.id}
+              dataAula={dataAula}
+              page={page}
+              setPage={setPage}
+              totalPages={dataAula?.data?.pagination?.totalPages || 1}
+            />
           </div>
-          <ModuloCard modulo_id={modulo}/>
-          <ListAulas
-            modulo_id={modulo?.id}
-            dataAula={dataAula}
-            page={page}
-            setPage={setPage}
-            totalPages={dataAula?.data?.pagination?.totalPages || 1}
-          />
-        </div>
-      </main>
+        </main>
       </div>
       <Footer /> {/* Footer adicionado aqui */}
     </>

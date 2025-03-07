@@ -1,7 +1,7 @@
 'use client';
 import InputBusca from "@/components/InputBuscaPadrao";
 import Footer from "@/components/Footer";
-import InputFiltro, { ComboboxDemo } from "@/components/InputFiltroPadrao";
+import { ComboboxDemo } from "@/components/InputFiltroPadrao";
 import CardModulo from "@/components/CardModulo";
 import { useQuery } from "@tanstack/react-query";
 import { fetchApi } from "@/utils/fetchApi";

@@ -17,11 +17,10 @@ describe('Testando os caminhos não felizes.', () => {
     it('Acessando a tela de conteúdo com o id de modulo sendo uma string.', () => {
         cy.visit('http://localhost:3000/aula?modulo_id=sdtr')
         
-        cy.getByData('error-modal').should('be.visible')
-        cy.getByData('error-codigo').should('exist').and('have.text', 'Código do erro: 400')
-        cy.getByData('error-menssage').should('exist').and('have.text', 'Mensagem: ID do módulo deve ser um número')
+        cy.getByData('infoModal').should('be.visible')
+        cy.getByData('infoModal-button').should('exist').and('have.text', 'Voltar')
 
-        cy.get('[data-test="error-redirect"] button').click()
+        cy.getByData("infoModal-button").click()
         cy.url().should('include', '/modulos')
     })
 

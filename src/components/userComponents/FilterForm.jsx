@@ -19,7 +19,7 @@ import { Button } from "../ui/button";
 
 export const FilterForm = ({ form, setSearchNome, setSearchMat, setSearchStatus, setCurrentPage, setIsModalOpen }) => {
   return (
-    <Form {...form}>
+    <Form {...form} data-test="formFiltroUsuarios">
       <div className="flex border-b-2 justify-between items-center w-full max-w-screen-xl">
         <div className="flex flex-wrap gap-[35px] justify-center items-center mb-2">
           <FormField
@@ -27,7 +27,7 @@ export const FilterForm = ({ form, setSearchNome, setSearchMat, setSearchStatus,
             control={form.control}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Nome</FormLabel>
+                <FormLabel data-test="labelFiltroNome">Nome</FormLabel>
                 <FormControl>
                   <Input
                     type="text"
@@ -40,6 +40,7 @@ export const FilterForm = ({ form, setSearchNome, setSearchMat, setSearchStatus,
                       setCurrentPage(1);
                     }}
                     value={field.value || ""}
+                    data-test="inputFiltroNome"
                   />
                 </FormControl>
               </FormItem>
@@ -73,7 +74,7 @@ export const FilterForm = ({ form, setSearchNome, setSearchMat, setSearchStatus,
             name="status"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="">Status</FormLabel>
+                <FormLabel className="" data-test="labelFiltroStatus">Status</FormLabel>
                 <Select
                   onValueChange={(value) => {
                     field.onChange(value);
@@ -81,16 +82,17 @@ export const FilterForm = ({ form, setSearchNome, setSearchMat, setSearchStatus,
                     setCurrentPage(1);
                   }}
                   value={field.value || ""}
+                  data-test="selectFiltroStatus"
                 >
                   <SelectTrigger className="w-[130px] h-10 text-base border border-gray-300 rounded-md">
                     <SelectValue placeholder="Selecione" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem value="true" className="w-[120px] h-10">
+                      <SelectItem value="true" className="w-[120px] h-10" data-test="selectItemAtivo">
                         Ativo
                       </SelectItem>
-                      <SelectItem value="false" className="w-[120px] h-10">
+                      <SelectItem value="false" className="w-[120px] h-10" data-test="selectItemInativo">
                         Inativo
                       </SelectItem>
                     </SelectGroup>
@@ -102,8 +104,9 @@ export const FilterForm = ({ form, setSearchNome, setSearchMat, setSearchStatus,
         </div>
         <Button
           type="button"
-          className="btn h-10 border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black ml-4"
+          className="btn h-10 border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black ml-4 mt-4"
           onClick={() => setIsModalOpen(true)}
+          data-test="botaoCadastrarUsuario"
         >
           Cadastrar Usuario
         </Button>

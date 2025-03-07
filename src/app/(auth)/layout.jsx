@@ -7,13 +7,15 @@ export default async function AuthLayout({ children }) {
   const session = await auth();
 
   const token = await getCookie("access_token");
-  const permissoes = await getCookie("permissoes");
+  const permissoes = await getCookie("PermissoesUser");
+  const nome = await getCookie("nome");
+  const matricula = await getCookie("matricula");
 
   if (!session) {
     redirect("/login");
   }
   return (
-    <ApplicationProvider token={token} permissoes={permissoes}>
+    <ApplicationProvider token={token} permissoes={permissoes} nome={nome} matricula={matricula}>
       <>{children}</>
     </ApplicationProvider>
   );

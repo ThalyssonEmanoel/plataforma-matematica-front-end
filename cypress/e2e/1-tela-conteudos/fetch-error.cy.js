@@ -17,10 +17,12 @@ describe('Testando os caminhos não felizes.', () => {
     it('Acessando a tela de conteúdo com o id de modulo sendo uma string.', () => {
         cy.visit('http://localhost:3000/aula?modulo_id=sdtr')
         
-        cy.getByData('infoModal').should('be.visible')
-        cy.getByData('infoModal-button').should('exist').and('have.text', 'Voltar')
+        cy.getByData('error-modal').should('be.visible')
+        cy.getByData('error-codigo').should('exist').and('have.text', 'Código do erro: 400')
+        cy.getByData('error-menssage').should('exist').and('have.text', 'Mensagem: ID do módulo deve ser um número')
 
-        cy.getByData("infoModal-button").click()
+        cy.getByData("error-modal-button").click()
+        cy.wait(500)
         cy.url().should('include', '/modulos')
     })
 
@@ -39,8 +41,9 @@ describe('Testando os caminhos não felizes.', () => {
         cy.getByData('error-modal').should('be.visible')
         cy.getByData('error-codigo').should('exist').and('have.text', 'Código do erro: 404')
         cy.getByData('error-menssage').should('exist').and('have.text', 'Mensagem: Nenhum arquivo encontrado.')
-
-        cy.get('[data-test="error-redirect"] button').click()
+        cy.wait(200)
+        cy.getByData("error-modal-button").click()
+        cy.wait(200)
         cy.url().should('include', '/modulos')
     })
 })

@@ -21,6 +21,7 @@ const ErrorModal = ({ errorCode, errorMessage, onClose }) => {
         <p className="mt-2 text-sm" data-test="error-menssage">Mensagem: {errorMessage}</p>
         <div className="mt-4 flex justify-end" data-test="error-redirect">
           <button
+            data-test="error-modal-button"
             className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
             onClick={handleClose}
           >

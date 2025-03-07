@@ -1,27 +1,18 @@
 describe('Testando os caminhos felizes.', () => {
-  it('Realizando login com um usuário valido.', () => {
+  beforeEach('Realizando login com um usuário valido.', () => {
+    cy.visit('http://localhost:3000/login')
 
-    cy.intercept('POST', 'http://localhost:3051/login').as('postRequest');
+    cy.getByData('inputMatricula').type('123456')
+    cy.getByData('inputSenha').type('senhatest')
+    cy.getByData('form-submit').click()
 
-    cy.visit('http://localhost:3002/login')//3000
-
-    cy.login('123456', 'senhatest')
-
-    cy.wait(1000)
-
-    cy.wait('@postRequest').then((interception) => {
-      expect(interception.response.statusCode).to.eq(200);
-
-      expect(interception.response.body).to.have.property('error', false);
-    });
-
+    // Verificando se o usuário acessou a tela de modulos.
     cy.url().should('include', '/modulos')
+})
 
-    cy.getByData('nav-menu').find('li a').contains('Usuários').should('exist');
-  });
   it('Adentrando a tela de usuário e visualizando informações.', () => {
     cy.viewport(1920, 1080)
-    cy.visit('http://localhost:3002/modulos')
+    cy.visit('http://localhost:3000/modulos')
     cy.get('ul[data-test="nav-menu"] li a').contains('Usuários').click();
     cy.wait(1000)
     cy.get('ul[data-test="nav-menu"] li a').contains('Usuários').should('have.class', 'border-verde');

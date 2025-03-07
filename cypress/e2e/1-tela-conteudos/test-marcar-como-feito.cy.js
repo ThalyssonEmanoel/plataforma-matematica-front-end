@@ -3,6 +3,21 @@ let aulaNaoFinalizadaIndex = null;
 
 
 describe('Testando a função de marcar aula como feita.', () => {
+
+    beforeEach('Realizando login com um usuário valido.', () => {
+
+        cy.visit('http://localhost:3000/login')
+
+        cy.getByData('inputMatricula').type('123458')
+        cy.getByData('inputSenha').type('senhatest')
+        cy.getByData('form-submit').click()
+
+
+        // Verificando se o usuário acessou a tela de modulos.
+        cy.url().should('include', '/modulos')
+
+    })
+
     it('Atravessando as aulas até achar uma que não esteja finalizada.', () => {
         cy.visit('http://localhost:3000/aula?modulo_id=2');
         cy.wait(2000);
@@ -29,14 +44,14 @@ describe('Testando a função de marcar aula como feita.', () => {
         cy.wait(500);
 
         cy.get(`[data-test="modal-aula-${aulaNaoFinalizadaIndex}"] button`).click()
-
+        cy.wait(700)
         cy.get('[data-test="aula-cabecalho"] .btn').click()
     });
 
     it('validando que a aula realmente foi marcada como concluída', () => {
         cy.visit('http://localhost:3000/aula?modulo_id=2');
         cy.wait(500);
-
+        
         cy.getByData(`finalizada-${aulaNaoFinalizadaIndex}`).should('exist')
         cy.getByData(`finalizada-${aulaNaoFinalizadaIndex}`).should('be.visible')
     })

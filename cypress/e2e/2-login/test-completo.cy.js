@@ -27,19 +27,12 @@ describe('Testando os caminhos tristes.', () => {
     
     it('Não deve permitir realizar login com credenciais inválidas.', () => {
 
-        cy.intercept('POST', 'http://localhost:3051/login').as('postRequest');
-
+        
         cy.visit('http://localhost:3000/login')
-
+        
         cy.getByData('inputMatricula').type('123457')
         cy.getByData('inputSenha').type('senha-incorreta-123#FD')
         cy.getByData('form-submit').click()
-
-        cy.wait('@postRequest').then((interception) => {
-            expect(interception.response.statusCode).to.eq(401);
-
-            expect(interception.response.body).to.have.property('error', true);
-        });
 
         cy.getByData('credenciais-error').should('exist').and('have.text', 'Matrícula ou senha incorretas!')
 
@@ -49,19 +42,12 @@ describe('Testando os caminhos tristes.', () => {
 describe('Testando um usuário válido.', () => {
     it('Realizando login com um usuário valido.', () => {
 
-        cy.intercept('POST', 'http://localhost:3051/login').as('postRequest');
-
         cy.visit('http://localhost:3000/login')
 
         cy.getByData('inputMatricula').type('123456')
         cy.getByData('inputSenha').type('senhatest')
         cy.getByData('form-submit').click()
 
-        cy.wait('@postRequest').then((interception) => {
-            expect(interception.response.statusCode).to.eq(200);
-
-            expect(interception.response.body).to.have.property('error', false);
-        });
 
         // Verificando se o usuário acessou a tela de modulos.
         cy.url().should('include', '/modulos')

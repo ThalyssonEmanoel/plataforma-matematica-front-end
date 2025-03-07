@@ -117,7 +117,7 @@ export default function Example() {
 
   if (isLoading) {
     return (
-      <main className="flex items-center justify-center h-screen">
+      <main className="flex items-center justify-center h-screen" data-test="loadingdCircle">
         <div className="border-t-4 border-verde border-solid w-16 h-16 rounded-full animate-spin"></div>
       </main>
     );
@@ -126,12 +126,12 @@ export default function Example() {
   if (error) return <span>Ocorreu um erro: {error.message}</span>;
 
   return (
-    <div className="min-h-screen flex flex-col gap-4">
+    <div className="min-h-screen flex flex-col gap-4" data-test="paginaUsuarios">
       <Header texto={{}} link={{}} mainPage="usuarios" />
       <div className="flex-grow">
         <div className="flex justify-center items-center w-full">
           <div className="flex justify-center flex-col items-center pt-10 max-w-screen-xl w-full">
-            <h1 className="text-5xl pb-10">Usuários</h1>
+            <h1 className="text-5xl pb-10" data-test="tituloUsuarios">Usuários</h1>
             <FilterForm
               form={form}
               setSearchNome={setSearchNome}
@@ -140,7 +140,6 @@ export default function Example() {
               setCurrentPage={setCurrentPage}
               setIsModalOpen={setIsModalOpen}
             />
-
             <div className="max-w-screen-xl w-full mt-12">
               <UserTable paginatedData={paginatedData} handleEdit={handleEdit} />
               <div className="pt-6 pb-20">

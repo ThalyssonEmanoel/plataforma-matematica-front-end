@@ -53,7 +53,7 @@ export function FormPostCSV({ fecharModal }) {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 flex flex-col items-center text-white">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 flex flex-col items-center text-white" data-test="formPostCSV">
         <FormField
           control={form.control}
           name="csvFile"
@@ -88,22 +88,24 @@ export function FormPostCSV({ fecharModal }) {
               <FormItem>
                 <div className="flex flex-col w-72 pb-5">
                   <div className="flex items-center justify-between">
-                    <FormLabel className="mb-2">CSV</FormLabel>
+                    <FormLabel className="mb-2" data-test="labelCSV">CSV</FormLabel>
                     <FormControl>
                       <InputArquivos
                         id="csvFile"
                         multiple
                         onChange={handleFileChange}
+                        data-test="inputCSV"
                       />
                     </FormControl>
                   </div>
-                  <div className="mt-2 text-sm space-y-2">
+                  <div className="mt-2 text-sm space-y-2" data-test="listaArquivosCSV">
                     {files.map((file) => (
-                      <div key={file.name} className="flex items-center justify-start">
+                      <div key={file.name} className="flex items-center justify-start" data-test={`arquivoCSV-${file.name}`}>
                         <button
                           type="button"
                           onClick={() => removeFile(file.name)}
                           className="ml-2"
+                          data-test={`botaoRemoverArquivo-${file.name}`}
                         >
                           <img
                             src="/lixeiraVermelha.png"
@@ -119,7 +121,7 @@ export function FormPostCSV({ fecharModal }) {
                         </span>
                       </div>
                     ))}
-                    {files.length === 0 && <span>Nenhum arquivo selecionado</span>}
+                    {files.length === 0 && <span data-test="nenhumArquivoSelecionado">Nenhum arquivo selecionado</span>}
                   </div>
                 </div>
                 <FormMessage />
@@ -127,7 +129,7 @@ export function FormPostCSV({ fecharModal }) {
             );
           }}
         />
-        <Submit texto="Enviar" largura="12rem" />
+        <Submit texto="Enviar" largura="12rem" data-test="botaoEnviarCSV" />
       </form>
     </Form>
   );

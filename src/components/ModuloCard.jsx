@@ -21,8 +21,6 @@ export default function ModuloCard({ modulo_id }) {
         "GET",
         {}
       );
-      console.log("response");
-      console.log(response);
       return response.data;
     },
     enabled: !!modulo_id,

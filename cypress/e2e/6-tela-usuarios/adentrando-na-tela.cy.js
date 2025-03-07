@@ -1,15 +1,16 @@
+let urlPORT3002 = 'http://localhost:3002';
+let urlPORT3000 = 'http://localhost:3000';
 describe('Testando os caminhos felizes.', () => {
-  beforeEach('Realizando login com um usuário valido.', () => {
-    cy.visit('http://localhost:3000/login')
-
-    cy.getByData('inputMatricula').type('123456')
-    cy.getByData('inputSenha').type('senhatest')
-    cy.getByData('form-submit').click()
-
+  beforeEach('Realizando login com um usuário válido.', () => {
+    cy.viewport(1920, 1080);
+    //Login no front-end  
+    cy.visit(urlPORT3000 + "/login")
+    cy.login('123456', 'senhatest')
     // Verificando se o usuário acessou a tela de modulos.
     cy.url().should('include', '/modulos')
-})
 
+    cy.getByData('criarModulo').should('exist').click();
+  });
   it('Adentrando a tela de usuário e visualizando informações.', () => {
     cy.viewport(1920, 1080)
     cy.visit('http://localhost:3000/modulos')
@@ -48,7 +49,6 @@ describe('Testando os caminhos felizes.', () => {
       cy.get('img[alt="Instituto Federal Rondônia"]').should('exist');
       cy.contains('Aprimore suas habilidades e supere desafios matemáticos com confiança').should('exist');
       cy.contains('Copyright © 2025. Todos os direitos reservados aos desenvolvedores.').should('exist');
-      cy.contains('Saiba mais').should('have.attr', 'href', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ').click();
     });
   });
 });

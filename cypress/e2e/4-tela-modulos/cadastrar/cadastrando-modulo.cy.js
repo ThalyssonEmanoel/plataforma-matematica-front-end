@@ -1,136 +1,133 @@
-describe('Testando o caminho felize.', () => {
-    it('Realizando login com um usuário valido.', () => {
+let urlPORT3002 = 'http://localhost:3002';
+let urlPORT3000 = 'http://localhost:3000';
 
-        cy.intercept('POST', 'http://localhost:3051/login').as('postRequest');
+describe('Testando a tela de cadastrar módulos.', () => {
+  beforeEach('Realizando login com um usuário válido.', () => {
+    cy.viewport(1920, 1080);
+    //Login no front-end  
+    cy.visit(urlPORT3000 + "/login")
 
-        cy.visit('http://localhost:3000/login')//Acessando a página de login com o localhost e a porta 3001, mas o normal é que seja feito na porta 3000
+    cy.login('123456', 'senhatest')
 
-        cy.getByData('inputMatricula').type('123456')
-        cy.getByData('inputSenha').type('senhatest')
-        cy.getByData('form-submit').click()
+    // Verificando se o usuário acessou a tela de modulos.
+    cy.url().should('include', '/modulos')
 
-        cy.wait('@postRequest').then((interception) => {
-            expect(interception.response.statusCode).to.eq(200);
+    cy.getByData('criarModulo').should('exist').click();
+  });
+  describe('Caminho feliz.', () => {
 
-            expect(interception.response.body).to.have.property('error', false);
-        });
+    it('Cadastrando módulos.', () => {
+      cy.visit(urlPORT3000 + "/modulos/cadastrar");
 
-        cy.url().should('include', '/modulos')
+      cy.getByData('input-titulo').should('exist').type('Fazendo o teste do cypress');
+      cy.getByData('card-criar-modulo').within(() => {
+        cy.get('h3').should('contain', 'Fazendo o teste do cypress');
+      });
 
-        cy.getByData('criarModulo').should('exist').click();
+      cy.getByData('input-descricao').should('exist').type('Sombras dançam em labirintos etéreos...');
+      cy.getByData('card-criar-modulo').within(() => {
+        cy.get('p').should('contain', 'Sombras dançam em labirintos etéreos...');
+      });
+
+      cy.getByData('input-imagem').should('exist').selectFile('cypress/fixtures/random.png', { force: true });
+      cy.getByData('card-criar-modulo').within(() => {
+        cy.get('img').should('have.attr', 'src').and('include', 'blob:');
+      });
+
+      cy.getByData('select-turma-id').should('exist').click();
+      cy.getByData('select-item-1').should('exist').click();
+      cy.getByData('btn-criar-modulo').should('exist').click();
+      cy.getByData('toast-sucesso-criar-modulo').should('contain', 'Módulo criado com sucesso.');
     });
+  });
 
-    it('Verificando existência dos componentes da tela de cadastrar módulos.', () => {
-        cy.visit('http://localhost:3000/modulos/cadastrar');
+  describe('Testando o caminho infeliz.', () => {
 
-        cy.get('[data-test="input-titulo"]').should('exist').type('Fazendo o teste do cypress');
-        cy.get('[data-test="card-criar-modulo"]').within(() => {
-            cy.get('h3').should('contain', 'Fazendo o teste do cypress');
-        });
-
-        cy.get('[data-test="input-descricao"]').should('exist').type('Sombras dançam em labirintos etéreos...');
-        cy.get('[data-test="card-criar-modulo"]').within(() => {
-            cy.get('p').should('contain', 'Sombras dançam em labirintos etéreos...');
-        });
-        
-        cy.get('[data-test="input-imagem"]').should('exist').selectFile('cypress/fixtures/random.png', {force: true});
-        cy.get('[data-test="card-criar-modulo"]').within(() => {
-            cy.get('img').should('have.attr', 'src').and('include', 'blob:');
-        });
-        
-        cy.get('[data-test="select-turma-id"]').should('exist').click();
-        cy.get('[data-test="select-item-1"]').should('exist').click();
-        cy.get('[data-test="btn-criar-modulo"]').should('exist');//.click();
-    });
-
-    //Fazer o teste de quando o card de mensagem de envio aparecer e verificar se o módulo foi cadastrado indo na tela de módulos
-});
-
-describe('Testando o caminho infeliz.', () => {
     it('Deve retornar um erro ao tentar cadastrar um módulo sem preencher os campos.', () => {
-        cy.visit('http://localhost:3000/modulos/cadastrar');
+      cy.visit(urlPORT3000 + "/modulos/cadastrar");
 
-        cy.get('[data-test="btn-criar-modulo"]').should('exist').click();
+      cy.getByData('btn-criar-modulo').should('exist').click();
 
-        cy.get('[data-test="msg-erro-titulo-cadastrar-modulo"]').should('contain', 'Título é obrigatório.');
-        cy.get('[data-test="msg-erro-descricao-cadastrar-modulo"]').should('contain', 'Descrição é obrigatória.');
-        cy.get('[data-test="msg-erro-imagem-cadastrar-modulo"]').should('contain', 'Selecione uma imagem.');
-        cy.get('[data-test="msg-erro-turma-cadastrar-modulo"]').should('contain', 'Você precisa selecionar uma turma.');
+      cy.getByData('msg-erro-titulo-cadastrar-modulo').should('contain', 'Título é obrigatório.');
+      cy.getByData('msg-erro-descricao-cadastrar-modulo').should('contain', 'Descrição é obrigatória.');
+      cy.getByData('msg-erro-imagem-cadastrar-modulo').should('contain', 'Selecione uma imagem.');
+      cy.getByData('msg-erro-turma-cadastrar-modulo').should('contain', 'Você precisa selecionar uma turma.');
     });
 
     it('Deve retornar um erro ao tentar cadastrar um módulo sem preencher o título.', () => {
-        cy.visit('http://localhost:3000/modulos/cadastrar');
+      cy.visit(urlPORT3000 + "/modulos/cadastrar");
 
-        cy.get('[data-test="input-descricao"]').should('exist').type('Sombras dançam em labirintos etéreos...');
-        cy.get('[data-test="card-criar-modulo"]').within(() => {
-            cy.get('p').should('contain', 'Sombras dançam em labirintos etéreos...');
-        });
-        cy.get('[data-test="input-imagem"]').should('exist').selectFile('cypress/fixtures/random.png', {force: true});
-        cy.get('[data-test="card-criar-modulo"]').within(() => {
-            cy.get('img').should('have.attr', 'src').and('include', 'blob:');
-        });
-        cy.get('[data-test="select-turma-id"]').should('exist').click();
-        cy.get('[data-test="select-item-1"]').should('exist').click();
+      cy.getByData('input-descricao').should('exist').type('Sombras dançam em labirintos etéreos...');
+      cy.getByData('card-criar-modulo').within(() => {
+        cy.get('p').should('contain', 'Sombras dançam em labirintos etéreos...');
+      });
+      cy.getByData('input-imagem').should('exist').selectFile('cypress/fixtures/random.png', { force: true });
+      cy.getByData('card-criar-modulo').within(() => {
+        cy.get('img').should('have.attr', 'src').and('include', 'blob:');
+      });
+      cy.getByData('select-turma-id').should('exist').click();
+      cy.getByData('select-item-1').should('exist').click();
 
-        cy.get('[data-test="btn-criar-modulo"]').should('exist').click();
-        cy.get('[data-test="msg-erro-titulo-cadastrar-modulo"]').should('contain', 'Título é obrigatório.');
+      cy.getByData('btn-criar-modulo').should('exist').click();
+      cy.getByData('msg-erro-titulo-cadastrar-modulo').should('contain', 'Título é obrigatório.');
     });
 
     it('Deve retornar um erro ao tentar cadastrar um módulo sem preencher a descrição.', () => {
-        cy.visit('http://localhost:3000/modulos/cadastrar');
+      cy.visit(urlPORT3000 + "/modulos/cadastrar");
 
-        cy.get('[data-test="input-titulo"]').should('exist').type('Fazendo o teste do cypress');
-        cy.get('[data-test="card-criar-modulo"]').within(() => {
-            cy.get('h3').should('contain', 'Fazendo o teste do cypress');
-        });
-        cy.get('[data-test="input-imagem"]').should('exist').selectFile('cypress/fixtures/random.png', {force: true});
-        cy.get('[data-test="card-criar-modulo"]').within(() => {
-            cy.get('img').should('have.attr', 'src').and('include', 'blob:');
-        });
-        cy.get('[data-test="select-turma-id"]').should('exist').click();
-        cy.get('[data-test="select-item-1"]').should('exist').click();
+      cy.getByData('input-titulo').should('exist').type('Fazendo o teste do cypress');
+      cy.getByData('card-criar-modulo').within(() => {
+        cy.get('h3').should('contain', 'Fazendo o teste do cypress');
+      });
+      cy.getByData('input-imagem').should('exist').selectFile('cypress/fixtures/random.png', { force: true });
+      cy.getByData('card-criar-modulo').within(() => {
+        cy.get('img').should('have.attr', 'src').and('include', 'blob:');
+      });
+      cy.getByData('select-turma-id').should('exist').click();
+      cy.getByData('select-item-1').should('exist').click();
 
-        cy.get('[data-test="btn-criar-modulo"]').should('exist').click();
-        cy.get('[data-test="msg-erro-descricao-cadastrar-modulo"]').should('contain', 'Descrição é obrigatória.');
+      cy.getByData('btn-criar-modulo').should('exist').click();
+      cy.getByData('msg-erro-descricao-cadastrar-modulo').should('contain', 'Descrição é obrigatória.');
     });
 
     it('Deve retornar um erro ao tentar cadastrar um módulo sem preencher a imagem.', () => {
-        cy.visit('http://localhost:3000/modulos/cadastrar');
+      cy.visit(urlPORT3000 + "/modulos/cadastrar");
 
-        cy.get('[data-test="input-titulo"]').should('exist').type('Fazendo o teste do cypress');
-        cy.get('[data-test="card-criar-modulo"]').within(() => {
-            cy.get('h3').should('contain', 'Fazendo o teste do cypress');
-        });
-        cy.get('[data-test="input-descricao"]').should('exist').type('Sombras dançam em labirintos etéreos...');
-        cy.get('[data-test="card-criar-modulo"]').within(() => {
-            cy.get('p').should('contain', 'Sombras dançam em labirintos etéreos...');
-        });
-        cy.get('[data-test="select-turma-id"]').should('exist').click();
-        cy.get('[data-test="select-item-1"]').should('exist').click();
+      cy.getByData('input-titulo').should('exist').type('Fazendo o teste do cypress');
+      cy.getByData('card-criar-modulo').within(() => {
+        cy.get('h3').should('contain', 'Fazendo o teste do cypress');
+      });
+      cy.getByData('input-descricao').should('exist').type('Sombras dançam em labirintos etéreos...');
+      cy.getByData('card-criar-modulo').within(() => {
+        cy.get('p').should('contain', 'Sombras dançam em labirintos etéreos...');
+      });
+      cy.getByData('select-turma-id').should('exist').click();
+      cy.getByData('select-item-1').should('exist').click();
 
-        cy.get('[data-test="btn-criar-modulo"]').should('exist').click();
-        cy.get('[data-test="msg-erro-imagem-cadastrar-modulo"]').should('contain', 'Selecione uma imagem.');
+      cy.getByData('btn-criar-modulo').should('exist').click();
+      cy.getByData('msg-erro-imagem-cadastrar-modulo').should('contain', 'Selecione uma imagem.');
     });
 
     it('Deve retornar um erro ao tentar cadastrar um módulo sem preencher a turma.', () => {
-        cy.visit('http://localhost:3000/modulos/cadastrar');
+      cy.visit(urlPORT3000 + "/modulos/cadastrar");
 
-        cy.get('[data-test="input-titulo"]').should('exist').type('Fazendo o teste do cypress');
-        cy.get('[data-test="card-criar-modulo"]').within(() => {
-            cy.get('h3').should('contain', 'Fazendo o teste do cypress');
-        });
-        cy.get('[data-test="input-descricao"]').should('exist').type('Sombras dançam em labirintos etéreos...');
-        cy.get('[data-test="card-criar-modulo"]').within(() => {
-            cy.get('p').should('contain', 'Sombras dançam em labirintos etéreos...');
-        });
-        cy.get('[data-test="input-imagem"]').should('exist').selectFile('cypress/fixtures/random.png', {force: true});
-        cy.get('[data-test="card-criar-modulo"]').within(() => {
-            cy.get('img').should('have.attr', 'src').and('include', 'blob:');
-        });
+      cy.getByData('input-titulo').should('exist').type('Fazendo o teste do cypress');
+      cy.getByData('card-criar-modulo').within(() => {
+        cy.get('h3').should('contain', 'Fazendo o teste do cypress');
+      });
+      cy.getByData('input-descricao').should('exist').type('Sombras dançam em labirintos etéreos...');
+      cy.getByData('card-criar-modulo').within(() => {
+        cy.get('p').should('contain', 'Sombras dançam em labirintos etéreos...');
+      });
+      cy.getByData('input-imagem').should('exist').selectFile('cypress/fixtures/random.png', { force: true });
+      cy.getByData('card-criar-modulo').within(() => {
+        cy.get('img').should('have.attr', 'src').and('include', 'blob:');
+      });
 
-        cy.get('[data-test="btn-criar-modulo"]').should('exist').click();
-        cy.get('[data-test="msg-erro-turma-cadastrar-modulo"]').should('contain', 'Você precisa selecionar uma turma.');
+      cy.getByData('btn-criar-modulo').should('exist').click();
+      cy.getByData('msg-erro-turma-cadastrar-modulo').should('contain', 'Você precisa selecionar uma turma.');
     });
 
     //Fazer o erro de quando o card de mensagem de envio não aparecer
+  });
 });

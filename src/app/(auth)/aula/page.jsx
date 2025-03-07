@@ -39,7 +39,7 @@ export default function Aula() {
       );
       setDadosAulas(response.data.aulas)
       return response;
-      
+
     },
     enabled: !!moduloId
   })
@@ -53,6 +53,7 @@ export default function Aula() {
         "GET",
         {}
       );
+      console.log(indexAula)
       return response;
 
     },
@@ -104,48 +105,51 @@ export default function Aula() {
 
   return (
     <>
-     <div className='min-h-screen'>
-      <Header
-        texto={{
-          nome1: "Conteúdo"
-        }}
-        link={{
-          n1: "/aula?modulo_id=2"
-        }}
-        mainPage="nome1">
-      </Header>
+      <div className='min-h-screen'>
+        <Header
+          texto={{
+            nome1: "Conteúdo"
+          }}
+          link={{
+            n1: "/aula?modulo_id=2"
+          }}
+          mainPage="nome1">
+        </Header>
 
-      <main className="flex w-full overflow-hidden">
-        <div className={`mb-20 ${modal ? "w-3/4 overflow-hidden" : "w-full"}`}>
+        <main className="flex w-full overflow-hidden">
+          <div className={`mb-20 ${modal ? "w-3/4 overflow-hidden" : "w-full"}`}>
 
-          <div className="flex flex-col gap-4">
-            <ReactPlayer
-              url={(dadosAulas[indexAula].video).split('&list=')[0]}
-              controls
-              width="100%"
-              height="700px"
-              data-test="aula-videoPlayer"
-            />
+            <div className="flex flex-col gap-4">
+              {dadosAulas && dadosAulas[indexAula] && (
+                <ReactPlayer
+                  url={(dadosAulas[indexAula].video).split('&list=')[0]}
+                  controls
+                  width="100%"
+                  height="700px"
+                  data-test="aula-videoPlayer"
+                />
+              )}
+
+            </div>
+
+            <DescricaoAula
+              dadosAulas={dadosAulas}
+              data={data}
+              dataArquivos={dataArquivos}
+              modal={modal}
+              indexAula={indexAula}>
+            </DescricaoAula>
           </div>
 
-          <DescricaoAula
+          <ModalLateralAulas
+            setModal={setModal}
             dadosAulas={dadosAulas}
-            data={data}
-            dataArquivos={dataArquivos}
+            setIndex={setIndex}
             modal={modal}
-            indexAula={indexAula}>
-          </DescricaoAula>
-        </div>
-
-        <ModalLateralAulas
-          setModal={setModal}
-          dadosAulas={dadosAulas}
-          setIndex={setIndex}
-          modal={modal}
-          indexAula={indexAula}
-          feitas={data.data.feitas}>
-        </ModalLateralAulas>
-      </main>
+            indexAula={indexAula}
+            feitas={data.data.feitas}>
+          </ModalLateralAulas>
+        </main>
       </div>
       <Footer /> {/* Footer adicionado aqui */}
     </>

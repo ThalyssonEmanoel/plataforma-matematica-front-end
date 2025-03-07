@@ -1,10 +1,17 @@
 'use client';
 import { useRouter } from "next/navigation";
 import VerificarPermissao from './VerificarPermissao';
+import { useEffect, useState } from "react";
 
 const CardModulo = ({ titulo, descricao, image, id = null, dataTest = null, buttonActive = true }) => {
   const router = useRouter();
+  const [imgSrc, setImgSrc] = useState('/image1.png');
 
+  useEffect(() => {
+    if (image) {
+      setImgSrc(image);
+    }
+  }, [image]);
 
   const handleImageError = () => {
     setImgSrc('/image1.png'); // Imagem de fallback caso haja erro no carregamento
@@ -45,9 +52,10 @@ const CardModulo = ({ titulo, descricao, image, id = null, dataTest = null, butt
             {/* Imagem */}
             <div className="h-52 bg-gray-200 flex-shrink-0">
               <img
-                src={image}
+                src={imgSrc}
                 alt="Imagem do módulo"
                 className="w-full h-full object-cover"
+                onError={handleImageError}
               />
             </div>
 

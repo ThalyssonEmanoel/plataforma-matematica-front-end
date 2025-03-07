@@ -39,8 +39,7 @@ export default function FormModalUsuario({ fecharModal, isOpen }) {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "usuario",
         "POST",
-        { ...data, grupo_id: parseInt(data.grupo_id) },
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        { ...data, grupo_id: parseInt(data.grupo_id) }
       );
 
       if (response.isError) {
@@ -122,7 +121,7 @@ export default function FormModalUsuario({ fecharModal, isOpen }) {
                   <FormControl>
                     <Input
                       data-test="inputSenha"
-                      type="text"
+                      type="password"
                       className="w-80 placeholder:text-base"
                       value={field.value}
                       placeholder="Ex: ALUNO1"

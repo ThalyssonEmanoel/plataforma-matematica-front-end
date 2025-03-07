@@ -35,8 +35,7 @@ export default function Aula() {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + 'aula?perPage=1000&aluno_id=3&modulo_id=' + moduloId,
         "GET",
-        { aulo_id: 3 },
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        { aulo_id: 3 }
       );
       setDadosAulas(response.data.aulas)
       return response;
@@ -52,8 +51,7 @@ export default function Aula() {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + 'arquivos?aula_id=' + dadosAulas[indexAula].id,
         "GET",
-        {},
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        {}
       );
       return response;
 

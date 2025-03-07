@@ -32,6 +32,7 @@ export default function Example() {
     },
   });
 
+
   const form = useForm({
     defaultValues: {
       nome: "",
@@ -87,7 +88,6 @@ export default function Example() {
         `${process.env.NEXT_PUBLIC_API_URL}usuario/${updatedUsuario.id}`,
         "PATCH",
         updatedUsuario,
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
       );
 
       if (!response.error) {

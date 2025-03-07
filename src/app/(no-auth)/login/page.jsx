@@ -1,18 +1,16 @@
 'use client'
 
 import { useState } from "react"
-import { useQuery } from "@tanstack/react-query";
-import { fetchApi } from "@/utils/fetchApi"
-import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react"
+import { useRouter } from "next/navigation"
 import Image from "next/image"
 import Submit from "@/components/Submit"
-import env from "dotenv"
 import './../../../global.css';
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { login } from "../../../schemas/loginSchema";
+import { loginSchema } from "../../../schemas/loginSchema";
 import {
   Form,
   FormControl,
@@ -22,40 +20,29 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 
-env.config();
-
 export default function Login() {
 
   const router = useRouter();
-  const [dadosLogin, setDadosLogin] = useState(false)
   const [errorLogin, setErrorLogin] = useState(false)
 
-  const { isLoading, error, data } = useQuery({
-    queryKey: ["loginPost",dadosLogin],
-    queryFn: async () => {
-      const response = await fetchApi(
-        process.env.NEXT_PUBLIC_API_URL + "login",
-        "POST",
-        dadosLogin,
-        null
-      );
-      if (response.error) {
-        setErrorLogin(response.error)
-        throw response;
-      } else {
-        router.push('/modulos')
-        return response;
-      }
-    },
-    enabled: !!dadosLogin,
-  });
+  const onSubmit = async (dataForm) => {
+    console.log("DataForm:", dataForm); 
+    
+    const response = await signIn("credentials", {
+      matricula: dataForm.matricula,
+      senha: dataForm.senha,
+      redirect: false
+    });
 
-  const onSubmit = (dataForm) => {
-    setDadosLogin(dataForm)
+    if (response.ok && !response.error) {
+      router.replace("/modulos");
+    } else {
+      setErrorLogin("Matrícula ou senha incorretas!");
+    }
   };
 
   const form = useForm({
-    resolver: zodResolver(login),
+    resolver: zodResolver(loginSchema),
     defaultValues: {
       matricula: "",
       senha: "",
@@ -80,7 +67,7 @@ export default function Login() {
           <h2 className="text-2xl text-center mb-10 text-preto">
             Login
           </h2>
-          {errorLogin && <p className="text-red-600 text-sm" data-test="credenciais-error">Matrícula ou senha incorretas!</p>}
+          {errorLogin && <p className="text-red-600 text-sm" data-test="credenciais-error">{errorLogin}</p>}
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
 

@@ -28,8 +28,7 @@ export function FormPostCSV({ fecharModal }) {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "usuario/csv",
         "POST",
-        formData,
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        formData
       );
 
       if (response.code === 201 || response.code === 200) {

@@ -36,6 +36,7 @@
     "json-server": "^1.0.0-beta.3",
     "lucide-react": "^0.468.0",
     "next": "^15.0.3",
+    "next-auth": "^5.0.0-beta.25",
     "postcss": "^8.4.49",
     "prop-types": "^15.8.1",
     "react": "^18.3.1",

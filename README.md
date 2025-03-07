@@ -1,26 +1,28 @@
-## Tela Módulo
+## Tela de módulo
 - **Responsável:** Daniel
 
-## Tela Conteúdo
+## Edição de usuários
+- **Responsável:** Daniel
+
+## Tela de criar aulas
 - **Responsável:** Lucas
 
-## Tela Criar Módulo
+## Tela de atualizar aulas
+- **Responsável:** Lucas
+
+## Tela de editar módulos
+- **Responsável:** Lucas
+
+## Tela de Usuário
 - **Responsável:** Thalysson
 
-## Tela Login
-- **Responsável:** Vitor Rocha
+## Tela de login
+- **Responsável:** Thalysson 
 
-## Tela Alterar Senha
-- **Responsável:** Vitor Rocha
+## Tela de alterar senha
+- **Responsável:** Thalysson
 
 ---
-
-## Componentes Globais
-
-- **Botão Padrão:** Lucas
-- **Input Padrão:** Daniel
-- **Botão Data-List:** Vitor Rocha
-- **Nav-Bar:** Thalysson
 
 # Plano de Teste
 
@@ -49,6 +51,9 @@ RF007 – O sistema deve permitir remover uma aula  |   |
 RF008 – O sistema deve permitir a visualização de uma vídeo-aula  |   |
 RF009 – O sistema deve permitir o download de PDFs de uma aula  |   |
 RF010 – O sistema deve permitir marcar uma aula como feita  |   |
+RF011 – O sistema deve permitir visualizar os usuários  |   |
+RF012 – O sistema deve permitir editar os usuários  |   |
+RF013 – O sistema deve permitir inseir usuários com um csv |   |
 
 ### Casos de Teste
 
@@ -66,6 +71,7 @@ Cadastrar módulos | ● O administrador deverá poder inserir um título para o
 
 Funcionalidades   | Comportamento Esperado | Verificações |  Critérios de Aceite  |
 -----------|--------|--------|--------| 
+| Login | ● O usuário deve conseguir fazer o login na página. | ● Ao colocar a matrícula errada deverá aparecer uma mensagem de erro no campo de matrícula ; <br> ● Ao colocar a senha errada deverá aparecer uma mensagem de erro no campo de senha; <br> ● Os campos de inserção de matrícula e senha devem ser exibidos corretamente. | ● Após preencher todos os campos corretamente e seguir adiante deverá entrar na página principal.      |
 | Renderização da Tela  | ● Os elementos principais da página devem ser exibidos corretamente ao carregar a tela.     | ● O botão de abrir modal deve estar visível. <br> ● O player de vídeo deve existir. <br> ● O título deve ser exibido com o texto "Introdução à Álgebra: Conceitos Básicos". <br> ● A descrição e os conteúdos devem existir. <br> ● Botões e cabeçalho devem ser exibidos. | ● Ao acessar a URL `http://localhost:3000/aula?modulo_id=2`, os elementos mencionados devem estar presentes e visíveis conforme especificado. |
 | Reprodução do Vídeo   | ● O vídeo da aula deve ser carregado e visível com origem no YouTube.                       | ● O `iframe` do vídeo deve existir e estar visível. <br> ● A URL do vídeo deve conter a palavra "youtube.com".            | ● O vídeo deve carregar em um `iframe` e ser visível ao usuário em até 2 segundos. <br> ● A origem do vídeo deve ser o YouTube. |
 | Redirecionamento de PDF | ● O botão de conteúdo e gabaritos devem abrir arquivos PDF ao serem clicados.              | ● A função `window.open` deve ser chamada com URLs contendo `/api/arquivo?path=` após clicar em: <br> ○ `aula-conteudo-0` <br> ○ `aula-gabarito-1` <br> ○ `aula-gabarito-2`. | ● Ao clicar nos botões de conteúdo e gabaritos, os arquivos PDF devem abrir corretamente na URL fornecida.                  |

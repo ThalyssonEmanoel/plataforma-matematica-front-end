@@ -10,7 +10,9 @@ const DescricaoAula = ({ dadosAulas, data, dataArquivos, modal, indexAula }) => 
         <div className={modal ? "" : "w-9/12"}>
           <div className="flex items-center justify-between p-3" data-test="aula-cabecalho" >
             <h1 className="w-full text-center text-2xl" data-test="aula-titulo">{dadosAulas && dadosAulas[indexAula].titulo}</h1>
+            {dadosAulas && dadosAulas[indexAula] && (
             <FinalizarAula aula_id={dadosAulas[indexAula].id} feitas={data.data.feitas} ></FinalizarAula>
+            )}
           </div>
 
           <p className="text-justify p-3" data-test="aula-descricao">{dadosAulas && dadosAulas[indexAula].descricao}</p>

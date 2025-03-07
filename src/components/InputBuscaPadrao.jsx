@@ -5,6 +5,7 @@ const InputBusca = ({ value, onChange }) => {
         <div className="border border-gray-300 rounded-lg w-full max-w-lg p-2">
             <input
                 type="text"
+                data-test="input-buscar"
                 placeholder="Buscar"
                 className="w-full outline-none text-gray-700"
                 value={value} // Valor controlado

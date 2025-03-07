@@ -30,11 +30,11 @@ export function ComboboxDemo({ onSelect, valueSelect }) {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        console.log(valueSelect)
         const response = await fetchApi(
           process.env.NEXT_PUBLIC_API_URL + "turma",
           "GET",
-          {},
-          process.env.NEXT_PUBLIC_PROFESSOR_TOKEN // Passando o token de autenticação
+          {}
         );
 
         if (!response.isError && response.data) {

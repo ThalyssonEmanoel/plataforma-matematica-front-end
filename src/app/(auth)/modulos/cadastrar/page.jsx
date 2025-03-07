@@ -37,8 +37,7 @@ export default function ModulosCadastrar() {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "modulo",
         "POST",
-        {},
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        {}
       );
 
       if (response.isError) {
@@ -75,8 +74,7 @@ export default function ModulosCadastrar() {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "modulo",
         "POST",
-        formData,
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        formData
       );
 
       if (response.isError) {
@@ -138,6 +136,7 @@ export default function ModulosCadastrar() {
             <CardModulo
               titulo={moduleName || "Título do Módulo"}
               descricao={moduleDescription || "Descrição do módulo."}
+              buttonActive={false}
               image={
                 imageCard
                   ? URL.createObjectURL(imageCard)
@@ -275,7 +274,7 @@ export default function ModulosCadastrar() {
         </div>
       </div>
     </main>
-    
-    
+
+
   );
 }

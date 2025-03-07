@@ -22,7 +22,7 @@ import Image from "next/image";
 import { showToast } from "@/utils/responseMenssage";
 import { FormPostCSV } from "./formPostCSV";
 
-export default function FormModalAula({ fecharModal, isOpen }) {
+export default function FormModalUsuario({ fecharModal, isOpen }) {
   const form = useForm({
     resolver: zodResolver(usuarioCreateSchema),
     defaultValues: {
@@ -66,13 +66,14 @@ export default function FormModalAula({ fecharModal, isOpen }) {
           <form
             onSubmit={form.handleSubmit(onSubmit)}
             className="space-y-6 flex flex-col items-center text-white"
+            data-test="formCriarUsuario"
           >
             <FormField
               control={form.control}
               name="nome"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-sm">Nome</FormLabel>
+                  <FormLabel className="text-sm" data-test="labelNome">Nome</FormLabel>
                   <FormControl>
                     <Input
                       data-test="inputNome"
@@ -83,7 +84,7 @@ export default function FormModalAula({ fecharModal, isOpen }) {
                       {...field}
                     />
                   </FormControl>
-                  <FormMessage data-test="errorNome" />
+                  <FormMessage data-test="erroNome" />
                 </FormItem>
               )}
             />
@@ -162,7 +163,7 @@ export default function FormModalAula({ fecharModal, isOpen }) {
             />
 
             <Submit
-              dataTest="CriarUsuario"
+              dataTest="botaoCadastrarUsuario"
               texto="Cadastrar"
               largura="12rem"
             />
@@ -170,6 +171,7 @@ export default function FormModalAula({ fecharModal, isOpen }) {
             <label
               className="pt-4 flex items-center border-t-2 border-gray-400 cursor-pointer"
               onClick={() => setCSVModalOpen(true)}
+              data-test="labelCadastrarCSV"
             >
               <p className="p-2 hover:underline text-[15px]">Cadastrar alunos com CSV</p>
               <Image src="/editar-arquivo.png" alt="adicionar alunos" width={30} height={30} />

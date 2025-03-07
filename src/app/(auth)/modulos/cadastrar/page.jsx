@@ -90,6 +90,7 @@ export default function ModulosCadastrar() {
           title: "Módulo criado com sucesso.",
           description: "",
           className: "bg-green-500 text-white text-xl",
+          "data-test": "toast-sucesso-criar-modulo"
         });
         form.reset(); // Reset form inputs to default values
       }

@@ -12,44 +12,32 @@ import { Settings } from "lucide-react";
 
 export const UserTable = ({ paginatedData, handleEdit }) => {
   return (
-    <Table className="text-lg">
-      <TableHeader>
+    <Table className="text-lg" data-test="tabelaUsuarios">
+      <TableHeader data-test="cabecalhoTabelaUsuarios">
         <TableRow>
-          <TableHead className="max-w-[500px]">Nome</TableHead>
-          <TableHead>Matrícula</TableHead>
-          <TableHead className="max-w-[500px]">Status</TableHead>
-          <TableHead className="max-w-[100px]">Editar</TableHead>
+          <TableHead data-test="colunaNome" className="w-1/4">Nome</TableHead>
+          <TableHead data-test="colunaMatricula" className="w-1/4">Matrícula</TableHead>
+          <TableHead data-test="colunaStatus" className="w-1/4">Status</TableHead>
+          <TableHead data-test="colunaEditar" className="w-1/4">Editar</TableHead>
         </TableRow>
       </TableHeader>
-      <TableBody>
+      <TableBody data-test="corpoTabelaUsuarios">
         {paginatedData &&
           paginatedData.map((usuario) => (
-            <TableRow key={usuario.id} className="text-base">
-              <TableCell className="font-medium">{usuario.nome}</TableCell>
-              <TableCell>{usuario.matricula}</TableCell>
-              <TableCell>{usuario.active ? "Ativo" : "Inativo"}</TableCell>
-              <TableCell>
-                <div className="relative">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => handleEdit(usuario.id)}
-                    className="hover:bg-gray-100 transition-colors duration-200 relative"
-                    onMouseEnter={(e) => {
-                      const tooltip = e.currentTarget.querySelector(".tooltip");
-                      tooltip.classList.remove("hidden");
-                    }}
-                    onMouseLeave={(e) => {
-                      const tooltip = e.currentTarget.querySelector(".tooltip");
-                      tooltip.classList.add("hidden");
-                    }}
-                  >
-                    <Settings className="h-4 w-4" />
-                    <div className="tooltip hidden absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-700 text-white text-xs px-2 py-1 rounded whitespace-nowrap">
-                      Gerenciar usuário
-                    </div>
-                  </Button>
-                </div>
+            <TableRow key={usuario.id} className="text-base" data-test={`linhaUsuario-${usuario.id}`}>
+              <TableCell className="font-medium w-1/4" data-test={`nomeUsuario-${usuario.id}`}>{usuario.nome}</TableCell>
+              <TableCell data-test={`matriculaUsuario-${usuario.id}`} className="w-1/4">{usuario.matricula}</TableCell>
+              <TableCell data-test={`statusUsuario-${usuario.id}`} className="w-1/4">{usuario.active ? "Ativo" : "Inativo"}</TableCell>
+              <TableCell className="w-1/4">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => handleEdit(usuario.id)}
+                  className="hover:bg-gray-100 transition-colors duration-200 relative"
+                  data-test={`botaoEditarUsuario-${usuario.id}`}
+                >
+                  <Settings className="h-4 w-4" />
+                </Button>
               </TableCell>
             </TableRow>
           ))}

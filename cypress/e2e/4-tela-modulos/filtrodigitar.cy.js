@@ -12,7 +12,7 @@ describe('Testando a atualização de um módulo.', () => {
   });
   it('digita alguma coisa para filtrar o modulo', () => {
 
-    cy.get('[data-test="input-buscar"]').type('intrudução');
+    cy.get('[data-test="input-buscar"]').type('introdução');
 
       });
     });

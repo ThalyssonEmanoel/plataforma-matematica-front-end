@@ -10,8 +10,6 @@ const VerificarPermissao = ({ rota, verbo, children }) => {
   const { data: session, status } = useSession();
   const [permissoes, setPermissoes] = useState([]);
   
-  console.log("Permissoes:", permissoes);
-  
   useEffect(() => {
     if (status === "authenticated" && session.user.permissoes) {
       setPermissoes(session.user.permissoes);

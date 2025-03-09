@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "cy": "npx cypress open"
+    "cy": "npx cypress open",
+    "cypress:ci": "cypress run"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

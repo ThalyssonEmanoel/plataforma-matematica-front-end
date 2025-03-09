@@ -9,6 +9,7 @@ import { useSession } from "next-auth/react";
 const VerificarPermissao = ({ rota, verbo, children }) => {
   const { data: session, status } = useSession();
   const [permissoes, setPermissoes] = useState([]);
+  
   useEffect(() => {
     if (status === "authenticated" && session.user.permissoes) {
       setPermissoes(session.user.permissoes);

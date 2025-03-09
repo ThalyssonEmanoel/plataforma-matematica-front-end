@@ -106,15 +106,15 @@ export const FilterForm = ({ form, setSearchNome, setSearchMat, setSearchStatus,
               </FormItem>
             )}
           />
-        </div>
         <Button
           type="button"
-          className="btn h-10 border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black ml-4 mt-4"
+          className="btn h-10 border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[100px] text-black mt-6"
           onClick={handleSearch}
           data-test="enviarFiltroRequisicao"
         >
           Buscar
         </Button>
+        </div>
         <Button
           type="button"
           className="btn h-10 border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black ml-4 mt-4"

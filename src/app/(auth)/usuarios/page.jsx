@@ -39,7 +39,7 @@ export default function Example() {
       const response = await fetchApi(
         `${process.env.NEXT_PUBLIC_API_URL}usuario?${queryParams.toString()}`
       );
-
+      console.log("Usuários paginados e ou filtrados: ",response);
       if (response.isError) {
         throw response;
       } else {

@@ -17,30 +17,6 @@ export default function Example() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
-  const { isLoading, error, data } = useQuery({
-    queryKey: ["repoData"],
-    queryFn: async () => {
-      const response = await fetchApi(
-        process.env.NEXT_PUBLIC_API_URL + "usuario"
-      );
-
-      if (response.isError) {
-        throw response;
-      } else {
-        return response;
-      }
-    },
-  });
-
-
-  const form = useForm({
-    defaultValues: {
-      nome: "",
-      matricula: "",
-      status: "",
-    },
-  });
-
   const [currentPage, setCurrentPage] = useState(1);
   const [searchNome, setSearchNome] = useState("");
   const [searchMat, setSearchMat] = useState("");
@@ -51,23 +27,42 @@ export default function Example() {
 
   const usersPerPage = 10;
 
+  const { isLoading, error, data } = useQuery({
+    queryKey: ["repoData", currentPage, searchNome, searchMat, searchStatus],
+    queryFn: async () => {
+      const queryParams = new URLSearchParams();
+      queryParams.append("page", currentPage);
+      if (searchNome) queryParams.append("nome", searchNome);
+      if (searchMat) queryParams.append("matricula", searchMat);
+      if (searchStatus !== "") queryParams.append("active", searchStatus);
+
+      const response = await fetchApi(
+        `${process.env.NEXT_PUBLIC_API_URL}usuario?${queryParams.toString()}`
+      );
+
+      if (response.isError) {
+        throw response;
+      } else {
+        return response;
+      }
+    },
+    keepPreviousData: true,
+  });
+
+  const paginatedData = data?.data; 
+  const totalPages = Math.ceil((data?.total || 0) / usersPerPage);
+
+  const form = useForm({
+    defaultValues: {
+      nome: "",
+      matricula: "",
+      status: "",
+    },
+  });
+
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
   };
-
-  const filteredData = data?.data?.filter(
-    (usuario) =>
-      usuario.nome.toLowerCase().includes(searchNome.toLowerCase()) &&
-      usuario.matricula.toLowerCase().includes(searchMat.toLowerCase()) &&
-      (searchStatus === "" || usuario.active.toString() === searchStatus)
-  );
-
-  const paginatedData = filteredData?.slice(
-    (currentPage - 1) * usersPerPage,
-    currentPage * usersPerPage
-  );
-
-  const totalPages = Math.ceil((filteredData?.length || 0) / usersPerPage);
 
   const handleEdit = (usuarioId) => {
     const usuario = data?.data?.find((u) => u.id === usuarioId);

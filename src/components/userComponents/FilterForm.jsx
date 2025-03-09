@@ -16,8 +16,29 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "../ui/button";
+import { useEffect } from "react";
 
 export const FilterForm = ({ form, setSearchNome, setSearchMat, setSearchStatus, setCurrentPage, setIsModalOpen }) => {
+  const handleSearch = () => {
+    setSearchNome(form.getValues("nome"));
+    setSearchMat(form.getValues("matricula"));
+    setSearchStatus(form.getValues("status"));
+    setCurrentPage(1);
+  };
+
+  useEffect(() => {
+    const listener = (event) => {
+      if (event.code === "Enter" || event.code === "NumpadEnter") {
+        event.preventDefault();
+        handleSearch();
+      }
+    };
+    document.addEventListener("keydown", listener);
+    return () => {
+      document.removeEventListener("keydown", listener);
+    };
+  }, []);
+
   return (
     <Form {...form} data-test="formFiltroUsuarios">
       <div className="flex border-b-2 justify-between items-center w-full max-w-screen-xl">
@@ -34,12 +55,6 @@ export const FilterForm = ({ form, setSearchNome, setSearchMat, setSearchStatus,
                     className="max-w-96 h-10 border border-gray-300 rounded-md placeholder:text-sm"
                     placeholder="Ex: Ana Souza"
                     {...field}
-                    onChange={(e) => {
-                      field.onChange(e);
-                      setSearchNome(e.target.value);
-                      setCurrentPage(1);
-                    }}
-                    value={field.value || ""}
                     data-test="inputFiltroNome"
                   />
                 </FormControl>
@@ -58,12 +73,6 @@ export const FilterForm = ({ form, setSearchNome, setSearchMat, setSearchStatus,
                     className="max-w-96 h-10 border border-gray-300 rounded-md placeholder:text-sm"
                     placeholder="Ex: 2023102270006"
                     {...field}
-                    onChange={(e) => {
-                      field.onChange(e);
-                      setSearchMat(e.target.value);
-                      setCurrentPage(1);
-                    }}
-                    value={field.value || ""}
                   />
                 </FormControl>
               </FormItem>
@@ -76,11 +85,7 @@ export const FilterForm = ({ form, setSearchNome, setSearchMat, setSearchStatus,
               <FormItem>
                 <FormLabel className="" data-test="labelFiltroStatus">Status</FormLabel>
                 <Select
-                  onValueChange={(value) => {
-                    field.onChange(value);
-                    setSearchStatus(value);
-                    setCurrentPage(1);
-                  }}
+                  onValueChange={(value) => field.onChange(value)}
                   value={field.value || ""}
                   data-test="selectFiltroStatus"
                 >
@@ -102,6 +107,14 @@ export const FilterForm = ({ form, setSearchNome, setSearchMat, setSearchStatus,
             )}
           />
         </div>
+        <Button
+          type="button"
+          className="btn h-10 border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black ml-4 mt-4"
+          onClick={handleSearch}
+          data-test="enviarFiltroRequisicao"
+        >
+          Buscar
+        </Button>
         <Button
           type="button"
           className="btn h-10 border border-cinza_c2 bg-verde rounded-md text-sm shadow-xl hover:text-white hover:bg-verde_escuro duration-300 w-[160px] text-black ml-4 mt-4"

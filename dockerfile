@@ -11,6 +11,7 @@ WORKDIR /app
 # Configura para que seja feito a instalação apenas 
 # das dependências de produção
 ENV NODE_ENV=development
+ENV NEXTAUTH_URL=https://plataforma-matematica-front.app.fslab.dev
 
 # Copiando apenas as definições das dependências
 COPY package.json package-lock.json ./
@@ -28,7 +29,8 @@ COPY --from=estagio_deps /app/node_modules ./node_modules
 COPY . .
 
 RUN npm install --production
-RUN npm run build
+RUN rm -rf .next && npm run build
+
 
 # ===============================================================
 # Production image, copy all the files and run next

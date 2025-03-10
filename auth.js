@@ -50,4 +50,5 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       return token;
     },
   },
+  trustHost: true,
 });

@@ -47,7 +47,7 @@ export default function FormModalUsuario({ fecharModal, isOpen }) {
       } else {
         showToast(201, "Usuário");
         form.reset();
-        fecharModal(); 
+        fecharModal();
         return response;
       }
     },
@@ -138,15 +138,15 @@ export default function FormModalUsuario({ fecharModal, isOpen }) {
               name="grupo_id"
               className="w-80"
               render={({ field }) => (
-                <FormItem>
+                <FormItem data-test="selectGroup">
                   <FormLabel className="text-sm w-80">Grupo</FormLabel>
                   <FormControl>
                     <Select onValueChange={field.onChange} value={field.value} className="w-80">
-                      <SelectTrigger className="w-80 h-10">
+                      <SelectTrigger className="w-80 h-10" >
                         <SelectValue placeholder="Selecione um grupo" />
                       </SelectTrigger>
                       <SelectContent className="w-80">
-                        <SelectGroup>
+                        <SelectGroup data-test="select-item-1">
                           <SelectItem value="1" data-test="select-item-1">
                             Aluno
                           </SelectItem>
@@ -163,7 +163,7 @@ export default function FormModalUsuario({ fecharModal, isOpen }) {
             />
 
             <Submit
-              dataTest="botaoCadastrarUsuario"
+              dataTest="cadastrarUsuarioModal"
               texto="Cadastrar"
               largura="12rem"
             />

@@ -2,13 +2,13 @@ import PropTypes from 'prop-types';
 import '../global.css';
 
 
-const Submit = ({ texto, largura, onClick, dataTest}) => {
+const Submit = ({ texto, largura, onClick, dataTest }) => {
   return (
-    <button type="submit" 
-            onClick={onClick}
-            style={{ width: largura }} 
-            data-test={dataTest}
-            className="btn 
+    <button type="submit"
+      onClick={onClick}
+      style={{ width: largura }}
+      data-test={dataTest}
+      className="btn 
                   h-10 border 
                   border-cinza_c2 
                   bg-verde 

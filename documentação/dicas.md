@@ -5,6 +5,8 @@
 - `alt+shift+f` -> Formatação do código no windows;
 - `ctrl+shift+i` -> Formatação do código no Linux;
 - `COMMAND + SHIFT + P` -> Formatação do código no MAC;
+-  "cy": "npx cypress open", -> Abre a tela interativa do cypress
+-  "cypress:ci": "cypress run" -> Roda o cypress no terminal
 
 ## Comandos do Git
 

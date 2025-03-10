@@ -7,7 +7,7 @@ describe('Testando os caminhos não felizes.', () => {
     cy.getByData('inputMatricula').type('123456')
     cy.getByData('inputSenha').type('senhatest')
     cy.getByData('form-submit').click()
-
+    cy.wait(1000)
 
     // Verificando se o usuário acessou a tela de modulos.
     cy.url().should('include', '/modulos')
@@ -22,7 +22,7 @@ describe('Testando os caminhos não felizes.', () => {
     cy.getByData('error-menssage').should('exist').and('have.text', 'Mensagem: ID do módulo deve ser um número')
 
     cy.getByData("error-modal-button").click()
-    cy.wait(500)
+    cy.wait(1000)
     cy.url().should('include', '/modulos')
   })
 

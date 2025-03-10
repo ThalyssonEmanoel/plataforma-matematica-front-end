@@ -24,6 +24,8 @@ spec:
         env:
         - name: "DEBUGLOG"
           value: "false"
+        - name: "NEXTAUTH_URL"
+          value: "https://plataforma-matematica-front.app.fslab.dev"
 
 ---
 apiVersion: v1

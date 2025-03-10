@@ -11,6 +11,7 @@ WORKDIR /app
 # Configura para que seja feito a instalação apenas 
 # das dependências de produção
 ENV NODE_ENV=development
+ENV NEXTAUTH_URL="https://plataforma-matematica-front.app.fslab.dev"
 
 # Copiando apenas as definições das dependências
 COPY package.json package-lock.json ./
@@ -58,7 +59,7 @@ EXPOSE 3000
 
 ENV PORT 3000
 # set hostname to localhost
-ENV HOSTNAME "0.0.0.0"
+ENV HOSTNAME "https://plataforma-matematica-front.app.fslab.dev"
 
 CMD ["node", "server.js"]
 

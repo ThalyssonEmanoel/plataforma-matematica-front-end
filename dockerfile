@@ -11,7 +11,7 @@ WORKDIR /app
 # Configura para que seja feito a instalação apenas 
 # das dependências de produção
 ENV NODE_ENV=development
-ENV NEXTAUTH_URL="https://plataforma-matematica-front.app.fslab.dev"
+ENV NEXTAUTH_URL=https://plataforma-matematica-front.app.fslab.dev
 
 # Copiando apenas as definições das dependências
 COPY package.json package-lock.json ./

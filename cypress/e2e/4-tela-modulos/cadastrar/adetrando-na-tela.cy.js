@@ -1,4 +1,3 @@
-let urlPORT3002 = 'http://localhost:3002';
 let urlPORT3000 = 'http://localhost:3000';
 
 describe('Entrando na tela.', () => {

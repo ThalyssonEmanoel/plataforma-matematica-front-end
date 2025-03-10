@@ -1,7 +1,8 @@
+let urlPORT3000 = 'http://localhost:3000';
 describe('Caso de uso de Usuário', () => {
     beforeEach('Realizando login com um usuário valido.', () => {
         cy.viewport(1920, 1080)
-        cy.visit('http://localhost:3000/login')
+        cy.visit(urlPORT3000 + "/login")
 
         cy.getByData('inputMatricula').type('123456')
         cy.getByData('inputSenha').type('senhatest')

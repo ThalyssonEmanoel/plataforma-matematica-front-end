@@ -75,6 +75,7 @@ describe('Testando os caminhos felizes.', () => {
 });
 
 describe('Testando os caminhos tristes.', () => {
+  describe('Inserindo um novo usuário campo por campo.', () => {
     beforeEach('Realizando login com um usuário válido.', () => {
       cy.viewport(1920, 1080);
       //Login no front-end  
@@ -141,5 +142,7 @@ describe('Testando os caminhos tristes.', () => {
       cy.wait(2000)
       cy.get('button[type="submit"]').contains('Enviar').click();
       cy.get('[datatest="toastSucessoCriarUsuario"]').should('exist').contains('Por favor, envie um arquivo CSV válido.');
+      cy.wait(5000)
     });
+  });
 });

@@ -29,7 +29,8 @@ COPY --from=estagio_deps /app/node_modules ./node_modules
 COPY . .
 
 RUN npm install --production
-RUN npm run build
+RUN rm -rf .next && npm run build
+
 
 # ===============================================================
 # Production image, copy all the files and run next

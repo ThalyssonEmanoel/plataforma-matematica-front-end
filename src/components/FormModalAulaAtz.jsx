@@ -36,8 +36,7 @@ export default function FormModalAulaAtz({ aula, modulo_id, fecharModal, isOpen 
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "aula/" + aula.id,
         "PATCH",
-        dadosAtualizados,
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        dadosAtualizados
       );
       if (response.isError) {
         throw response;

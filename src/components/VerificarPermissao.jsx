@@ -1,18 +1,36 @@
+"use client";
+import { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
+
+/**
+ * @VerificarPermissao Tive que mexer neste componente, pois não consigui usar o ApllicationContext
+ */
+
 const VerificarPermissao = ({ rota, verbo, children }) => {
-    const permissoes = JSON.parse(process.env.NEXT_PUBLIC_PROFESSOR_PERMISSOES);
-    //NEXT_PUBLIC_ALUNO_PERMISSOES=
-
-    //console.log(permissoes)
-
-    const permissao = permissoes.find((permissao) => permissao.rota === rota);
-
-
-
-    if (permissao && permissao[verbo]) {
-        return <>{children}</>
+  const { data: session, status } = useSession();
+  const [permissoes, setPermissoes] = useState([]);
+  
+  useEffect(() => {
+    if (status === "authenticated" && session.user.permissoes) {
+      setPermissoes(session.user.permissoes);
     }
+  }, [status, session]);
 
-    return null;
-}
+  if (status === "loading") {
+    return <p>Loading...</p>;
+  }
+
+  if (status !== "authenticated") {
+    return <p>Not authenticated</p>;
+  }
+
+  const permissao = permissoes.find((p) => p.rota === rota);
+
+  if (permissao && permissao[verbo]) {
+    return <>{children}</>;
+  }
+
+  return null;
+};
 
 export default VerificarPermissao;

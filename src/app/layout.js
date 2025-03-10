@@ -1,21 +1,22 @@
-'use client';
+"use client";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
-import InputFiltro, { ComboboxDemo } from "@/components/InputFiltroPadrao";
-import './../global.css';
+import "./../global.css";
 import { Toaster } from "@/components/ui/toaster";
-import Footer from "@/components/Footer";
+import SessionAuthProvider from "@/providers/sessionProvider";
 
 export default function LayoutEventos({ children }) {
   return (
-    <html>
-      <ReactQueryProvider>
-        <body className="overflow-x-hidden">
-          <>
-            {children}
-            <Toaster />
-          </>
-        </body>
-      </ReactQueryProvider>
+    <html lang="pt-br">
+      <SessionAuthProvider>
+        <ReactQueryProvider>
+          <body className="overflow-x-hidden">
+            <>
+              {children}
+              <Toaster />
+            </>
+          </body>
+        </ReactQueryProvider>
+      </SessionAuthProvider>
     </html>
-  )
+  );
 }

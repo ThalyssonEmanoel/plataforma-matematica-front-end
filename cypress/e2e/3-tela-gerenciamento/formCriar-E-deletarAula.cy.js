@@ -2,6 +2,20 @@ let idAulaCriada
 
 describe('Testando a atualização de um módulo.', () => {
 
+  beforeEach('Realizando login com um usuário valido.', () => {
+    cy.viewport(1920, 1080);
+    cy.visit('http://localhost:3000/login')
+
+    cy.getByData('inputMatricula').type('123456')
+    cy.getByData('inputSenha').type('senhatest')
+    cy.getByData('form-submit').click()
+
+
+    // Verificando se o usuário acessou a tela de modulos.
+    cy.url().should('include', '/modulos')
+
+})
+
   it('Acessando o módulo e o atualizando. caminho feliz.', () => {
     cy.visit('http://localhost:3000/modulos/gerenciar')
 
@@ -84,6 +98,20 @@ describe('Testando a atualização de um módulo.', () => {
 })
 
 describe('Testando a criar aula. (CAMINHO TRISTE)', () => {
+
+  beforeEach('Realizando login com um usuário valido.', () => {
+    cy.viewport(1920, 1080);
+    cy.visit('http://localhost:3000/login')
+
+    cy.getByData('inputMatricula').type('123456')
+    cy.getByData('inputSenha').type('senhatest')
+    cy.getByData('form-submit').click()
+
+
+    // Verificando se o usuário acessou a tela de modulos.
+    cy.url().should('include', '/modulos')
+
+})
 
   it('tentando criar uma aula sem passar os paramentros.', () => {
     cy.visit('http://localhost:3000/modulos/gerenciar')

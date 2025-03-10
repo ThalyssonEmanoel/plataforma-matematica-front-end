@@ -37,8 +37,7 @@ export default function ModulosCadastrar() {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "modulo",
         "POST",
-        {},
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        {}
       );
 
       if (response.isError) {
@@ -75,8 +74,7 @@ export default function ModulosCadastrar() {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "modulo",
         "POST",
-        formData,
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        formData
       );
 
       if (response.isError) {
@@ -92,6 +90,7 @@ export default function ModulosCadastrar() {
           title: "Módulo criado com sucesso.",
           description: "",
           className: "bg-green-500 text-white text-xl",
+          "data-test": "toast-sucesso-criar-modulo"
         });
         form.reset(); // Reset form inputs to default values
       }
@@ -132,12 +131,13 @@ export default function ModulosCadastrar() {
         mainPage="nome1"
       />
       <div className="flex flex-row flex-grow">
-        <div className="flex w-1/2 items-center justify-center flex-col">
+        <div className="flex w-3/5 items-center justify-center flex-col">
           <div>
             <h1 className="mb-2">Exemplo pronto:</h1>
             <CardModulo
               titulo={moduleName || "Título do Módulo"}
               descricao={moduleDescription || "Descrição do módulo."}
+              buttonActive={false}
               image={
                 imageCard
                   ? URL.createObjectURL(imageCard)
@@ -147,7 +147,7 @@ export default function ModulosCadastrar() {
             />
           </div>
         </div>
-        <div className="flex w-1/2 bg-neutral-800 text-white items-center justify-center border-t-4 border-zinc-400">
+        <div className="flex w-2/5 bg-neutral-800 text-white items-center justify-center border-t-4 border-zinc-400">
           <div className="w-1/2 flex flex-col items-center">
             <h1
               className="font-varela text-4xl text-center mb-10"
@@ -169,7 +169,7 @@ export default function ModulosCadastrar() {
                       <FormControl>
                         <Input
                           type="text"
-                          className="w-96"
+                          className="w-96 placeholder:text-base"
                           placeholder="Ex: Equações fatoriais"
                           {...field}
                           data-test="input-titulo"
@@ -188,7 +188,7 @@ export default function ModulosCadastrar() {
                       <FormControl>
                         <Input
                           type="text"
-                          className="w-96 h-20"
+                          className="w-96 h-20 placeholder:text-base"
                           placeholder="Insira uma breve descrição aqui."
                           {...field}
                           data-test="input-descricao"
@@ -275,7 +275,7 @@ export default function ModulosCadastrar() {
         </div>
       </div>
     </main>
-    
-    
+
+
   );
 }

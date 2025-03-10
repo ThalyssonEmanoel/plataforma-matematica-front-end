@@ -30,11 +30,11 @@ export function ComboboxDemo({ onSelect, valueSelect }) {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        console.log(valueSelect)
         const response = await fetchApi(
           process.env.NEXT_PUBLIC_API_URL + "turma",
           "GET",
-          {},
-          process.env.NEXT_PUBLIC_PROFESSOR_TOKEN // Passando o token de autenticação
+          {}
         );
 
         if (!response.isError && response.data) {
@@ -76,7 +76,7 @@ export function ComboboxDemo({ onSelect, valueSelect }) {
           role="combobox"
           data-test="filtrarAno"
           aria-expanded={open}
-          className="w-[200px] justify-between h-10 border border-gray-300"
+          className="w-[330px] justify-between h-10 border border-gray-300"
         >
           {valueSelect
             ? data.find((item) => item.id === valueSelect)?.nome // Exibe o nome do item selecionado

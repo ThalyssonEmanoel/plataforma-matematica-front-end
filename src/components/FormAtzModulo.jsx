@@ -42,8 +42,7 @@ export default function FormAtzModulo({ modulo, fecharModal }) {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "modulo/" + modulo.id,
         "PATCH",
-        dadosAtualizados,
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        dadosAtualizados
       );
       if (response.isError) {
         throw response;

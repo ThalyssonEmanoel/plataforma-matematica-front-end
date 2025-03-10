@@ -7,15 +7,17 @@
 // commands please read more here:
 // https://on.cypress.io/custom-commands
 // ***********************************************
-
+import 'cypress-file-upload'; // Import the cypress-file-upload plugin
 Cypress.Commands.add('getByData', (seletor) => {
     return cy.get(`[data-test=${seletor}]`)
 });
 
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
+Cypress.Commands.add('login', (usuario, senha) => {
+  cy.getByData('inputMatricula').type(`${usuario}`);
+  cy.getByData('inputSenha').type(`${senha}`, {log: false});
+  cy.getByData('form-submit').click();
+});
+
 //
 // -- This is a child command --
 // Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })

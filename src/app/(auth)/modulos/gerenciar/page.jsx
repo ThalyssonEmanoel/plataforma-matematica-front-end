@@ -9,11 +9,15 @@ import { useState } from "react";
 import ModuloCard from "@/components/ModuloCard";
 import ListAulas from "@/components/ListAulas";
 import Footer from "@/components/Footer";
+import { useSearchParams } from "next/navigation"
 
 export default function Modulos() {
 
+  const searchParams = useSearchParams();
+  const moduloId = searchParams.get('moduloId') || null;
+
   const [filtroAno, setfiltroAno] = useState(null);
-  const [modulo, setmodulo] = useState(null);
+  const [modulo, setmodulo] = useState(moduloId);
   const [page, setPage] = useState(1);
   const perPage = 10;
 
@@ -21,6 +25,7 @@ export default function Modulos() {
     queryKey: ["getModulosGerenciar", filtroAno],
     queryFn: async () => {
       const response = await fetchApi(process.env.NEXT_PUBLIC_API_URL + "modulo?turma_id=" + filtroAno);
+      console.log(filtroAno)
       return response;
     },
     enabled: !!filtroAno,
@@ -30,7 +35,6 @@ export default function Modulos() {
     queryKey: ["getAulaGerenciar", modulo, page],
     queryFn: async () => {
       const response = await fetchApi(`${process.env.NEXT_PUBLIC_API_URL}aula?modulo_id=${modulo}&page=${page}&perPage=${perPage}`);
-      console.log(response?.data.pagination?.totalPages)
       return response;
     },
     enabled: !!modulo,
@@ -53,31 +57,31 @@ export default function Modulos() {
 
   return (
     <>
-     <div className='min-h-screen'>
-      <Header
-        texto={{ nome1: "Gerenciar modulo" }}
-        link={{ n1: "/modulos/gerenciar" }}
-        mainPage="nome1"
-      />
-      <main className="flex flex-col gap-6 p-4 items-center">
-        <h1 className="text-4xl font-semibold pb-3 pt-3">Gerenciar modulo</h1>
-        <div className="w-full max-w-7xl pb-[100px]">
-          <div className="flex gap-4 items-center mb-6 justify-between">
-            <div className="flex items-center gap-4 w-1/2">
-              <ComboboxDemo valueSelect={filtroAno} onSelect={(id) => setfiltroAno(id)} />
-              <ComboboxDemoModulos frameworks={data ? getFrameworks() : []} onSelect={(id) => getModulo(id)} />
+      <div className='min-h-screen'>
+        <Header
+          texto={{ nome1: "Gerenciar modulo" }}
+          link={{ n1: "/modulos/gerenciar" }}
+          mainPage="nome1"
+        />
+        <main className="flex flex-col gap-6 p-4 items-center">
+          <h1 className="text-4xl font-semibold pb-3 pt-3">Gerenciar Módulo</h1>
+          <div className="w-full max-w-7xl pb-[100px]">
+            <div className="flex gap-4 items-center mb-6 justify-between">
+              <div className="flex items-center gap-4 w-1/2">
+                <ComboboxDemo valueSelect={filtroAno} onSelect={(id) => setfiltroAno(id)} />
+                <ComboboxDemoModulos frameworks={data ? getFrameworks() : []} onSelect={(id) => getModulo(id)} />
+              </div>
             </div>
+            <ModuloCard modulo_id={modulo} />
+            <ListAulas
+              modulo_id={modulo?.id}
+              dataAula={dataAula}
+              page={page}
+              setPage={setPage}
+              totalPages={dataAula?.data?.pagination?.totalPages || 1}
+            />
           </div>
-          <ModuloCard modulo_id={modulo}/>
-          <ListAulas
-            modulo_id={modulo?.id}
-            dataAula={dataAula}
-            page={page}
-            setPage={setPage}
-            totalPages={dataAula?.data?.pagination?.totalPages || 1}
-          />
-        </div>
-      </main>
+        </main>
       </div>
       <Footer /> {/* Footer adicionado aqui */}
     </>

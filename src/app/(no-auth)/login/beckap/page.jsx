@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useMutation } from "@tanstack/react-query";
-import { fetchApi } from "@/utils/fetchApi"
+import { fetchApiLogin } from "@/utils/fetchApiLogin"
 import { useRouter } from "next/navigation";
 import Image from "next/image"
 import Submit from "@/components/Submit"
@@ -25,7 +25,7 @@ export default function Login() {
 
   const mutation = useMutation({
     mutationFn: async ({ matricula, senha }) => {
-      const response = await fetchApi(
+      const response = await fetchApiLogin(
         `${process.env.NEXT_PUBLIC_API_URL}login`,
         "POST",
         { matricula, senha }

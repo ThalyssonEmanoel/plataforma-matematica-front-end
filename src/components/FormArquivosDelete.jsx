@@ -6,15 +6,14 @@ import { fetchApi } from "@/utils/fetchApi";
 
 export default function FormArquivosDelete({ aula_id, tipoArquivo }) {
   const queryClient = useQueryClient();
- 
+
   const { isLoading, error, data } = useQuery({
     queryKey: ["arquivosGet", aula_id],
     queryFn: async () => {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "arquivos?aula_id=" + aula_id,
         "GET",
-        {},
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        {}
       );
       if (response.isError) {
         throw response;
@@ -28,8 +27,7 @@ export default function FormArquivosDelete({ aula_id, tipoArquivo }) {
       const response = await fetchApi(
         process.env.NEXT_PUBLIC_API_URL + "arquivos/" + arquivo_id,
         "DELETE",
-        {},
-        process.env.NEXT_PUBLIC_PROFESSOR_TOKEN
+        {}
       );
       if (response.isError) {
         throw response;
@@ -43,7 +41,7 @@ export default function FormArquivosDelete({ aula_id, tipoArquivo }) {
 
   if (isLoading) return <div>Carregando...</div>;
   if (error) return <div>Erro ao carregar arquivos.</div>;
-  if (!data.data) return 
+  if (!data.data) return
 
   return (
     <>
@@ -72,5 +70,5 @@ export default function FormArquivosDelete({ aula_id, tipoArquivo }) {
         ))}
     </>
   );
-  
+
 }

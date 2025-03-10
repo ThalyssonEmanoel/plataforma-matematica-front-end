@@ -7,11 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "cy": "npx cypress open"
+    "cy": "npx cypress open",
+    "cypress:ci": "cypress run"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
+    "@faker-js/faker": "^9.6.0",
     "@hookform/resolvers": "^3.9.1",
     "@mui/material": "^6.2.0",
     "@radix-ui/react-avatar": "^1.1.1",
@@ -31,10 +33,12 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.0.0",
+    "cypress-file-upload": "^5.0.8",
     "dotenv": "^16.4.7",
     "json-server": "^1.0.0-beta.3",
     "lucide-react": "^0.468.0",
     "next": "^15.0.3",
+    "next-auth": "^5.0.0-beta.25",
     "postcss": "^8.4.49",
     "prop-types": "^15.8.1",
     "react": "^18.3.1",

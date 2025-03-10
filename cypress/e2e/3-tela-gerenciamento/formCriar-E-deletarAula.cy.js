@@ -3,7 +3,7 @@ let idAulaCriada
 describe('Testando a atualização de um módulo.', () => {
 
   beforeEach('Realizando login com um usuário valido.', () => {
-
+    cy.viewport(1920, 1080);
     cy.visit('http://localhost:3000/login')
 
     cy.getByData('inputMatricula').type('123456')
@@ -100,7 +100,7 @@ describe('Testando a atualização de um módulo.', () => {
 describe('Testando a criar aula. (CAMINHO TRISTE)', () => {
 
   beforeEach('Realizando login com um usuário valido.', () => {
-
+    cy.viewport(1920, 1080);
     cy.visit('http://localhost:3000/login')
 
     cy.getByData('inputMatricula').type('123456')

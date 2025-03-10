@@ -105,7 +105,7 @@ export function FormPostCSV({ fecharModal }) {
                           type="button"
                           onClick={() => removeFile(file.name)}
                           className="ml-2"
-                          data-test={`botaoRemoverArquivo-${file.name}`}
+                          data-test={`botaoRemoverArquivo`}
                         >
                           <img
                             src="/lixeiraVermelha.png"
@@ -129,7 +129,7 @@ export function FormPostCSV({ fecharModal }) {
             );
           }}
         />
-        <Submit texto="Enviar" largura="12rem" data-test="botaoEnviarCSV" />
+        <Submit texto="Enviar" largura="12rem" />
       </form>
     </Form>
   );

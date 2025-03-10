@@ -21,6 +21,7 @@ const showToast = (status, param = "requisição", description = "") => {
     title: responseMessage(status, param),
     description,
     className: status >= 200 && status < 300 ? "bg-green-500 text-white text-xl" : "bg-red-500 text-white text-xl",
+    datatest: "toastSucessoCriarUsuario",
   });
 };
 

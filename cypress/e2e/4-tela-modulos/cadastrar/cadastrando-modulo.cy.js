@@ -1,21 +1,17 @@
-let urlPORT3002 = 'http://localhost:3002';
 let urlPORT3000 = 'http://localhost:3000';
 
 describe('Testando a tela de cadastrar módulos.', () => {
-  beforeEach('Realizando login com um usuário válido.', () => {
-    cy.viewport(1920, 1080);
-    //Login no front-end  
-    cy.visit(urlPORT3000 + "/login")
-
-    cy.login('123456', 'senhatest')
-
-    // Verificando se o usuário acessou a tela de modulos.
-    cy.url().should('include', '/modulos')
-
-    cy.getByData('criarModulo').should('exist').click();
-  });
   describe('Caminho feliz.', () => {
+    beforeEach('Realizando login com um usuário válido.', () => {
+      cy.viewport(1920, 1080);
+      //Login no front-end  
+      cy.visit(urlPORT3000 + "/login")
+      cy.login('123456', 'senhatest')
+      // Verificando se o usuário acessou a tela de modulos.
+      cy.url().should('include', '/modulos')
 
+      cy.getByData('criarModulo').should('exist').click();
+    });
     it('Cadastrando módulos.', () => {
       cy.visit(urlPORT3000 + "/modulos/cadastrar");
 
@@ -42,7 +38,18 @@ describe('Testando a tela de cadastrar módulos.', () => {
   });
 
   describe('Testando o caminho infeliz.', () => {
+    beforeEach('Realizando login com um usuário válido.', () => {
+      cy.viewport(1920, 1080);
+      //Login no front-end  
+      cy.visit(urlPORT3000 + "/login")
 
+      cy.login('123456', 'senhatest')
+
+      // Verificando se o usuário acessou a tela de modulos.
+      cy.url().should('include', '/modulos')
+
+      cy.getByData('criarModulo').should('exist').click();
+    });
     it('Deve retornar um erro ao tentar cadastrar um módulo sem preencher os campos.', () => {
       cy.visit(urlPORT3000 + "/modulos/cadastrar");
 
@@ -127,7 +134,5 @@ describe('Testando a tela de cadastrar módulos.', () => {
       cy.getByData('btn-criar-modulo').should('exist').click();
       cy.getByData('msg-erro-turma-cadastrar-modulo').should('contain', 'Você precisa selecionar uma turma.');
     });
-
-    //Fazer o erro de quando o card de mensagem de envio não aparecer
   });
 });
